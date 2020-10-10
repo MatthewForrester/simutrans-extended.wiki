@@ -7,7 +7,7 @@ create_win( display_get_width()/2-128, 80, new news_img("This is placeholder tex
 ```
 
 ===Function Parameters===
-'''Width.''' The [[display_get_width]] function provides the width of the display (e.g. I guess that if this game is full-screen at 1080P, then the width would be 1080?. The game must be playable on small screens, so keep the number of characters per line low.
+'''Width.''' The [[display_get_width]] function provides the width of the display (''I guess that if this game is full-screen at 1080P, then the width would be 1080?''). The game must be playable on small screens, so keep the number of characters per line low.
 
 '''Height'''. Apparently 40 per line of text.
 
