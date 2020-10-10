@@ -7,15 +7,15 @@ create_win( display_get_width()/2-128, 80, new news_img("This is placeholder tex
 ```
 
 ===Function Parameters===
-''Width.'' The [[display_get_width]] function provides the width of the display (e.g. I guess that if this game is full-screen at 1080P, then the width would be 1080?. The game must be playable on small screens, so keep the number of characters per line low.
+'''Width.''' The [[display_get_width]] function provides the width of the display (e.g. I guess that if this game is full-screen at 1080P, then the width would be 1080?. The game must be playable on small screens, so keep the number of characters per line low.
 
-''Height''. Apparently 40 per line of text.
+'''Height'''. Apparently 40 per line of text.
 
-''Actual text''.
+'''Actual text'''.
 
-''w_info''. This is the line that makes it an info window.
+'''w_info'''. This is the line that makes it an info window.
 
-''Magic pointers''. Don't know what this does yet, but 'magic_none' seems to be a safe default.
+'''Magic pointers'''. Don't know what this does yet, but ''magic_none'' seems to be a safe default.
 
 ==Inserting variables into a message==
 
