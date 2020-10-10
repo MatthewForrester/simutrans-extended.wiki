@@ -1,0 +1,10 @@
+Information windows are created using the ?namespace?::create_win() method. 
+
+Here is a simple example:
+
+```C+++
+create_win( display_get_width()/2-128, 80, new news_img("Lost synchronisation\nwith server.\nThis is placeholder text."), w_info, magic_none);```
+
+[[Category: Standard]]
+[[Category: Extended]]
+[[Category: Tutorials]]
