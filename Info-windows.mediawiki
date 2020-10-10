@@ -3,5 +3,34 @@ Information windows are created using the ?namespace?::create_win() method.
 Here is a simple example:
 
 ```C++
-create_win( display_get_width()/2-128, 80, new news_img("Lost synchronisation\nwith server.\nThis is placeholder text."), w_info, magic_none);
+create_win( display_get_width()/2-128, 80, new news_img("This is placeholder text.\nThis is on a new line."), w_info, magic_none);
 ```
+
+===Function Parameters===
+''Width.'' The [[display_get_width]] function provides the width of the display (e.g. I guess that if this game is full-screen at 1080P, then the width would be 1080?. The game must be playable on small screens, so keep the number of characters per line low.
+
+''Height''. Apparently 40 per line of text.
+
+''Actual text''.
+
+''w_info''. This is the line that makes it an info window.
+
+''Magic pointers''. Don't know what this does yet, but 'magic_none' seems to be a safe default.
+
+==Inserting variables into a message==
+
+We might want to to do this in order to print the ID of a convoy in a message, for example.
+
+A simple example:
+
+```C++
+static char err_str[512];
+sprintf( err_str, translator::translate("Error during saving:\n%s"), success );
+create_win( new news_img(err_str), w_info, magic_none);
+```
+
+The first line declares a string variable of sufficient length to store the message that we want.
+
+The second line contains the message and the variable that we want to insert into it (in this case, 'success'). We must refer to the variable in the string using its type specifier, as per [http://www.cplusplus.com/reference/cstdio/printf/ this list]. ''Presumably this must be a variable that is known in this method.''
+
+The third line actually creates the info window. Instead of using the text of the message, we use the string variable.
