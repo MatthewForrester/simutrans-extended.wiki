@@ -1,4 +1,4 @@
-Information windows are created using the ```?namespace?::create_win()``` method. 
+Information windows are created using the <code>?namespace?::create_win()</code> method. 
 
 Here is a simple example:
 
