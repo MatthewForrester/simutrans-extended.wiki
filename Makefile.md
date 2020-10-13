@@ -24,3 +24,10 @@ But a lot of the information that _make_ needs is going to be the same for every
 
 But the _Makefile_ on its own is not enough, because _make_ still doesn't know which of those platforms you want this particular executable to run on: the '**target**' platform. You need to tell the chef what you want to eat for dinner (OK, no more culinary references in this section!). This 
 
+# Todo
+
+* Understand how `config.*` files interact with the _Makefile_ ([relevant SE answer](https://stackoverflow.com/questions/58378555/how-to-have-config-option-in-makefile))
+* Understand how `CFG=` environment variable interacts with the _Makefile_
+* Work out whether the two above points apply to all makefile or are Simutrans idiosyncrasies
+* Annotate the _Makefile_ line-by-line so that I understand what it's doing
+* Has Standard dropped _BeOS_ support? If so, then Extended can too.
