@@ -31,3 +31,4 @@ But the _Makefile_ on its own is not enough, because _make_ still doesn't know w
 * Work out whether the two above points apply to all makefile or are Simutrans idiosyncrasies
 * Annotate the _Makefile_ line-by-line so that I understand what it's doing
 * Has Standard dropped _BeOS_ support? If so, then Extended can too.
+* New page documenting Github Actions?
