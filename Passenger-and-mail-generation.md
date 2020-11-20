@@ -38,16 +38,17 @@ The pointer is defined as **const** so that the function can access the goods ty
 
 ## Definition
 
-Firstly, some mechanism for recording statistics needs to know whether the function is being used for passengers or mail.
+As an appetizer, some mechanism for recording statistics needs to know whether the function is being used for passengers or mail.
 ```cpp
 const city_cost history_type = (wtyp == goods_manager_t::passengers) ? HIST_PAS_TRANSPORTED : HIST_MAIL_TRANSPORTED;
 ```
 
-Now we're straight into the important stuff. We generate the size of the passenger or mail packet:
+Now we start with the important stuff. We generate the size of the passenger or mail packet:
 
 ```cpp
 const uint32 units_this_step = simrand((uint32)settings.get_passenger_routing_packet_size(), "void karte_t::generate_passengers_and_mail(uint32 delta_t) passenger/mail packet size") + 1;
 ```
+This implies that the loop calls this function once for each packet. [*Isn't that going to be very suboptimal???*]
 
 Then, 
 
@@ -64,6 +65,9 @@ This declares and initializes a variable **gb** of type **gebaeude_t**, presumab
 		const uint32 weight = simrand(passenger_origins.get_sum_weight() - 1, "void karte_t::generate_passengers_and_mail(uint32 delta_t) pick origin building (passengers)");
 		gb = passenger_origins.at_weight(weight);
 	}
+
+That variable is filled with a building chosen at random. The maximum value is set by `passenger_origins.get_sum_weight()`.
+
 	else
 	{
 		// Pick a mail building at random
