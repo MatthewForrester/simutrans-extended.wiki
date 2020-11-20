@@ -32,6 +32,63 @@ sint32 generate_passengers_or_mail(const goods_desc_t * wtyp);
 ```
 So this function returns a signed 32-bit integer [*why? an error code?*]
 
-It is passed two parameters. Firstly, the  goods class (either **passengers** or **mail**). Then there is some sort of pointer dereference(?) that I don't understand. Then there is **wtyp**. This often means 'way type', but that makes no sense here. So I speculate that it refers to passenger and mail classes, perhaps as a way to use an existing template or other existing code.
+It is passed a single parameter to determine whether it is dealing with passengers or mail. Then is a pointer labelled as  **wtyp**, which you would expect to mean 'way type', but that makes no sense here. As the data type of the point is goods_desc_t, perhaps it originally meant `*Wagen Typ*' (vehicle class)?
+
+The pointer is defined as **const** so that the function can access the goods type, but not modify it.
 
 ## Definition
+
+Firstly, some mechanism for recording statistics needs to know whether the function is being used for passengers or mail.
+```cpp
+const city_cost history_type = (wtyp == goods_manager_t::passengers) ? HIST_PAS_TRANSPORTED : HIST_MAIL_TRANSPORTED;
+```
+
+Now we're straight into the important stuff. We generate the size of the passenger or mail packet:
+
+```cpp
+const uint32 units_this_step = simrand((uint32)settings.get_passenger_routing_packet_size(), "void karte_t::generate_passengers_and_mail(uint32 delta_t) passenger/mail packet size") + 1;
+```
+
+Then, 
+
+```cpp
+	// Pick the building from which to generate passengers/mail
+	gebaeude_t* gb;
+	if(wtyp == goods_manager_t::passengers)
+	{
+		// Pick a passenger building at random
+		const uint32 weight = simrand(passenger_origins.get_sum_weight() - 1, "void karte_t::generate_passengers_and_mail(uint32 delta_t) pick origin building (passengers)");
+		gb = passenger_origins.at_weight(weight);
+	}
+	else
+	{
+		// Pick a mail building at random
+		const uint32 weight = simrand(mail_origins_and_targets.get_sum_weight() - 1, "void karte_t::generate_passengers_and_mail(uint32 delta_t) pick origin building (mail)");
+		gb = mail_origins_and_targets.at_weight(weight);
+	}
+
+	stadt_t* city = gb->get_stadt();
+
+	// We need this for recording statistics for onward journeys in the very original departure point.
+	gebaeude_t* const first_origin = gb;
+
+	if(city)
+	{
+		// Mail is generated in non-city buildings such as attractions.
+		// That will be the only legitimate case in which this condition is not fulfilled.
+#ifdef MULTI_THREAD
+		int mutex_error = pthread_mutex_lock(&karte_t::step_passengers_and_mail_mutex);
+		assert(mutex_error == 0);
+		(void)mutex_error;
+#endif
+		city->set_generated_passengers(units_this_step, history_type + 1);
+		add_to_debug_sums(5, units_this_step);
+#ifdef MULTI_THREAD
+		mutex_error = pthread_mutex_unlock(&karte_t::step_passengers_and_mail_mutex);
+		assert(mutex_error == 0);
+		(void)mutex_error;
+#endif
+	}
+```
+
+
