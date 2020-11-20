@@ -55,7 +55,7 @@ Then,
 	// Pick the building from which to generate passengers/mail
 	gebaeude_t* gb;
 ```
-This declares and initializes a variable **gb** of type **gebaeude_t***, presumably a building.
+This declares and initializes a variable **gb** of type **gebaeude_t**, presumably a building.
 
 ```
 	if(wtyp == goods_manager_t::passengers)
