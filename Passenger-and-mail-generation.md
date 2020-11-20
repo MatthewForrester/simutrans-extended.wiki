@@ -1,5 +1,24 @@
-The passenger and mail generation code is found in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/master/simworld.cc). The main function is 
+The passenger and mail generation code is found in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/master/simworld.cc). 
+
+# Calling code
+
+In a normal game it is called by this function:
 
 ```c++
-void *step_passengers_and_mail_threaded(void* args)```
+void *step_passengers_and_mail_threaded(void* args)
+```
+
+That function initializes threads, including ensuring that the random seed for each thread is network-safe. The comments note that
+
+`The generate passengers function is called many times (often well > 100) each step; the mail version is called only once or twice each step, sometimes not at all.`
+
+The actual passenger and mail generation code is called by one of two loops, selected by a complex series of preprocessor branches. If I have followed then the paths correctly, then if the code is *not* in FIXED_PASSENGER_NUMBERS_PER_STEP_FOR_TESTING mode, this loop does the calling:
+
+```cpp
+		for (uint32 i = 0; i < 2; i++)
+		{
+			karte_t::world->generate_passengers_or_mail(goods_manager_t::passengers);
+			karte_t::world->generate_passengers_or_mail(goods_manager_t::mail);
+		}
+```
 
