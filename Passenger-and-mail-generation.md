@@ -22,3 +22,16 @@ The actual passenger and mail generation code is called by one of two loops, sel
 		}
 ```
 
+# karte_t::generate_passengers_or_mail
+
+## Declaration
+
+
+```cpp
+sint32 generate_passengers_or_mail(const goods_desc_t * wtyp);
+```
+So this function returns a signed 32-bit integer [*why? an error code?*]
+
+It is passed two parameters. Firstly, the  goods class (either **passengers** or **mail**). Then there is some sort of pointer dereference(?) that I don't understand. Then there is **wtyp**. This often means 'way type', but that makes no sense here. So I speculate that it refers to passenger and mail classes, perhaps as a way to use an existing template or other existing code.
+
+## Definition
