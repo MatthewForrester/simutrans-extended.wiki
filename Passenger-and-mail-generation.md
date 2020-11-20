@@ -45,7 +45,7 @@ const city_cost history_type = (wtyp == goods_manager_t::passengers) ? HIST_PAS_
 
 Now we start with the important stuff. We generate the size of the passenger or mail packet:
 
-```c++
+```cpp
 const uint32 units_this_step = simrand((uint32)settings.get_passenger_routing_packet_size(), "void karte_t::generate_passengers_and_mail(uint32 delta_t) passenger/mail packet size") + 1;
 ```
 This implies that the loop calls this function once for each packet. [*Isn't that going to be very suboptimal???*]
