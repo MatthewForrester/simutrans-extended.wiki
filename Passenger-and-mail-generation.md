@@ -48,7 +48,7 @@ Now we start with the important stuff. We generate the size of the passenger or 
 ```cpp
 const uint32 units_this_step = simrand((uint32)settings.get_passenger_routing_packet_size(), "void karte_t::generate_passengers_and_mail(uint32 delta_t) passenger/mail packet size") + 1;
 ```
-This implies that the loop calls this function once for each packet. [*Isn't that going to be very suboptimal???*]
+This implies that the loop calls this function once for each packet. [*Why is it handled as a loop rather than processing batches of packets?*]
 
 Then, 
 
@@ -66,7 +66,7 @@ This declares and initializes a variable **gb** of type **gebaeude_t**, presumab
 		gb = passenger_origins.at_weight(weight);
 	}
 
-That variable is filled with a building chosen at random. The maximum value is drawn from `passenger_origins`, which is [possibly] a pointer to a table of all buildings. What is `get_sum_weight()`?
+That variable is filled with a building chosen at random. The maximum value of the random number is drawn from `passenger_origins`, which is [possibly] a pointer to something, apparently a "weighted vector template", which I don't yet understand. Hopefully the random number is something like an offset to an array of building co-ordinates? Also, what is `get_sum_weight()`?
 
 	else
 	{
