@@ -65,8 +65,9 @@ This declares and initializes a variable **gb** of type **gebaeude_t**, presumab
 		const uint32 weight = simrand(passenger_origins.get_sum_weight() - 1, "void karte_t::generate_passengers_and_mail(uint32 delta_t) pick origin building (passengers)");
 		gb = passenger_origins.at_weight(weight);
 	}
+```
 
-That variable is filled with a building chosen at random. The maximum value of the random number is drawn from `passenger_origins`, which is [possibly] a pointer to something, apparently a "weighted vector template". This template, which I don't yet understand, appears to hold a number of the game's key lists (all buildings and all cities) and to be one of the more low-level parts of the code. Hopefully the random number is something like an offset to an array of building co-ordinates? Also, what is `get_sum_weight()`?
+That variable is filled with a building chosen at random. The maximum value of the random number is drawn from `passenger_origins`, which is [possibly] a pointer to a *weighted vector template* of all buildings. A vector is a variable-length array; I do yet understand in what sense it is "weighted". This template is used to hold a number of the game's key lists (all buildings and all cities) and to be one of the more low-level parts of the code. Hopefully the random number is something like an offset to an array of building co-ordinates? Also, what is `get_sum_weight()`?
 
 	else
 	{
