@@ -18,7 +18,9 @@ Git is a system for making and tracking changes. Each change is called is a **co
 
 Sometimes you need to think on two different levels to achieve something. If you are looking for a place on a map, you need to use both the latitude (North/South) *and* the longitude (East/West). If you are booking a flight, you might need to choose one with the right time *and* the right price. For Git, every piece of code is in both a **repository** and a **branch**.
 
-![Illustration of Simustrans-Extended uses Git](images/Git-Overview-Extended-basic.png)
+#### Repositories
+
+![1 - James changes Simutrans-Extended](images/Git-Tutorial-1.png)
 
 #### Git branches
 
