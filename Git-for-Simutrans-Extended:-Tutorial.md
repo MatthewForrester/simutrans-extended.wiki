@@ -4,4 +4,4 @@ This is a guide for new contributors to the open-source transport simulation Sim
 
 #### What is Git and why do we use it?
 
-![Illustration of how Simutrans-Extended uses Git](Git-Overview-Extended-basic.png)
+![Illustration of Simustrans-Extended uses Git](/images/Git-Overview-Extended-basic.png)
