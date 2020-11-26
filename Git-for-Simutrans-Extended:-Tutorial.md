@@ -6,21 +6,51 @@ This is a guide for new contributors to the open-source transport simulation Sim
 
 The source code for Simutrans-Extended is edited on a daily basis by people all around the world. So any one time there are slightly different versions of the program circulating on different people's computers. Git is a system that keeps track of all those different versions and of every change that is made to the program. It enables anyone to quickly see who made each change, when they made it, and (if used properly) why they made it. If a change turns out to be a mistake, it can be reverted (cancelled) with the minimum of difficulty. If two people edit the same line of code at the same time, Git will help them to reconcile their different versions.
 
-While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it.
+***Fun Fact:** The first version of Git was created in one weekend by Linus Torvalds, the founder of Linux. He needed something to keep track of changes to the Linux kernel, which is one of the world's biggest software projects. 'Git' is a British English insult for an unpleasant person and Torvalds [has explained](https://en.wikipedia.org/wiki/Git#Naming) that "I name all my projects after myself. First 'Linux', now 'git'"!*
 
-Further down this page, you will find instructions for installing Git. But it may be helpful to understand three key concepts before you do that: commits, branches, and repositories.
+#### What is this tutorial for?
+
+While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. There are three key concepts that we need to understand: repositories, commits, and branches.
+
+You may expect that a tutorial would start with installation instructions. But before we can do that, we should understand what repositories are.
+
+
+## 1 Repositories
+
+A repository is a collection of source code and information about it.
+
+Remember, Git is a system for tracking changes. So let us see what repositories are involved in a single change to Simutrans-Extended by James, our project leader.
+
+#### 1.1 A single change to Simutrans-Extended
+
+
+
+| Step| Action                                                                                                                         | Git code                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| Ⓐ   | James changes the Simutrans code in the repository on his PC                                                                                                            | (We will study this later)|
+| Ⓑ   | James sends the change to the `jamespetts` repository on Github                                                                                                         | `$ git push`              |
+
+There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. The other is a repository on Github, in the cloud.
+
+![1.3 - James changes Simutrans-Extended](images/Git-Tutorial-1.png)
+
+
+| Step| Action                                                                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it                                                         |
+| Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/)                                        |
+| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update Simutrans-Extended to the latest version|                          
+
+
+## 2 Commits
 
 #### Git is a system for tracking changes (commits)
 
-Git is a system for making and tracking changes. Each change is called is a **commit**. It could be as small as deleting a single comma or as large as merging two different programs. A commit may affect only one file or it can change many files and directories.
+Git is a system for making and tracking changes. Each change, or group of changes, is called a **commit**. A commit can be as small as deleting a single comma or as large as merging two different programs. A commit may affect only one file or it may change many files and directories.
 
 #### Git works on two levels
 
 Sometimes you need to think on two different levels to achieve something. If you are looking for a place on a map, you need to use both the latitude (North/South) *and* the longitude (East/West). If you are booking a flight, you might need to choose one with the right time *and* the right price. For Git, every piece of code is in both a **repository** and a **branch**.
-
-#### Repositories
-
-![1 - James changes Simutrans-Extended](images/Git-Tutorial-1.png)
 
 #### Git branches
 
