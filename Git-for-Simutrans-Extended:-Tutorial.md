@@ -23,23 +23,35 @@ Remember, Git is a system for tracking changes. So let us see what repositories 
 
 #### 1.1 A single change to Simutrans-Extended
 
+![1.1 - James changes Simutrans-Extended](images/Git-Tutorial-2-small.png)
 
+| Step| Action                                                                                                                         
+| --- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Ⓐ   | James changes the Simutrans code in the repository on his PC. |                                                                                                           
+| Ⓑ   | James sends the change to the `jamespetts` repository on Github. |                                                                                                
 
-| Step| Action                                                                                                                         | Git code                               |
-| --- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| Ⓐ   | James changes the Simutrans code in the repository on his PC                                                                                                            | (We will study this later)|
-| Ⓑ   | James sends the change to the `jamespetts` repository on Github                                                                                                         | `$ git push`              |
+There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. But that change needs to be sent to the rest of the world. Simutrans uses a service called **GitHub** for this purpose. Like the centre of a hub-and-spoke wheel, GitHub can be used as the centre of a worldwide GitHub system.
 
-There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. The other is a repository on Github, in the cloud.
+***Fun fact**: Although Git was created by the makers of Linux, many developers at Microsoft also began to use it for their work too. It eventually became so important to the company that in 2018, Microsoft bought GitHub. The fact that these ancient enemies both use Git gives you some idea of how useful it is!*
+
+#### 1.2 The special role of `jamespetts`
+
+James sends the change to his repository on GitHub. It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
 
 ![1.3 - James changes Simutrans-Extended](images/Git-Tutorial-1.png)
 
+* ***TODO: Change "commit" to "change" ***
 
 | Step| Action                                                                                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it                                                         |
-| Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/)                                        |
-| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update Simutrans-Extended to the latest version|                          
+| Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it.                                                         |
+| Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/).                                        |
+| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update Simutrans-Extended to the latest version.|                          
+
+So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
+
+#### 1.3 Creating your own GitHub repository
+
 
 
 ## 2 Commits
