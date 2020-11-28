@@ -10,9 +10,9 @@ The source code for Simutrans-Extended is edited on a daily basis by people all 
 
 #### What is this tutorial for?
 
-While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. There are three key concepts that we need to understand: repositories, commits, and branches.
+While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. In particular, you will learn about three key concepts: repositories, commits, and branches.
 
-You may expect that a tutorial would start with installation instructions. But before we can do that, we should understand what repositories are.
+You have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. And the first is to understand repositories.
 
 
 ## 1 Repositories
