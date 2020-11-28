@@ -60,9 +60,11 @@ We want your changes to also be spread around the world, but that need to be che
 | ----| ------ | --- ---- |
 | Ⓕ  | Create a Github account [on their website](https://github.com/join). If you can use the same username as you do on the International Simutrans Forum, you might want to use it on Github too. |          |
 | Ⓖ  | Log in using your new account, go to [the `jamespetts/simutrans-extended` repository](https://github.com/jamespetts/simutrans-extended) and click on the 'fork' button: ![Click on the far right of the Github header](images/Github-jamespetts-fork.png) |
-|     | This will copy the repository to your Github account. ||
+|     | This will copy the repository to your Github account. | |
 
 
+  
+  
 
 #### 1.4 Installing Git to your computer
 
@@ -74,11 +76,28 @@ If Git isn't already part of your Linux distribution, then it will certainly be 
 
 In Debian, Ubuntu, and related distros: `$ sudo apt install git-all`
 
-For RHEL, Fedora, CentOS, and friends, try: `$ sudo dnf install git-
-all`
+For RHEL, Fedora, CentOS, and friends, try: `$ sudo dnf install git-all`
 
 Over at OpenSUSE, it's: `$ zypper in git-core`
 
+What you are actually installing here is a set of command line tools.
+
+There is no official GUI for Linux. If you already use an IDE on Linux (*Visual Studio Code*, *JetBrains*, etc.) then it will probably have Git available in the program
+
+
+##### 1.4.2 MacOS
+
+On MacOS 10.9 and above, run `$ git --version`. If it says you already have Git, great! If not, then instructions for installing it should appear in your terminal.
+
+##### 1.4.3 Windows
+
+Because Git was created by Linus Torvalds, it was naturally designed in a Linux way and so it has two parts: commmand-line tools (for typing) and a GUI (using the mouse).
+
+The more important part contains the basic Git tools. You can download the latest version of Git for Windows [here](https://git-scm.com/download/win) and [here](https://gitforwindows.org/). That first link also has `.exe` files that will automatically install Git, which may be easier if you are a complete beginner.
+
+There are several GUI options. The official one is [Git for Windows](https://gitforwindows.org/). If you use *Microsoft Visual Studio*, *Visual Studio Code* or another IDE, then it should have installed Git already and you can adapt these instructions according to your IDE's manual.
+
+However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer, right-click in a blank space and you should see 
                                                                                                                          
 
 ## 2 Commits
