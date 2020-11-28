@@ -57,6 +57,28 @@ We want your changes to also be spread around the world, but that need to be che
 ![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3.png)
 
 | Step| Action | Git code |
+| ----| ------ | --- ---- |
+| Ⓕ  | Create a Github account [on their website](https://github.com/join). If you can use the same username as you do on the International Simutrans Forum, you might want to use it on Github too. |          |
+| Ⓖ  | Log in using your new account, go to [the `jamespetts/simutrans-extended` repository](https://github.com/jamespetts/simutrans-extended) and click on the 'fork' button: ![Click on the far right of the Github header](images/Github-jamespetts-fork.png) |
+|     | This will copy the repository to your Github account. ||
+
+
+
+#### 1.4 Installing Git to your computer
+
+This step will vary depending upon your operating system.
+
+##### 1.4.1 Linux
+
+If Git isn't already part of your Linux distribution, then it will certainly be available through your package manager.
+
+In Debian, Ubuntu, and related distros: `$ sudo apt install git-all`
+
+For RHEL, Fedora, CentOS, and friends, try: `$ sudo dnf install git-
+all`
+
+Over at OpenSUSE, it's: `$ zypper in git-core`
+
                                                                                                                          
 
 ## 2 Commits
