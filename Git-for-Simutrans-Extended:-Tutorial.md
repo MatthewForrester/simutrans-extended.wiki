@@ -6,7 +6,7 @@ This is a guide for new contributors to the open-source transport simulation Sim
 
 The source code for Simutrans-Extended is edited on a daily basis by people all around the world. So any one time there are slightly different versions of the program circulating on different people's computers. Git is a system that keeps track of all those different versions and of every change that is made to the program. It enables anyone to quickly see who made each change, when they made it, and (if used properly) why they made it. If a change turns out to be a mistake, it can be reverted (cancelled) with the minimum of difficulty. If two people edit the same line of code at the same time, Git will help them to reconcile their different versions.
 
-***Fun Fact:** The first version of Git was created in one weekend by Linus Torvalds, the founder of Linux. He needed something to keep track of changes to the Linux kernel, which is one of the world's biggest software projects. 'Git' is a British English insult for an unpleasant person and Torvalds [has explained](https://en.wikipedia.org/wiki/Git#Naming) that "I name all my projects after myself. First 'Linux', now 'git'"!*
+***Trivia:** The first version of Git was created in one weekend by Linus Torvalds, the founder of Linux. He needed something to keep track of changes to the Linux kernel, which is one of the world's biggest software projects. 'Git' is a British English insult for an unpleasant person and Torvalds [has explained](https://en.wikipedia.org/wiki/Git#Naming) that "I name all my projects after myself. First 'Linux', now 'git'"!*
 
 #### What is this tutorial for?
 
@@ -17,7 +17,7 @@ You have expected that a tutorial would start with installation instructions, bu
 
 ## 1 Repositories
 
-A repository is a collection of source code and information about it.
+A **repository** is a collection of source code and information about it.
 
 Remember, Git is a system for tracking changes. So let us see what repositories are involved in a single change to Simutrans-Extended by James, our project leader.
 
@@ -32,27 +32,32 @@ Remember, Git is a system for tracking changes. So let us see what repositories 
 
 There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. But that change needs to be sent to the rest of the world. Simutrans uses a service called **GitHub** for this purpose. Like the centre of a hub-and-spoke wheel, GitHub can be used as the centre of a worldwide GitHub system.
 
-***Fun fact**: Although Git was created by the makers of Linux, many developers at Microsoft also began to use it for their work too. It eventually became so important to the company that in 2018, Microsoft bought GitHub. The fact that these ancient enemies both use Git gives you some idea of how useful it is!*
+***Trivia**: Although Git was created by the makers of Linux, many developers at Microsoft also began to use it for their work too. It eventually became so important to the company that in 2018, Microsoft bought GitHub. The fact that these ancient enemies both use Git gives you some idea of how useful it is!*
 
 #### 1.2 The special role of `jamespetts`
 
-James sends the change to his repository on GitHub. It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
+To distribute his change across world, James sends it to his repository on GitHub. It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
 
-![1.3 - James changes Simutrans-Extended](images/Git-Tutorial-1.png)
+![1.2 - How jamespetts is used in distribution](images/Git-Tutorial-1.png)
 
 * ***TODO: Change "commit" to "change" ***
 
 | Step| Action                                                                                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it.                                                         |
+| Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it. Just afterwards, the code from `jamespetts` is distributed through [Arch Linux's AUR system](https://aur.archlinux.org/packages/simutrans-extended/).                                                         |
 | Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/).                                        |
 | Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update Simutrans-Extended to the latest version.|                          
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
+We want your changes to also be spread around the world, but that need to be checked before they are placed into `jamespetts`. So you need to create your own repository.
+
 #### 1.3 Creating your own GitHub repository
 
+![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3.png)
 
+| Step| Action | Git code |
+                                                                                                                         
 
 ## 2 Commits
 
