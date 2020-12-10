@@ -23,7 +23,7 @@ Remember, Git is a system for tracking changes. So let us see what repositories 
 
 #### 1.1 A single change to Simutrans-Extended
 
-![1.1 - James changes Simutrans-Extended](images/Git-Tutorial-2-small.png)
+![1.1 - James changes Simutrans-Extended](images/Git-Tutorial-2-small-bg.png)
 
 | Step| Action                                                                                                                         
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -38,7 +38,7 @@ There are two repositories involved so far. One is the repository on James' PC a
 
 To distribute his change across world, James sends it to his repository on GitHub. It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
 
-![1.2 - How jamespetts is used in distribution](images/Git-Tutorial-1.png)
+![1.2 - How jamespetts is used in distribution](images/Git-Tutorial-1-bg.png)
 
 | Step| Action                                                                                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -52,7 +52,7 @@ We want your changes to also be spread around the world, but they need to be che
 
 #### 1.3 Creating your own GitHub repository
 
-![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3.png)
+![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3-bg.png)
 
 | Step| Action | Git code |
 | ----| ------ | --- ---- |
