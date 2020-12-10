@@ -40,8 +40,6 @@ To distribute his change across world, James sends it to his repository on GitHu
 
 ![1.2 - How jamespetts is used in distribution](images/Git-Tutorial-1.png)
 
-* ***TODO: Change "commit" to "change" ***
-
 | Step| Action                                                                                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it. Just afterwards, the code from `jamespetts` is distributed through [Arch Linux's AUR system](https://aur.archlinux.org/packages/simutrans-extended/).                                                         |
@@ -50,7 +48,7 @@ To distribute his change across world, James sends it to his repository on GitHu
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
-We want your changes to also be spread around the world, but that need to be checked before they are placed into `jamespetts`. So you need to create your own repository.
+We want your changes to also be spread around the world, but they need to be checked before they are placed into `jamespetts`. So you need to create your own repository.
 
 #### 1.3 Creating your own GitHub repository
 
