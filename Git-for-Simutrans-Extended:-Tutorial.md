@@ -12,7 +12,7 @@ The source code for Simutrans-Extended is edited on a daily basis by people all 
 
 While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. In particular, you will learn about three key concepts: repositories, commits, and branches.
 
-You have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. And the first is to understand repositories.
+You may have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. And the first is to understand repositories.
 
 
 ## 1 Repositories
@@ -30,13 +30,18 @@ Remember, Git is a system for tracking changes. So let us see what repositories 
 | Ⓐ   | James changes the Simutrans code in the repository on his PC. |                                                                                                           
 | Ⓑ   | James sends the change to the `jamespetts` repository on Github. |                                                                                                
 
-There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. But that change needs to be sent to the rest of the world. Simutrans uses a service called **GitHub** for this purpose. Like the centre of a hub-and-spoke wheel, GitHub can be used as the centre of a worldwide GitHub system.
+There are two repositories involved so far. One is the repository on James' PC at home, where he edited the code. But that change needs to be sent to the rest of the world. Simutrans uses a service called **[GitHub](http://www.github.com)** for this purpose. Like the centre of a hub-and-spoke wheel, GitHub can be used as the centre of a worldwide network of Git repositories.
 
 ***Trivia**: Although Git was created by the makers of Linux, many developers at Microsoft also began to use it for their work too. It eventually became so important to the company that in 2018, Microsoft bought GitHub. The fact that these ancient enemies both use Git gives you some idea of how useful it is!*
 
+One person can have many repositories in GitHub. We're interested in James' Simutrans-Extended repository. It's easy to find: [http://www.github.com/jamespetts/simutrans-extended](http://www.github.com/jamespetts/simutrans-extended). We will just call it `jamespetts`.
+
+
 #### 1.2 The special role of `jamespetts`
 
-To distribute his change across world, James sends it to his repository on GitHub. It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
+To distribute his change across the world, James has sent it to his repository on GitHub.
+
+It's his personal repository, but `jamespetts` also plays a special role in the whole Simutrans-Extended development process:
 
 ![1.2 - How jamespetts is used in distribution](images/Git-Tutorial-1-bg.png)
 
