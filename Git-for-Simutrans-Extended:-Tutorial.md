@@ -49,7 +49,7 @@ It's his personal repository, but `jamespetts` also plays a special role in the 
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it. Just afterwards, the code from `jamespetts` is distributed through [Arch Linux's AUR system](https://aur.archlinux.org/packages/simutrans-extended/) to their users.                                                         |
 | Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/).                                        |
-| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update Simutrans-Extended to the latest version.|                          
+| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update their PC's copy of Simutrans-Extended to the latest version.|                          
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
@@ -60,7 +60,7 @@ We want your changes to also be spread around the world, but they need to be che
 ![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3-bg.png)
 
 | Step| Action | Git code |
-| ----| ------ | --- ---- |
+| ----| ------ | -------- |
 | Ⓕ  | Create a Github account [on their website](https://github.com/join). If you can use the same username as you do on the International Simutrans Forum, you might want to use it on Github too. |          |
 | Ⓖ  | Log in using your new account, go to [the `jamespetts/simutrans-extended` repository](https://github.com/jamespetts/simutrans-extended) and click on the 'fork' button: ![Click on the far right of the Github header](images/Github-jamespetts-fork.png) |
 |     | This will copy the repository to your Github account. | |
@@ -77,15 +77,21 @@ This step will vary depending upon your operating system.
 
 If Git isn't already part of your Linux distribution, then it will certainly be available through your package manager.
 
-In Debian, Ubuntu, and related distros: `$ sudo apt install git-all`
+In Debian, Ubuntu, and related distros: 
 
-For RHEL, Fedora, CentOS, and friends, try: `$ sudo dnf install git-all`
+`$ sudo apt install git-all`
 
-Over at OpenSUSE, it's: `$ zypper in git-core`
+For RHEL, Fedora, CentOS, and friends, try: 
+
+`$ sudo dnf install git-all`
+
+Over at OpenSUSE, it's: 
+
+`$ zypper in git-core`
 
 What you are actually installing here is a set of command line tools.
 
-There is no official GUI for Linux. If you already use an IDE on Linux (*Visual Studio Code*, *JetBrains*, etc.) then it will probably have Git available in the program
+There is no official GUI for Linux. If you already use an IDE on Linux (*Visual Studio Code*, *JetBrains*, *KDevelop*, etc.) then it will probably have Git available in the program. You can consult the IDE's manual for specifics, but it is worth following the steps in this tutorial once to understand Simutrans procedures. 
 
 
 ##### 1.4.2 MacOS
