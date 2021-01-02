@@ -65,3 +65,9 @@ $ git revert --abort
 ```bash
 $ git remote add <NEW-REPO> <http://THEIR.REPO.URL>
 ```
+
+#### Make the current branch track a remote branch
+
+```bash
+$ git branch -u <THEIR-REPO>/<THEIR-BRANCH>
+```
