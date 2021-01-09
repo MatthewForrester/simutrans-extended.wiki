@@ -109,6 +109,10 @@ There are several GUI options. The official one is [Git for Windows](https://git
 However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer, right-click in a blank space and you should see 
                                                                                                                          
 
+##### 1.5 Creating a personal access token
+
+
+
 ## 2 Commits
 
 #### Git is a system for tracking changes (commits)
