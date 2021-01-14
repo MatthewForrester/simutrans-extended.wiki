@@ -65,7 +65,15 @@ We want your changes to also be spread around the world, but they need to be che
 | Ⓖ  | Log in using your new account, go to [the `jamespetts/simutrans-extended` repository](https://github.com/jamespetts/simutrans-extended) and click on the 'fork' button: ![Click on the far right of the Github header](images/Github-jamespetts-fork.png) |
 |     | This will copy the repository to your Github account. |
 
-Next we will transfer the repository from GitHub to your computer (Ⓗ), but that requires installing Git to your computer.
+#### 1.3.1 <a name="find-GH-repository"></a> Find your own GitHub repository
+
+Let's check that worked:
+  * Open a new tab in your browser.
+  * Type in `https://github.com/YOUR-GITHUB-USERNAME/`
+  * You should see a link to your new repository on GitHub.
+  * Click on the link and you should see the home page of the repository.
+
+Keep that page open, because you wil need it when you transfer the repository from GitHub to your computer (step Ⓗ in the diagram, or section 1.6 of this tutorial). Before that, we need to install Git on your computer.
 
 #### 1.4 Installing Git to your computer
 
@@ -112,17 +120,25 @@ If you choose this option, then a new window will open with a command line where
 
 #### 1.5 Choose a directory for your repository
 
-You can put your repository anywhere on your computer's hard drive or SSD, but there are two restrictions.
+Now you have installed Git onto your computer, you must choose a directory for your repository. You can put your repository anywhere on your computer's hard drive or SSD, but there are two restrictions.
 
-Firstly, you will need enough space - see the list of Simutrans repositories.
+Firstly, you will need enough space; most Simutrans repositories are a couple of gigabytes.
 
-For security reasons, the repository must be placed on a filesystem that is native to your operating system. If you don't know what that means, then anywhere on your computer's hard drive is fine.
+TODO: Make and link to list of repository sizes.
 
-If you are using Linux, that will usually be an `ext3` or `ext4`
+Secondly, the repository should be placed on a filesystem that is native to your operating system. If you don't know what that means, then anywhere on your computer's hard drive should be fine.
 
-#### 1.5 Cloning your repository to your computer
+##### 1.5.1. Note for dual-boot systems
 
+The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot"). In this situation, it's common to have three filesystems: the Linux system (ext3/ext4), the Windows system (NTFS), and a shared data partition (NTFS or FAT). Putting the Git repository on the shared data partition has security risks. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you need both, then Git makes it easy to stay in sync.
 
+##### 1.5.2 Note on USB sticks
+
+You can put a Git repository on a USB stick, but editing it there carries security risks, so it is not recommended.
+
+#### 1.6 Cloning your repository to your computer (Ⓗ)
+
+* [Go to the GitHub page for your repository](#find-GH-repository) 
 
 ## 2 Commits
 
