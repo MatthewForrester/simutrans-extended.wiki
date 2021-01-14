@@ -59,15 +59,13 @@ We want your changes to also be spread around the world, but they need to be che
 
 ![1.3 - Creating your own GitHub repository](images/Git-Tutorial-3-bg.png)
 
-| Step| Action | Git code |
-| ----| ------ | -------- |
-| Ⓕ  | Create a Github account [on their website](https://github.com/join). If you can use the same username as you do on the International Simutrans Forum, you might want to use it on Github too. |          |
+| Step| Action |
+| ----| ------ |
+| Ⓕ  | Create a Github account [on their website](https://github.com/join). If you have a username on the International Simutrans Forum, you might want to use it on Github too. |
 | Ⓖ  | Log in using your new account, go to [the `jamespetts/simutrans-extended` repository](https://github.com/jamespetts/simutrans-extended) and click on the 'fork' button: ![Click on the far right of the Github header](images/Github-jamespetts-fork.png) |
-|     | This will copy the repository to your Github account. | |
+|     | This will copy the repository to your Github account. |
 
-
-  
-  
+Next we will transfer the repository from GitHub to your computer (Ⓗ), but that requires installing Git to your computer.
 
 #### 1.4 Installing Git to your computer
 
@@ -77,22 +75,21 @@ This step will vary depending upon your operating system.
 
 If Git isn't already part of your Linux distribution, then it will certainly be available through your package manager.
 
-In Debian, Ubuntu, and related distros: 
+In Debian, Ubuntu, and related distros:
 
 `$ sudo apt install git-all`
 
-For RHEL, Fedora, CentOS, and friends, try: 
+For RHEL, Fedora, CentOS, and friends, try:
 
 `$ sudo dnf install git-all`
 
-Over at OpenSUSE, it's: 
+Over at OpenSUSE, it's:
 
 `$ zypper in git-core`
 
 What you are actually installing here is a set of command line tools.
 
-There is no official GUI for Linux. If you already use an IDE on Linux (*Visual Studio Code*, *JetBrains*, *KDevelop*, etc.) then it will probably have Git available in the program. You can consult the IDE's manual for specifics, but it is worth following the steps in this tutorial once to understand Simutrans procedures. 
-
+There is no official GUI for Linux. If you already use an IDE on Linux (*Visual Studio Code*, *JetBrains*, *KDevelop*, etc.) then it will probably have Git available in the program. You can consult the IDE's manual for specifics, but it is worth following the steps in this tutorial once to understand Simutrans procedures.
 
 ##### 1.4.2 MacOS
 
@@ -106,10 +103,24 @@ The more important part contains the basic Git tools. You can download the lates
 
 There are several GUI options. The official one is [Git for Windows](https://gitforwindows.org/). If you use *Microsoft Visual Studio*, *Visual Studio Code* or another IDE, then it should have installed Git already and you can adapt these instructions according to your IDE's manual.
 
-However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer, right-click in a blank space and you should see 
+However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer and right-click in a blank space, then you should see a new item,  `Git Bash here`:
+
+![1.4.3 Git for Windows right-click menu](images/Git-for-Windows-menu.png)
+
+If you choose this option, then a new window will open with a command line where you can enter Git commands.
                                                                                                                          
 
-##### 1.5 Creating a personal access token
+#### 1.5 Choose a directory for your repository
+
+You can put your repository anywhere on your computer's hard drive or SSD, but there are two restrictions.
+
+Firstly, you will need enough space - see the list of Simutrans repositories.
+
+For security reasons, the repository must be placed on a filesystem that is native to your operating system. If you don't know what that means, then anywhere on your computer's hard drive is fine.
+
+If you are using Linux, that will usually be an `ext3` or `ext4`
+
+#### 1.5 Cloning your repository to your computer
 
 
 
