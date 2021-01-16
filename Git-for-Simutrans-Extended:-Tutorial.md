@@ -115,8 +115,7 @@ However, this tutorial will assume you are using the command line, so that we ca
 
 ![1.4.3 Git for Windows right-click menu](images/Git-for-Windows-menu.png)
 
-If you choose this option, then a new window will open with a command line where you can enter Git commands.
-                                                                                                                         
+If you choose this option, then a new window will open with a command line where you can enter Git commands.                                                                                                                       
 
 #### 1.5 Choose a directory for your repository
 
@@ -128,17 +127,14 @@ TODO: Make and link to list of repository sizes.
 
 Secondly, the repository should be placed on a filesystem that is native to your operating system. If you don't know what that means, then anywhere on your computer's hard drive should be fine.
 
-##### 1.5.1. Note for dual-boot systems
+##### 1.5.1. Note for dual-boot systems and USB sticks
 
-The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot"). In this situation, it's common to have three filesystems: the Linux system (ext3/ext4), the Windows system (NTFS), and a shared data partition (NTFS or FAT). Putting the Git repository on the shared data partition has security risks. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you need both, then Git makes it easy to stay in sync.
-
-##### 1.5.2 Note on USB sticks
-
-You can put a Git repository on a USB stick, but editing it there carries security risks, so it is not recommended.
+The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot") and use a shared partition (NTFS or FAT) for data. Putting the repository on the shared partition (or a USB stick) [requires a special set-up](https://askubuntu.com/questions/423072/sharing-git-repo-on-ntfs-partition-between-linux-windows-dualboot/876908#876908) that is beyond the scope of this tutorial. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you need both, then Git makes it easy to stay in sync.
 
 #### 1.6 Cloning your repository to your computer (Ⓗ)
 
 * [Go to the GitHub page for your repository](#find-GH-repository) 
+
 
 ## 2 Commits
 
