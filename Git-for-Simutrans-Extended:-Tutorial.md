@@ -49,7 +49,7 @@ It's his personal repository, but `jamespetts` also plays a special role in the 
 | --- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Ⓒ   | Every night at 0500 London time, the Bridgewater-Brunel server takes the code from `jamespetts` and compiles it. Just afterwards, the code from `jamespetts` is distributed through [Arch Linux's AUR system](https://aur.archlinux.org/packages/simutrans-extended/) to their users.                                                         |
 | Ⓓ    | Anyone can download the compiled game from [the Bridgewater-Brunel website](http://bridgewater-brunel.me.uk/downloads/nightly/).                                        |
-| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update their PC's copy of Simutrans-Extended to the latest version.|                          
+| Ⓔ    | Anyone can use the *[Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip)* program to update their PC's copy of Simutrans-Extended to the latest version.|
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
@@ -133,7 +133,10 @@ The most likely time when it is not fine is if you have installed both Linux and
 
 #### 1.6 Cloning your repository to your computer (Ⓗ)
 
-* [Go to the GitHub page for your repository](#find-GH-repository) 
+* [Go to the GitHub page for your repository](#find-GH-repository).
+* Click on the green 'Code' button and then the 'copy' icon underneath: ![The GitHub clone box](images/GitHub-clone-box.png). This will copy the GitHub address of your repository .
+* Now open Git in the directory that you want to use
+* Enter `git clone ` and then paste the address you just copied.
 
 
 ## 2 Commits
