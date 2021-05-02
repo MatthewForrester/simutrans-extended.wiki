@@ -81,9 +81,9 @@ If necessary, add the upstream repository as `upstream`
 $ git remote add upstream https://github.com/<THEIR-USERNAME>/<THEIR-REPO>.git
 ```
 
-First step is to make sure that you are on your main branch you want to update!
+First, critical, step is to make sure that you are on your main branch and have committed any changes!
 ```bash
-$ git checkout -vv
+$ git status
 $ git fetch upstream
 $ git rebase upstream/main
 ```
