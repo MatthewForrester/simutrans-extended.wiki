@@ -71,3 +71,30 @@ $ git remote add <NEW-REPO> <http://THEIR.REPO.URL>
 ```bash
 $ git branch -u <THEIR-REPO>/<THEIR-BRANCH>
 ```
+
+#### Rebase forked main branch onto upstream main branch
+
+Change `main` to `master` if the repositories predate that change
+
+If necessary, add the upstream repository as `upstream`
+```bash
+$ git remote add upstream https://github.com/<THEIR-USERNAME>/<THEIR-REPO>.git
+```
+
+First step is to make sure that you are on your main branch you want to update!
+```bash
+$ git checkout -vv
+$ git fetch upstream
+$ git rebase upstream/main
+```
+
+You now need to push these changes to your own repo on GitHub. Use `--force` because otherwise git prefers the GitHub version
+```bash
+$ git push origin main --force
+```
+
+If necessary, rebase the branch you are working on
+```bash
+$ git checkout <BRANCH-NAME>
+$ git rebase main
+```
