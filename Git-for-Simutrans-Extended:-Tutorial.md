@@ -154,3 +154,7 @@ Sometimes you need to think on two different levels to achieve something. If you
 #### Black Lives Matter to Git
 
 When you create a new Git system, you begin with just one branch; it's the trunk of the tree. Traditionally, this was called the `master` branch. However, many people in the United States think about slavery when they hear the word 'master'. When you see slavery on every page, it's hard to concentrate on your coding. So Git systems created since October 2020 usually have a `main` branch instead of a `master` branch. Changing `master` to `main` for existing repositories is much more difficult though. [Tools to make the change possible are due for release later in 2020.](https://github.com/github/renaming) This tutorial will refer to the `main` branch, but if you see `master` branch then it means the same thing as `main`.
+
+TODO: Explain how to register your name and (GitHub-anonymized) e-mail address in ~/.gitconfig [and the Windows equivalent]
+
+TODO: Explain how to add [pretty graph aliases](https://stackoverflow.com/questions/1838873/visualizing-branch-topology-in-git/34467298#34467298) to ~./gitconfig. Remember the code will have CC BY-SA licencce.
