@@ -12,14 +12,14 @@ The source code for Simutrans-Extended is edited on a daily basis by people all 
 
 While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. In particular, you will learn about three key concepts: repositories, commits, and branches.
 
-You may have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. The first is to understand repositories.
+You may have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. The first step is to understand repositories.
 
 
 ## 1 Repositories
 
 A **repository** is a collection of source code and information about it.
 
-Remember, Git is a system for tracking changes. So let us see what repositories are involved in a single change to Simutrans-Extended by James, our project leader.
+Remember, Git is a system for tracking changes. So let us see what repositories are involved in a single change to Simutrans-Extended by James Petts, our project leader.
 
 #### 1.1 A single change to Simutrans-Extended
 
@@ -53,7 +53,7 @@ It's his personal repository, but `jamespetts` also plays a special role in the 
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
-We want your changes to also be spread around the world, but they need to be checked before they are placed into `jamespetts`. So you need to create your own repository.
+We want your changes to spread around the world too. But we have seen that `jamespetts` has a special role. So instead of sending your changes to `jamespetts`, you will need to send your changes to your own repository on GitHub.
 
 #### 1.3 Creating your own GitHub repository
 
@@ -69,9 +69,11 @@ We want your changes to also be spread around the world, but they need to be che
 
 Let's check that worked:
   * Open a new tab in your browser.
-  * Type in `https://github.com/YOUR-GITHUB-USERNAME/`
+  * Type in `https://github.com/YOUR-GITHUB-USERNAME/simutrans-extended`
   * You should see a link to your new repository on GitHub.
   * Click on the link and you should see the home page of the repository.
+
+********TODO: Compare personal and repo landing pages**********
 
 Keep that page open, because you wil need it when you transfer the repository from GitHub to your computer (step Ⓗ in the diagram, or section 1.6 of this tutorial). Before that, we need to install Git on your computer.
 
@@ -81,7 +83,7 @@ This step will vary depending upon your operating system.
 
 ##### 1.4.1 Linux
 
-If Git isn't already part of your Linux distribution, then it will certainly be available through your package manager.
+Many Linux distributions install Git by default. If it's not there already, then it will certainly be available through your package manager.
 
 In Debian, Ubuntu, and related distros:
 
@@ -105,9 +107,9 @@ On MacOS 10.9 and above, run `$ git --version`. If it says you already have Git,
 
 ##### 1.4.3 Windows
 
-Because Git was created by Linus Torvalds, it was naturally designed in a Linux way and so it has two parts: commmand-line tools (for typing) and a GUI (using the mouse).
+Because Git was created by Linus Torvalds, it was naturally designed in a Linux way and so the basic tools use the commmand-line (for typing). A GUI (using the mouse) is an optional extra.
 
-The more important part contains the basic Git tools. You can download the latest version of Git for Windows [here](https://git-scm.com/download/win) and [here](https://gitforwindows.org/). That first link also has `.exe` files that will automatically install Git, which may be easier if you are a complete beginner.
+So the more important part is the basic Git tools. You can download the latest version of Git for Windows [here](https://git-scm.com/download/win) and [here](https://gitforwindows.org/). That first link also has `.exe` files that will automatically install Git, which may be easier if you are a complete beginner.
 
 There are several GUI options. The official one is [Git for Windows](https://gitforwindows.org/). If you use *Microsoft Visual Studio*, *Visual Studio Code* or another IDE, then it should have installed Git already and you can adapt these instructions according to your IDE's manual.
 
@@ -121,15 +123,13 @@ If you choose this option, then a new window will open with a command line where
 
 Now you have installed Git onto your computer, you must choose a directory for your repository. You can put your repository anywhere on your computer's hard drive or SSD, but there are two restrictions.
 
-Firstly, you will need enough space; most Simutrans repositories are a couple of gigabytes.
-
-TODO: Make and link to list of repository sizes.
+Firstly, you will need enough space. At the time of writing, my Simutrans-Extended repository was 158 MB, though repositories do naturally get bigger and smaller as we make changes.
 
 Secondly, the repository should be placed on a filesystem that is native to your operating system. If you don't know what that means, then anywhere on your computer's hard drive should be fine.
 
 ##### 1.5.1. Note for dual-boot systems and USB sticks
 
-The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot") and use a shared partition (NTFS or FAT) for data. Putting the repository on the shared partition (or a USB stick) [requires a special set-up](https://askubuntu.com/questions/423072/sharing-git-repo-on-ntfs-partition-between-linux-windows-dualboot/876908#876908) that is beyond the scope of this tutorial. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you need both, then Git makes it easy to stay in sync.
+The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot") and use a shared partition (NTFS or FAT) for data. Putting the repository on the shared partition (or a USB stick) [requires a special set-up](https://askubuntu.com/questions/423072/sharing-git-repo-on-ntfs-partition-between-linux-windows-dualboot/876908#876908) that is beyond the scope of this tutorial. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you want both, then it'ss easy to keep the two in sync through GitHub.
 
 #### 1.6 Cloning your repository to your computer (Ⓗ)
 
