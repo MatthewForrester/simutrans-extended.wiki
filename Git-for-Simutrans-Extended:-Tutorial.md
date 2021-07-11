@@ -149,6 +149,21 @@ Right now your local repository is an exact copy of the `jamespetts` repository 
 
 From the point of view of your local repository, other Simutrans-Extended repositories are called remote repositories, or **remotes** for short. Remotes can be anywhere on the Internet, but in practice all of yours are likely to be on GitHub.
 
+Your local repository comes with one remote already set up: your own Simutrans-Extended repository on GitHub. This always has the name **origin**. Let's check it's there.
+
+* Open Git in your local repository (inside the `simutrans-extended` directory with the source code)
+* Run `git remote -v`
+* You should see something like this:
+![A command line showing the origin repository](images/Git-remote-origin.png)
+* You should see that you have a remote called `origin` and the address is the same one that you used for cloning. It's listed twice because changes can be made to and from remote repositories.
+
+However, we want Git to fetch changes from `jamespetts`, because that repository plays a special role in Simutrans-Extended. We will give that repository the name **upstream**, because most changes will flow from `jamespetts` to your local repository, like water flowing down a river.
+
+* Run `git remote add upstream https://github.com/jamespetts/simutrans-extended.git`
+* Run `git fetch upstream`
+* Run `git branch -u upstream/master`
+* And to check it run `git remote -v` again
+
 ##### 1.7.2 Fetching and pulling changes
 
 ## 2 Commits
