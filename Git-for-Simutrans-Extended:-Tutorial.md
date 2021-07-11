@@ -137,7 +137,19 @@ The most likely time when it is not fine is if you have installed both Linux and
 * Click on the green 'Code' button and then the 'copy' icon underneath: ![The GitHub clone box](images/GitHub-clone-box.png). This will copy the GitHub address of your repository .
 * Now open Git in the directory that you want to use
 * Enter `git clone ` and then paste the address you just copied.
+* You will see Git copy your repository to your PC. This may take a few minutes.
+* Open your favourite file manager and open the directory that you chose. There should now be a `simutrans-extended` subdirectory in it. Open the subdirectory and you can see the Simutrans-Extended source code.
+* In the rest of this tutorial, we will call this your **local** repository.
 
+#### 1.7 Keeping your repository up to date
+
+Right now your local repository is an exact copy of the `jamespetts` repository on GitHub. Git does *not* update your local repository automatically. But Simutrans is always changing, so your local repository will soon become out of date. We will need to tell Git where to take changes from.
+
+##### 1.7.1 Setting up remotes
+
+From the point of view of your local repository, other Simutrans-Extended repositories are called remote repositories, or **remotes** for short. Remotes can be anywhere on the Internet, but in practice all of yours are likely to be on GitHub.
+
+##### 1.7.2 Fetching and pulling changes
 
 ## 2 Commits
 
