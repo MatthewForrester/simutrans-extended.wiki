@@ -134,8 +134,8 @@ The most likely time when it is not fine is if you have installed both Linux and
 #### 1.6 Cloning your repository to your computer (Ⓗ)
 
 * [Go to the GitHub page for your repository](#find-GH-repository).
-* Click on the green 'Code' button and then the 'copy' icon underneath: ![The GitHub clone box](images/GitHub-clone-box.png).
-This will copy the GitHub address of your repository .
+* Click on the green 'Code' button and then the 'copy' icon underneath: ![The GitHub clone box](images/GitHub-clone-box.png).  
+This will copy the GitHub address of your repository.
 * Now open Git in the directory that you want to use
 * Enter `git clone ` and then paste the address you just copied.
 * You will see Git copy your repository to your PC. This may take a few minutes.
