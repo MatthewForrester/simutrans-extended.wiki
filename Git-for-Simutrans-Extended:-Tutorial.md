@@ -113,7 +113,7 @@ So the more important part is the basic Git tools. You can download the latest v
 
 There are several GUI options. The official one is [Git for Windows](https://gitforwindows.org/). If you use *Microsoft Visual Studio*, *Visual Studio Code* or another IDE, then it should have installed Git already and you can adapt these instructions according to your IDE's manual.
 
-<a name="#Windows-Git_prompt"></a>
+<a name="#Windows-Git-prompt"></a>
 However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer and right-click in a blank space, then you should see a new item,  `Git Bash here`:
 
 ![1.4.3 Git for Windows right-click menu](images/Git-for-Windows-menu.png)
@@ -153,7 +153,7 @@ From the point of view of your local repository, other Simutrans-Extended reposi
 
 Your local repository comes with one remote already set up: your own Simutrans-Extended repository on GitHub. This always has the name **origin**. Let's check it's there.
 
-* Open a terminal in your local repository (inside the `simutrans-extended` directory with the source code) [*Windows users should [open Git Bash Here](#Windows-Git_prompt)*]
+* Open a terminal in your local repository (inside the `simutrans-extended` directory with the source code) [*Windows users should [open Git Bash Here](#Windows-Git-prompt)*]
 * Run `git remote -v`
 * You should see something like this:
 ![A command line showing the origin repository](images/Git-remote-origin.png)
