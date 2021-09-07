@@ -4,7 +4,7 @@ This is a guide for new contributors to the open-source transport simulation Sim
 
 #### What is Git and why do we use it?
 
-The source code for Simutrans-Extended is edited on a daily basis by people all around the world. So any one time there are slightly different versions of the program saved on different people's computers. Git is a system that tracks all those different versions and every change that is made to the program. It enables anyone to quickly see who made each change, when they made it, and (if used properly) why they made it. If a change turns out to be a mistake, it can be automatically reverted (cancelled). If two people edit the same line of code at the same time, Git will help them to reconcile their different versions.
+The source code for Simutrans-Extended is edited on a daily basis by people all around the world. So there are slightly different versions of the program saved on different people's computers. Git is a system that tracks all those different versions and every change that is made to the program. It enables anyone to quickly see who made each change, when they made it, and (if used properly) why they made it. If a change turns out to be a mistake, it can be automatically reverted (cancelled). If two people edit the same line of code at the same time, Git will help them to reconcile their different versions.
 
 ***Trivia:** The first version of Git was created in one weekend by Linus Torvalds, the founder of Linux. He needed something to keep track of changes to the Linux kernel, which is one of the world's biggest software projects. 'Git' is a British English insult for an unpleasant person and Torvalds [has explained](https://en.wikipedia.org/wiki/Git#Naming) that "I name all my projects after myself. First 'Linux', now 'git'"!*
 
@@ -53,7 +53,7 @@ It's his personal repository, but `jamespetts` also plays a special role in the 
 
 So any change that is made to `jamespetts` will automatically reach most, if not all, players of Simutrans-Extended.
 
-We want your changes to spread around the world too. But we have seen that `jamespetts` has a special role. So instead of sending your changes to `jamespetts`, you will need to send your changes to your own repository on GitHub.
+We want your changes to spread around the world too. But you can't use James' personal repository. So instead of sending your changes to `jamespetts`, you will need to send your changes to your own repository on GitHub.
 
 #### 1.3 Creating your own GitHub repository
 
@@ -129,7 +129,7 @@ Secondly, the repository should be placed on a filesystem that is native to your
 
 ##### 1.5.1. Note for dual-boot systems and USB sticks
 
-The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot") and use a shared partition (NTFS or FAT) for data. Putting the repository on the shared partition (or a USB stick) [requires a special set-up](https://askubuntu.com/questions/423072/sharing-git-repo-on-ntfs-partition-between-linux-windows-dualboot/876908#876908) that is beyond the scope of this tutorial. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you want both, then it'ss easy to keep the two in sync through GitHub.
+The most likely time when it is not fine is if you have installed both Linux and Windows to the same computer ("dual boot") and use a shared partition (NTFS or FAT) for data. Putting the repository on the shared partition (or a USB stick) [requires a special set-up](https://askubuntu.com/questions/423072/sharing-git-repo-on-ntfs-partition-between-linux-windows-dualboot/876908#876908) that is beyond the scope of this tutorial. Put the repository on the Linux filesystem if you want to use it on Linux. If you want to use it on Windows, use an NTFS filesystem. If you want both, then it's easy to keep the two in sync through GitHub.
 
 #### 1.6 Cloning your repository to your computer (Ⓗ)
 
