@@ -105,7 +105,7 @@ There is no official GUI for Linux. If you already use an IDE on Linux (*Visual 
 
 On MacOS 10.9 and above, run `$ git --version`. If it says you already have Git, great! If not, then instructions for installing it should appear in your terminal.
 
-##### 1.4.3 <a name="#Windows-Git-prompt"></a> Windows
+##### 1.4.3 Windows
 
 Because Git was created by Linus Torvalds, it was naturally designed in a Linux way and so the basic tools use the commmand-line (for typing). A GUI (using the mouse) is an optional extra.
 
@@ -113,6 +113,7 @@ So the more important part is the basic Git tools. You can download the latest v
 
 There are several GUI options. The official one is [Git for Windows](https://gitforwindows.org/). If you use *Microsoft Visual Studio*, *Visual Studio Code* or another IDE, then it should have installed Git already and you can adapt these instructions according to your IDE's manual.
 
+<a name="Windows-Git-prompt"></a> 
 However, this tutorial will assume you are using the command line, so that we can give the same instructions for Linux, Mac, and Windows. After installing Git, open any folder in Windows Explorer and right-click in a blank space, then you should see a new item,  `Git Bash here`:
 
 ![1.4.3 Git for Windows right-click menu](images/Git-for-Windows-menu.png)
