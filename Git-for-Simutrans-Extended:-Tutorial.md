@@ -155,18 +155,29 @@ Your local repository comes with one remote already set up: your own Simutrans-E
 
 * Open a terminal in your local repository (inside the `simutrans-extended` directory with the source code). Windows users, remember you need to [open Git Bash](#Windows-Git-prompt) there.
 * Run `git remote -v`
-* You should see something like this:
+* You should see something like this:  
 ![A command line showing the origin repository](images/Git-remote-origin.png)
 * You should see that you have a remote called `origin` and the address is the same one that you used for cloning. It's listed twice because changes can be made to and from remote repositories.
 
-However, we want Git to fetch changes from `jamespetts`, because that repository plays a special role in Simutrans-Extended. We will give that repository the name **upstream**, because most changes will flow from `jamespetts` to your local repository, like water flowing down a river.
+However, we want Git to get changes from `jamespetts`, because that repository plays a special role in Simutrans-Extended. We will give that repository the name **upstream**, because most changes will flow from `jamespetts` to your local repository, like water flowing down a river.
 
 * Run `git remote add upstream https://github.com/jamespetts/simutrans-extended.git`
 * Run `git fetch upstream`
 * Run `git branch -u upstream/master`
 * And to check it run `git remote -v` again
 
-##### 1.7.2 Fetching and pulling changes
+##### 1.7.2 Pulling changes from jamespetts/upstream
+
+Now we are ready to take the changes made on `jamespetts` and apply them to your repository. In Git, this is called **pulling** changes. From the point of view of your repository, `jamespetts` is `upstream`.
+
+![1.7.2 Pulling changes from jamespetts/upstream](images/Git-Tutorial-4-bg.png)  
+
+| Step| Action |
+| ----| ------ |
+| Ⓙ  | Run `git pull upstream` |
+
+
+##### 1.7.3 Fetching vs pulling changes
 
 ## 2 Commits
 
