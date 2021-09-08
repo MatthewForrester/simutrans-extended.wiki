@@ -168,9 +168,9 @@ However, we want Git to get changes from `jamespetts`, because that repository p
 
 ##### 1.7.2 Pulling changes from jamespetts/upstream
 
-Now we are ready to take the changes made on `jamespetts` and apply them to your repository. In Git, this is called **pulling** changes. From the point of view of your repository, `jamespetts` is `upstream`.
+Now we are ready to take the changes made on `jamespetts` and apply them to your repository. In Git, this is called **pulling** changes (from somewhere else to your PC). From the point of view of your repository, `jamespetts` is `upstream`.
 
-![1.7.2 Pulling changes from jamespetts/upstream](images/Git-Tutorial-4-bg.png)  
+![1.7.2 Pulling changes from jamespetts/upstream](images/Git-Tutorial-4-bg.png)
 
 | Step| Action |
 | ----| ------ |
