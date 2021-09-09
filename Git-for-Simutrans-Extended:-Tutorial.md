@@ -12,6 +12,8 @@ The source code for Simutrans-Extended is edited on a daily basis by people all 
 
 While Git is a very clever system, it is not easy to use. And because Simutrans is much older than Git, some of the ways that we work are a little different from the way most online tutorials expect. This tutorial aims to introduce you to Git and to the way that Simutrans uses it. In particular, you will learn about three key concepts: repositories, commits, and branches.
 
+TODO: Add XKCD.
+
 You may have expected that a tutorial would start with installation instructions, but actually there are some steps that we should take before that. The first step is to understand repositories.
 
 
@@ -196,5 +198,7 @@ Sometimes you need to think on two different levels to achieve something. If you
 When you create a new Git system, you begin with just one branch; it's the trunk of the tree. Traditionally, this was called the `master` branch. However, many people in the United States think about slavery when they hear the word 'master'. When you see slavery on every page, it's hard to concentrate on your coding. So Git systems created since October 2020 usually have a `main` branch instead of a `master` branch. Changing `master` to `main` for existing repositories is much more difficult though. [Tools to make the change possible are due for release later in 2020.](https://github.com/github/renaming) This tutorial will refer to the `main` branch, but if you see `master` branch then it means the same thing as `main`.
 
 TODO: Explain how to register your name and (GitHub-anonymized) e-mail address in ~/.gitconfig [and the Windows equivalent]
+
+TODO: Add XKCD about commits in that section.
 
 TODO: Explain how to add [pretty graph aliases](https://stackoverflow.com/questions/1838873/visualizing-branch-topology-in-git/34467298#34467298) to ~./gitconfig. Remember the code will have CC BY-SA licencce.
