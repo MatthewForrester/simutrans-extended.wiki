@@ -11,7 +11,7 @@ Source unless stated otherwise: Relevant Wikipedia articles, 21-09-12
 § This was the subscribed capital, not construction cost (likely larger due to loans). And the cable-drawn line only ran one carriage per hour.
 
 # Regular railways in GB
-Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh Review* (October 1846: 479-531), p.491. Downloaded from [http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf](http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf), 21-09-12.
+Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh Review* (Vol. LXXXIV No. 170: October 1846: 479-531), p.491. Downloaded from [http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf](http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf), 21-09-12.
 
 |Date|Category|Approx. Cost/mile|
 |----|--------|-----------------|
