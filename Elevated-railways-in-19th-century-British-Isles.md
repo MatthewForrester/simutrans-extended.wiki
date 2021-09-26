@@ -19,6 +19,7 @@ Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh R
 | " |Way and works|£22,000|
 | " |Office and sundries|£1,000|
 | " |Locomotive power and working stock|£8,000|
-| " |Total capital absorbed|£35,000|
+| " |Total capital cost (standard gauge)|£35,000|
+| " |Total capital cost (broad gauge)|>£40,000|
 
 "Excluding only a few obviously exceptional ones. ... Such for example as the London and Blackwall, the London & Greenwich, and for which, on the other hand, have been completed at an exceptionaly low rate."
