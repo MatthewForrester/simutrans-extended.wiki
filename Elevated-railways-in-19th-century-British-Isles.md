@@ -12,3 +12,13 @@ Source unless stated otherwise: Relevant Wikipedia articles, 21-09-12
 
 # Regular railways in GB
 Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh Review* (October 1846: 479-531), p.491. Downloaded from [http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf](http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf), 21-09-12.
+
+|Date|Category|Approx. Cost/mile|
+|----|--------|-----------------|
+|1846|Cost of land|£4,000|
+| " |Way and works|£22,000|
+| " |Office and sundries|£1,000|
+| " |Locomotive power and working stock|£8,000|
+| " |Total capital absorbed|£35,000|
+
+"Excluding only a few obviously exceptional ones. ... Such for example as the London and Blackwall, the London & Greenwich, and for which, on the other hand, have been completed at an exceptionaly low rate."
