@@ -5,8 +5,8 @@ Source unless stated otherwise: Relevant Wikipedia articles, 21-09-12
 |----|-------|--------|------|----------|-----------------|
 |1836-38|London and Greenwich Railway|Double-track brick viaduct|3.5 miles|["nearly a £1 million"](https://spartacus-educational.com/RAgreenwich.htm)|£285,000|
 |1867-68|West Side and Yonkers Patent Railway|Single [iron?] columns, single-track|½ mile|US$100,000§ = [£15,000](https://www.measuringworth.com/datasets/exchangepound/)|~£7,500|
-|1882 Act|Liverpool Overhead Railway [Estimate]|Conventional double-track for steam|6 miles?|£585,000 @|£97,500|
-|1889-93|Liverpool Overhead Railway|Double-track wrought iron girders for electric|6 miles as crow flies|£466,000 @|£78,000|
+|1882 Act|Liverpool Overhead Railway [Estimate, steam traction]|Conventional double-track|6 miles?|£585,000 @|£97,500|
+|1889-93|Liverpool Overhead Railway [As built, electric traction|Double-track wrought iron girders on steel columns|6 miles as crow flies|£466,000 @|£78,000|
 |1888-92|Chicago and South Side Rapid Transit Railroad|?|3.6 miles|$6,750,000 = [£1,333,000](https://www.measuringworth.com/datasets/exchangepound/)|£370,000
 
 § This was the subscribed capital, not construction cost (likely larger due to loans). And the cable-drawn line only ran one carriage per hour.
