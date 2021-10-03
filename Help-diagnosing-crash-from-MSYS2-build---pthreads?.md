@@ -1,6 +1,6 @@
 I am have had another attempt at compiling Simutrans-Extended in MSYS2/mingw64 with **make** (without using CMake).
 
-The program compiles and runs, but crashes. I would appreciate knowing whether my diagnosis of the problem is correct. 
+The program compiles and runs, but crashes. I would appreciate knowing whether my diagnosis of the problem is at least plausible. 
 
 **Trace and logfile**
 
@@ -38,7 +38,7 @@ ifneq ($(MULTI_THREAD),)
 endif
 ```
 
-We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) should know to link to **pthread**, not msvcrt. So my diagnosis of the problem is that the linker is not linking to pthreads in the executable. Is that correct?
+We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) should know to link to **pthread**, not msvcrt. So my diagnosis of the problem is that the linker is not linking to pthreads in the executable. Is that at least plausible?
 
 **Lines of enquiry and possible solutions**
 
