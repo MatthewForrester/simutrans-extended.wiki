@@ -16,7 +16,7 @@ So it appears that the crash occurs when the Path Explorer begins to create new 
 
 **Attempted diagnosis of cause**
 
-Multithreading is enabled for this built, because **configure.default** includes this line:
+Multithreading is enabled for this build, because **configure.default** includes this line:
 `MULTI_THREAD = 1 # Enable multithreading`
 
 That line should tell **make** to use pthreads, because the Simutrans-Extended **Makefile** includes this section:
