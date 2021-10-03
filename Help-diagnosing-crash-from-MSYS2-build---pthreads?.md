@@ -46,3 +46,4 @@ We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) shoul
 * Have I failed to install a required pthreads package in mingw64? The **setup-mingw.sh** file kindly made by Prissi has no reference to pthreads. But if pthreads is completely missing, why does the build complete? Surely the linker or **make** would fail with an error message?
 * Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library. Perhaps I need to run Autotools' **configure** utility?
 * The pthreadGC2 flag is commented out. Why is it commented out? What happens if I point the linker to pthreadGC2?
+* Why does the Makefile have the **-static** flag set when we want Sim-Ex to link to a DLL (a **dynamic**link library)?
