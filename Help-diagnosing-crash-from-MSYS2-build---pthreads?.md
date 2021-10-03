@@ -46,4 +46,4 @@ We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) shoul
 * The Standard Makefile sets the LDFLAG as **-pthread** rather than **-lpthread**. Could this be a better option? Apparently not, as the executable crashes at the same point with the same trace and logfile.
 * The pthreadGC2 flag is commented out. Why is it commented out? What happens if I point the linker to pthreadGC2 instead? Again, it crashes in exactly the same way.
 * Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library. Perhaps I need to run Autotools' **configure** utility? Perhaps config.default is missing the **pthread_mutex_destroy** flag mentioned in configure.ac???
-* * Why does the Makefile have the **-static** flag set when we want Sim-Ex to link to a DLL (a **dynamic**link library)?
+* Why does the Makefile have the **-static** flag set when we want Sim-Ex to link to a DLL (a **dynamic** link library)?
