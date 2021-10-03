@@ -36,4 +36,11 @@ ifneq ($(MULTI_THREAD),)
 endif
 ```
 
-That appears to tell the linker (LD) to link to **pthread**, not msvcrt. But it seems that it isn't happening.
+We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) should know to link to **pthread**, not msvcrt. So my diagnosis of the problem is that the linker is not linking to pthreads in the executable. Is that correct?
+
+**Lines of enquiry and possible solutions**
+
+* The Standard Makefile sets the LDFLAG as **-pthread** rather than **-lpthread**. Could this be a better option? Apparently not, as the executable crashes in exactly the same way.
+* Have I failed to install a required pthreads package in mingw64? The **setup-mingw.sh** file kindly made by Prissi has no reference to pthreads. But if pthreads is completely missing, why does the build complete? Surely the linker or **make** would fail with an error message?
+* Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library.
+* The pthreadGC2 flag is commented out. Why is it commented out? What happens
