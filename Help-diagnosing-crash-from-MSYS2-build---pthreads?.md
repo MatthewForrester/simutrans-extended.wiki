@@ -42,8 +42,8 @@ We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) shoul
 
 **Lines of enquiry and possible solutions**
 
+* Have I failed to install a required pthreads package in mingw64? The **setup-mingw.sh** file kindly made by Prissi has no reference to pthreads. But if pthreads is completely missing, why does the build complete? Surely the linker or **make** would fail with an error message? So this does not seem likely.
 * The Standard Makefile sets the LDFLAG as **-pthread** rather than **-lpthread**. Could this be a better option? Apparently not, as the executable crashes at the same point with the same trace and logfile.
-* Have I failed to install a required pthreads package in mingw64? The **setup-mingw.sh** file kindly made by Prissi has no reference to pthreads. But if pthreads is completely missing, why does the build complete? Surely the linker or **make** would fail with an error message?
-* Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library. Perhaps I need to run Autotools' **configure** utility?
-* The pthreadGC2 flag is commented out. Why is it commented out? What happens if I point the linker to pthreadGC2?
-* Why does the Makefile have the **-static** flag set when we want Sim-Ex to link to a DLL (a **dynamic**link library)?
+* The pthreadGC2 flag is commented out. Why is it commented out? What happens if I point the linker to pthreadGC2 instead? Again, it crashes in exactly the same way.
+* Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library. Perhaps I need to run Autotools' **configure** utility? Perhaps config.default is missing the **pthread_mutex_destroy** flag mentioned in configure.ac???
+* * Why does the Makefile have the **-static** flag set when we want Sim-Ex to link to a DLL (a **dynamic**link library)?
