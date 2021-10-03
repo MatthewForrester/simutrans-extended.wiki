@@ -1,4 +1,4 @@
-I am trying to compile Simutrans-Extended in MSYS2/mingw64 with **make** (without using CMake).
+I am have had another attempt at compiling Simutrans-Extended in MSYS2/mingw64 with **make** (without using CMake).
 
 The program compiles and runs, but crashes. I would appreciate knowing whether my diagnosis of the problem is correct. 
 
