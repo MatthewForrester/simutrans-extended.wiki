@@ -40,7 +40,7 @@ We have set the MULTI_THREAD and mingw64 flags, so I think the linker (LD) shoul
 
 **Lines of enquiry and possible solutions**
 
-* The Standard Makefile sets the LDFLAG as **-pthread** rather than **-lpthread**. Could this be a better option? Apparently not, as the executable crashes in exactly the same way.
+* The Standard Makefile sets the LDFLAG as **-pthread** rather than **-lpthread**. Could this be a better option? Apparently not, as the executable crashes at the same point with the same trace and logfile.
 * Have I failed to install a required pthreads package in mingw64? The **setup-mingw.sh** file kindly made by Prissi has no reference to pthreads. But if pthreads is completely missing, why does the build complete? Surely the linker or **make** would fail with an error message?
 * Does the linker think "lpthread" means something else? pthreads is not part of GCC, so perhaps there is some setting that is pointing to the wrong library.
 * The pthreadGC2 flag is commented out. Why is it commented out? What happens
