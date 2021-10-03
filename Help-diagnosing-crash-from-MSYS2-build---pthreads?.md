@@ -14,6 +14,8 @@ The final lines in simu.log seem irrelevant, except that they suggest the defaul
 
 So it appears that the crash occurs when the Path Explorer begins to create new threads. Simutrans' **pthread_create_wrapper** function is calling msvcrt.dll's **callthreadstartex** function. My understanding is that msvcrt.dll is the correct C++ library for mingw64 builds, *except* for threading, because it uses a different set of functions (Win32 threads) to Simutrans (which wants POSIX threads). So Extended is distributed with pthreadsGC2.dll and we want the Simutrans executable to call the functions there. But it is apparently still calling msvcrt.dll.
 
+**Attempted diagnosis of cause**
+
 Multithreading is enabled for this built, because **configure.default** includes this line:
 `MULTI_THREAD = 1 # Enable multithreading`
 
