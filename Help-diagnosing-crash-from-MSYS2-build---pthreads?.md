@@ -18,7 +18,8 @@ Multithreading is enabled for this built, because **configure.default** includes
 `MULTI_THREAD = 1 # Enable multithreading`
 
 That line should tell **make** to use pthreads, because the Simutrans-Extended **Makefile** includes this section:
-`ifneq ($(MULTI_THREAD),)
+```Makefile
+ifneq ($(MULTI_THREAD),)
   ifeq ($(shell expr $(MULTI_THREAD) \>= 1), 1)
     CFLAGS += -DMULTI_THREAD
     ifeq ($(OSTYPE),mingw32 mingw64)
@@ -32,6 +33,7 @@ That line should tell **make** to use pthreads, because the Simutrans-Extended *
       endif
     endif
   endif
-endif`
+endif
+```
 
 That appears to tell the linker (LD) to link to **pthread**, not msvcrt. But it seems that it isn't happening.
