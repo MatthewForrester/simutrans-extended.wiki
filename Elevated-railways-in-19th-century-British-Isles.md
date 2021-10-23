@@ -24,6 +24,6 @@ Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh R
 | " |Total capital cost (standard gauge)|£35,000|
 | " |Total capital cost (broad gauge)|>£40,000|
 
-"Excluding only a few obviously exceptional ones. ... Such for example as the London and Blackwall, the London & Greenwich, and a few which, on the other hand, have been completed at an exceptionably [*sic*] low rate."
+"Excluding only a few obviously exceptional ones. ... Such for example as the London and Blackwall, the London and Greenwich, and a few which, on the other hand, have been completed at an exceptionably [*sic*] low rate."
 
 ![Screenshot of Lardner's text, summarized above](images/Lardner-p491a.png)
