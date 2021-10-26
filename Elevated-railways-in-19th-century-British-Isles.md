@@ -1,13 +1,13 @@
 # Primarily elevated railways in GB & elsewhere
 Source unless stated otherwise: Relevant Wikipedia articles, 2021-09-12 
 
-|Date|Railway|Way type|Length|Total cost|Approx. Cost/mile in 1851 sterling @|
+|Date|Railway|Way type|Length|Total cost|Approx. Cost/mile in 1846 sterling @|
 |----|-------|--------|------|----------|-----------------|
-|1836-38|London and Greenwich Railway|Double-track brick viaduct|3.5 miles|["nearly a £1 million"](https://spartacus-educational.com/RAgreenwich.htm)|£230,000|
-|1867-68|West Side and Yonkers Patent Railway|Single [iron?] columns, single-track|½ mile|US$100,000 §|~£25,000|
-|1882|Liverpool Overhead Railway [Estimate in Act, steam traction]|Double-track wrought iron girders on steel columns?|6 miles &dagger;|£585,000 &Dagger;|£86,000|
-|1888-92|Chicago and South Side Rapid Transit Railroad|?|3.6 miles|US$6,750,000|£370,000
-|1889-93|Liverpool Overhead Railway [As built, electric traction]|Double-track wrought iron girders on steel columns|6 miles &dagger;|£466,000 &Dagger;|£72,000|
+|1836-38|London and Greenwich Railway|Double-track brick viaduct|3.5 miles|["nearly a £1 million"](https://spartacus-educational.com/RAgreenwich.htm)|£258,000|
+|1867-68|West Side and Yonkers Patent Railway|Single [iron?] columns, single-track|½ mile|US$100,000 §|~£28,000|
+|1882|Liverpool Overhead Railway [Estimate in Act, steam traction]|Double-track wrought iron girders on steel columns?|6 miles &dagger;|£585,000 &Dagger;|£96,000|
+|1888-92|Chicago and South Side Rapid Transit Railroad|?|3.6 miles|US$6,750,000|£415,000
+|1889-93|Liverpool Overhead Railway [As built, electric traction]|Double-track wrought iron girders on steel columns|6 miles &dagger;|£466,000 &Dagger;|£80,000|
 
 
 @ US dollar costs converted using [*Measuring Worth*'s US-UK GDP deflator](https://www.measuringworth.com/calculators/exchange/). Sterling costs converted using their [UK GDP deflator ("real cost")](https://www.measuringworth.com/calculators/ukcompare/). Figures rounded to nearest £1,000. The conversion is taken from the year that construction was completed.
