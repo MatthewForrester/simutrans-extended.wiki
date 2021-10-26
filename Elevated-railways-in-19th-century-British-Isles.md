@@ -1,5 +1,5 @@
 # Primarily elevated railways in GB & elsewhere
-Source unless stated otherwise: Relevant Wikipedia articles, 21-09-12 
+Source unless stated otherwise: Relevant Wikipedia articles, 2021-09-12 
 
 |Date|Railway|Way type|Length|Total cost|Approx. Cost/mile|
 |----|-------|--------|------|----------|-----------------|
@@ -10,10 +10,11 @@ Source unless stated otherwise: Relevant Wikipedia articles, 21-09-12
 |1888-92|Chicago and South Side Rapid Transit Railroad|?|3.6 miles|$6,750,000 = [£1,333,000](https://www.measuringworth.com/datasets/exchangepound/)|£370,000
 
 § This was the subscribed capital, not construction cost (likely larger due to loans). And the cable-drawn line only ran one carriage per hour.
-@ Charles E.Box rev. Adrian Jarvis *The Liverpool Overhead Railway* (London: Ian Allan 1984), pp.25. This is broadly consistent with the figures in *Railway Times*, Vol. LXII No. 3, series no. 2,845, 16 July 1892, p.68. Downloaded from [https://books.google.co.uk/books/about/Railway_Times.html?id=nhVCAQAAIAAJ&redir_esc=y](https://books.google.co.uk/books/about/Railway_Times.html?id=nhVCAQAAIAAJ&redir_esc=y), 21-10-23.
+
+@ Charles E.Box rev. Adrian Jarvis *The Liverpool Overhead Railway* (London: Ian Allan 1984), pp.25. This is broadly consistent with the figures in *Railway Times*, Vol. LXII No. 3, series no. 2,845, 16 July 1892, p.68. Downloaded from [https://books.google.co.uk/books/about/Railway_Times.html?id=nhVCAQAAIAAJ&redir_esc=y](https://books.google.co.uk/books/about/Railway_Times.html?id=nhVCAQAAIAAJ&redir_esc=y), 2021-10-23.
 
 # Regular railways in GB
-Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh Review* (Vol. LXXXIV No. 170: October 1846: 479-531), p.491. Downloaded from [http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf](http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf), 21-09-12.
+Source: Anonymous [Dionysius Lardner] 'Railways at Home and Abroad' *Edinburgh Review* (Vol. LXXXIV No. 170: October 1846: 479-531), p.491. Downloaded from [http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf](http://www.dtc.umn.edu/~odlyzko/rrsources/lardner-er-oct1846.pdf), 2021-09-12.
 
 |Date|Category|Approx. Cost/mile|
 |----|--------|-----------------|
