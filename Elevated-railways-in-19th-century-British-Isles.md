@@ -10,7 +10,7 @@ Source unless stated otherwise: Relevant Wikipedia articles, 2021-09-12
 |1889-93|Liverpool Overhead Railway [As built, electric traction]|Double-track wrought iron girders on steel columns|6 miles &dagger;|£466,000 &Dagger;|£72,000|
 
 
-@ US dollar costs converted using [*Measuring Worth*'s US-UK GDP deflator](https://www.measuringworth.com/calculators/exchange/), from the date construction was completed. Sterling costs converted using their [UK GDP deflator ("real cost")](https://www.measuringworth.com/calculators/ukcompare/). Figures rounded to nearest £1,000.
+@ US dollar costs converted using [*Measuring Worth*'s US-UK GDP deflator](https://www.measuringworth.com/calculators/exchange/). Sterling costs converted using their [UK GDP deflator ("real cost")](https://www.measuringworth.com/calculators/ukcompare/). Figures rounded to nearest £1,000. The conversion is taken from the year that construction was completed.
 
 § This was the subscribed capital, not construction cost (likely larger due to loans). And the cable-drawn line only ran one carriage per hour.
 
