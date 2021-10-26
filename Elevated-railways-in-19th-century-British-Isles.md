@@ -5,7 +5,7 @@ Source unless stated otherwise: Relevant Wikipedia articles, 2021-09-12
 |----|-------|--------|------|----------|-----------------|
 |1836-38|London and Greenwich Railway|Double-track brick viaduct|3.5 miles|["nearly a £1 million"](https://spartacus-educational.com/RAgreenwich.htm)|£285,000|
 |1867-68|West Side and Yonkers Patent Railway|Single [iron?] columns, single-track|½ mile|US$100,000 § = [£15,000](https://www.measuringworth.com/datasets/exchangepound/)|~£7,500|
-|1882|Liverpool Overhead Railway [Estimate in Act, steam traction]|Conventional double-track|6 miles &dagger;|£585,000 &Dagger;|£97,500|
+|1882|Liverpool Overhead Railway [Estimate in Act, steam traction]|Double-track wrought iron girders on steel columns?|6 miles &dagger;|£585,000 &Dagger;|£97,500|
 |1889-93|Liverpool Overhead Railway [As built, electric traction]|Double-track wrought iron girders on steel columns|6 miles &dagger;|£466,000 &Dagger;|£78,000|
 |1888-92|Chicago and South Side Rapid Transit Railroad|?|3.6 miles|US$6,750,000 = [£1,333,000]()|£370,000
 
