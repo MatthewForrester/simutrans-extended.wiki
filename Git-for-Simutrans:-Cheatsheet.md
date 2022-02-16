@@ -99,7 +99,7 @@ $ git checkout <BRANCH-NAME>
 $ git rebase main
 ```
 
-### Check the history of a line of code
+#### Check the history of a line of code
 
 To get the commit  history of line 15 of `simworld.h` in the present working directory:
 ```bash
