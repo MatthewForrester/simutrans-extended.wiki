@@ -98,3 +98,16 @@ If necessary, rebase the branch you are working on
 $ git checkout <BRANCH-NAME>
 $ git rebase main
 ```
+
+### Check the history of a line of code
+
+To get the commit  history of line 15 of `simworld.h` in the present working directory:
+```bash
+$ git log -L15,+1:'./simworld.h'
+```
+
+To get the history of the 5 following lines
+```bash
+$ git log -L15,+5:'./simworld.h'
+```
+
