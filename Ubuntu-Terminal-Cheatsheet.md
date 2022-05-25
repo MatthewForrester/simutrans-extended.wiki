@@ -55,6 +55,9 @@ Then enable ufw if not already done
 
 In a hurry, `apt-cache policy` without parameters will produce a badly-formatted list.
 
+#### List the repos/PPAs from which packages were installed
+
+[Use this script](Script-for-finding-package-origins)
 
 ***
 
