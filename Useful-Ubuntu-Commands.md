@@ -1,5 +1,7 @@
 Not strictly Simutrans-related, but it's convenient for me to put these here so I can read this across different installations/servers.
 
+***
+
 ### Networks and Security
 
 [Source](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-18-04)
@@ -7,8 +9,6 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 #### Check status of ufw
 
 `sudo ufw status verbose`
-or
-`sudo ufw app list`
 
 #### Close a particular port with ufw
 
@@ -20,17 +20,22 @@ or
 #### Open a particular port (e.g. 22) with ufw
 
 `sudo ufw allow 22`
+
 Then enable ufw if not already done
 
 #### Register SSH applications with ufw
 
 `sudo ufw allow ssh`
+
 Then enable ufw if not already done
 
 #### Enable ufw
 
 1. If connected to a server by SSH, check that you have left a port open for that connection using `sudo ufw show added`!
 2. `sudo ufw enable`
+
+
+***
 
 
 ### Packages, PPAs and Repositories
@@ -49,6 +54,10 @@ Then enable ufw if not already done
 `apt-cache policy | grep http | awk '{print $2 $3}' | sort -u`
 
 In a hurry, `apt-cache policy` without parameters will produce a badly-formatted list.
+
+
+***
+
 
 ### Upgrades and Migrations
 
