@@ -21,9 +21,23 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### Upgrading to a new Ubuntu version
 * Back up all my data and configs!!!
+* If using a server, checking terminal logging is working correctly
 * Routine `sudo apt update` and `sudo apt upgrade`
 * `sudo apt dist-upgrade` and check packages due for autoremoval
 * `sudo apt autoremove`
 * `Remove PPAs (how?) and repeat steps above
 * Have you backed up everything?
+* If SSHing into a server, open the firewall for port 1022 using `ufw`
 * `sudo do-release-upgrade`
+ - If that fails because the package is missing, `sudo apt install update-manager-core`
+ - If that fails because this version isn't available yet (e.g. LTS has not yet reached .1), then `sudo do-release-upgrade -d`
+* Answer questions and resolve conflicts
+* Reboot
+* Check version with `cat /etc/lsb-release`
+* Check kernel with `uname -r`
+* Routine `sudo apt update` and `sudo apt upgrade` (shouldn't be anything but who knows?)
+* If SSHing, close port 1022 using `ufw`
+
+#### 20.04 Focal Fossa and 21.10 Impish to 22.04 Jammy 
+
+* [The backend underneath `ufw` is changing](https://bugs.launchpad.net/ubuntu/+source/ufw/+bug/1968608). Check that everything is playing nicely together after migration and that the upgrader begins using `/usr/sbin/iptables-nft` to provide `/usr/sbin/iptables`.
