@@ -1,5 +1,9 @@
 [Created by Ivan Zahariev](https://blog.famzah.net/2018/04/24/find-the-repository-of-all-installed-packages-on-debian-or-ubuntu/)
 
+* This script slowly produces a huge output because it lists every package. To list only those packages **not** from the official Ubuntu repositories, use `find-repos.sh | grep -v "archive.ubuntu.com".
+  * Assuming the script has been saved as `find-repos.sh` (and the execute bit set, of course)
+  * Assuming that you are using official repos from `archive.ubuntu.com` and not a mirror (such as Hetzner's mirror)
+
 ```bash
 #!/bin/bash
 set -u
