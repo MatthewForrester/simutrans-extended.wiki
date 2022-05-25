@@ -21,6 +21,7 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### Upgrading to a new Ubuntu version
 * Back up all my data and configs!!!
+* Check I have several *gigabytes* of free space in `\`
 * If using a server, checking terminal logging is working correctly
 * Routine `sudo apt update` and `sudo apt upgrade`
 * `sudo apt dist-upgrade` and check packages due for autoremoval
@@ -31,7 +32,9 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 * `sudo do-release-upgrade`
  - If that fails because the package is missing, `sudo apt install update-manager-core`
  - If that fails because this version isn't available yet (e.g. LTS has not yet reached .1), then `sudo do-release-upgrade -d`
-* Answer questions and resolve conflicts
+* Answer questions and resolve conflicts (allow at least half an hour)
+ - If asked whether to change `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`, keep the existing files
+ - If asked whether to change `/boot/grub/menu.lst`, [you must accept the new version](https://ubuntu.com/server/docs/upgrade-introduction)
 * Reboot
 * Check version with `cat /etc/lsb-release`
 * Check kernel with `uname -r`
@@ -40,4 +43,5 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### 20.04 Focal Fossa and 21.10 Impish to 22.04 Jammy 
 
+* [Release notes](https://discourse.ubuntu.com/t/jammy-jellyfish-release-notes/24668)
 * [The backend underneath `ufw` is changing](https://bugs.launchpad.net/ubuntu/+source/ufw/+bug/1968608). Check that everything is playing nicely together after migration and that the upgrader begins using `/usr/sbin/iptables-nft` to provide `/usr/sbin/iptables`.
