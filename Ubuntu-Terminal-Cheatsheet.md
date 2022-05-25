@@ -75,7 +75,7 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 * Routine `sudo apt update` and `sudo apt upgrade`
 * `sudo apt dist-upgrade` and check packages due for autoremoval
 * `sudo apt autoremove`
-* Remove PPAs (see above)
+* Remove PPAs (see above), especially any Mesa PPA on Desktop
 * Repeat steps above to reconfigure packages after removing PPAs
 * Have you backed up everything?
 * If SSHing into a server, open the firewall for port 1022 using `ufw`
