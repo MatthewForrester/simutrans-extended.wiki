@@ -64,8 +64,11 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 ### Upgrades and Migrations
 
-#### Remove PPAs (example here is Kisak-mesa):
+#### Remove packages from PPAs (example here is Kisak-mesa):
 
+This only works for PPAs (and repos?) that are still listed in the system. If you remove the PPA, then you can no longer remove the package.
+
+* Close as many running packages as possible
 * List all current PPAs using `apt-cache policy | grep http | awk '{print $2 $3}' | sort -u`
 * `sudo apt install ppa-purge`
 * `sudo ppa-purge ppa:kisak/kisak-mesa`
