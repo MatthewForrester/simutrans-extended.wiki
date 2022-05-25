@@ -61,6 +61,13 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 ### Upgrades and Migrations
 
+#### Remove PPAs (example here is Kisak-mesa):
+
+* `sudo apt install ppa-purge`
+* `sudo ppa-purge ppa:kisak/kisak-mesa`
+
+Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name> to work safely. For example, Linux Mint 20 is based on Ubuntu Focal, so that would make it: `sudo ppa-purge -d focal ppa:kisak/kisak-mesa`. But I don't think this would apply to Kubuntu.
+
 #### Upgrading to a new Ubuntu version
 * Back up all my data and configs!!!
 * Check I have several *gigabytes* of free space in `/`
@@ -68,7 +75,8 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 * Routine `sudo apt update` and `sudo apt upgrade`
 * `sudo apt dist-upgrade` and check packages due for autoremoval
 * `sudo apt autoremove`
-* `Remove PPAs (how?) and repeat steps above
+* Remove PPAs (see above)
+* Repeat steps above to reconfigure packages after removing PPAs
 * Have you backed up everything?
 * If SSHing into a server, open the firewall for port 1022 using `ufw`
 * `sudo do-release-upgrade`
