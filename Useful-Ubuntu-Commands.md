@@ -63,7 +63,7 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### Upgrading to a new Ubuntu version
 * Back up all my data and configs!!!
-* Check I have several *gigabytes* of free space in `\`
+* Check I have several *gigabytes* of free space in `/`
 * If using a server, checking terminal logging is working correctly
 * Routine `sudo apt update` and `sudo apt upgrade`
 * `sudo apt dist-upgrade` and check packages due for autoremoval
