@@ -30,11 +30,11 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 * Have you backed up everything?
 * If SSHing into a server, open the firewall for port 1022 using `ufw`
 * `sudo do-release-upgrade`
- - If that fails because the package is missing, `sudo apt install update-manager-core`
- - If that fails because this version isn't available yet (e.g. LTS has not yet reached .1), then `sudo do-release-upgrade -d`
+  - If that fails because the package is missing, `sudo apt install update-manager-core`
+  - If that fails because this version isn't available yet (e.g. LTS has not yet reached .1), then `sudo do-release-upgrade -d`
 * Answer questions and resolve conflicts (allow at least half an hour)
- - If asked whether to change `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`, keep the existing files
- - If asked whether to change `/boot/grub/menu.lst`, [you must accept the new version](https://ubuntu.com/server/docs/upgrade-introduction)
+  - If asked whether to change `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`, keep the existing files
+  - If asked whether to change `/boot/grub/menu.lst`, [you must accept the new version](https://ubuntu.com/server/docs/upgrade-introduction)
 * Reboot
 * Check version with `cat /etc/lsb-release`
 * Check kernel with `uname -r`
