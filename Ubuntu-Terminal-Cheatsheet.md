@@ -63,6 +63,7 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### Remove PPAs (example here is Kisak-mesa):
 
+* List all current PPAs using `apt-cache policy | grep http | awk '{print $2 $3}' | sort -u`
 * `sudo apt install ppa-purge`
 * `sudo ppa-purge ppa:kisak/kisak-mesa`
 
