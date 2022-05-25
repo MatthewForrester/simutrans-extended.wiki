@@ -17,4 +17,13 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 In a hurry, `apt-cache policy` without parameters will produce a badly-formatted list.
 
-### Upgrades 
+### Upgrades and Migrations
+
+#### Upgrading to a new Ubuntu version
+* Back up all my data and configs!!!
+* Routine `sudo apt update` and `sudo apt upgrade`
+* `sudo apt dist-upgrade` and check packages due for autoremoval
+* `sudo apt autoremove`
+* `Remove PPAs (how?) and repeat steps above
+* Have you backed up everything?
+* `sudo do-release-upgrade`
