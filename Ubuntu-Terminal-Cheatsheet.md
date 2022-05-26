@@ -12,6 +12,10 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 `dpkg --list | grep linux-image`
 
+
+***
+
+
 ### Networks and Security
 
 [Source](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-18-04)
