@@ -8,10 +8,16 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 `uname -mrs`
 
-#### List all installed kernels
+#### List all kernels installed by this distro
 
 `dpkg --list | grep linux-image`
 
+
+#### List kernels of this distro available to Grub
+
+`ls -1 /boot/vm*`
+
+(Not totally sure if I have described correctly what this shows)
 
 ***
 
