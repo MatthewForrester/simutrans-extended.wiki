@@ -55,6 +55,14 @@ Then enable ufw if not already done
 
 In a hurry, `apt-cache policy` without parameters will produce a badly-formatted list.
 
+#### List all packages manually installed from .debs or similar
+
+`ubuntu-security-status --unavailable`
+
+#### List all packages from PPA/third party repos
+
+`ubuntu-security-status --thirdparty`
+
 #### List the repos/PPAs from which packages were installed
 
 [Use this script](Script-for-finding-package-origins)
