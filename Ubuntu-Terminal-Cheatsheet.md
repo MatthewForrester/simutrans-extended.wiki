@@ -2,6 +2,22 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ***
 
+###KDE Baloo
+
+####See whether Baloo is running
+
+`balooctl status`
+
+####See what Baloo is doing
+
+`balooctl monitor`
+
+####See Baloo's to-do list
+
+`while true; do balooctl status | sed '3q;d'; sleep 60; done`
+
+[Source](https://www.reddit.com/r/kde/comments/9yhtq7/command_to_see_what_baloo_is_currently_indexing/)
+
 ### Kernel
 
 #### Check currently running kernel
