@@ -11,7 +11,7 @@ $ git checkout <MY-BRANCH>
 #### Compare two branches
 
 ```bash
-$ git diff thisbranch..thatbranch
+$ git diff <THIS-BRANCH>..<THAT-BRANCH>
 ```
 
 #### Create a new local branch
