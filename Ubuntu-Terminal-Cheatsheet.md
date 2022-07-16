@@ -18,6 +18,8 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 [Source](https://www.reddit.com/r/kde/comments/9yhtq7/command_to_see_what_baloo_is_currently_indexing/)
 
+***
+
 ### Kernel
 
 #### Check currently running kernel
