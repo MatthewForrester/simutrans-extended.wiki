@@ -105,7 +105,7 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 (Install `apt-rdepends` package if necessary)
 
-`apt-rdepends -p <PACKAGE-NAME>`
+`apt-rdepends -p <PACKAGENAME>`
 
 #### List the repos/PPAs from which packages were installed
 
