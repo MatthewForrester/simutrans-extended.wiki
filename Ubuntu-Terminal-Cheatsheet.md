@@ -101,6 +101,12 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 `ubuntu-security-status --thirdparty`
 
+#### List a package's dependencies and check whether they are installed
+
+(Install `apt-rdepends` package if necessary)
+
+`apt-rdepends -p <PACKAGE-NAME>`
+
 #### List the repos/PPAs from which packages were installed
 
 [Use this script](Script-for-finding-package-origins)
