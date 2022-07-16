@@ -4,7 +4,7 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ### KDE Baloo
 
-####S ee whether Baloo is running
+#### See whether Baloo is running
 
 `balooctl status`
 
