@@ -2,17 +2,17 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ***
 
-###KDE Baloo
+### KDE Baloo
 
-####See whether Baloo is running
+####S ee whether Baloo is running
 
 `balooctl status`
 
-####See what Baloo is doing
+#### See what Baloo is doing
 
 `balooctl monitor`
 
-####See Baloo's to-do list
+#### See Baloo's to-do list
 
 `while true; do balooctl status | sed '3q;d'; sleep 60; done`
 
