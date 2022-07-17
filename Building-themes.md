@@ -1,8 +1,8 @@
-### Working example for new theme pak adapted from New Standard:
+#### Working example for new theme pak adapted from New Standard:
 
 `matthew@paul:~/Repos/simutrans-extended/themes.src/newstandard$ /home/matthew/Repos/simutrans-extended/makeobj/makeobj-extended pak newstandard-convoydetail.pak newstandard.dat`
 
-### General case if only graphics files have been edited:
+#### General case if only graphics files have been edited:
 
 in `~/Repos/simutrans-extended/themes.src/<ORIGINAL-THEME-NAME>` run
 
