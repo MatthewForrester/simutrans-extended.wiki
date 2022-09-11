@@ -78,7 +78,16 @@ Then enable ufw if not already done
 
 ### Packages, PPAs and Repositories
 
+#### Check the status of Unattended Upgrades
+
+`sudo systemctl status unattended-upgrades.service`
+
+#### Warn all terminal users that the system is about to reboot
+
+`echo "I'm about to restart" |wall`
+
 #### Check whether a package is installed
+
 `apt list <PACKAGENAME> --installed`
 
  The response `Listing... done` means that it is NOT installed. Any installations will be listed below that.
