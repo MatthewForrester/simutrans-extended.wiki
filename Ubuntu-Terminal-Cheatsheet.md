@@ -82,7 +82,7 @@ Then enable ufw if not already done
 
 `sudo systemctl status unattended-upgrades.service`
 
-`echo "I'm about to restart" |wall`
+`systemctl list-timers apt-daily.timer --all`
 
 #### Warn all terminal users that the system is about to reboot
 
