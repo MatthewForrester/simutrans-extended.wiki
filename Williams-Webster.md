@@ -1,0 +1,14 @@
+This is a Simutrans-Extended server. It is currently being used to gain experience of running a server. Use at your own risk.
+
+If you have questions or comments, then you can contact me through the [International Simutrans Forum](https://forum.simutrans.com/index.php?board=78.0).
+
+***
+
+### Dedication
+
+This server is dedicated to....
+
+(1) James Edwin Williams JP, employee of the Great Western Railway and first
+    general secretary of the National Union of Railwaymen (UK).
+(2) Milton P. Webster,  co-founder of the Brotherhood of Sleeping Car Porters,
+    the first US trade union led by African-Americans.
