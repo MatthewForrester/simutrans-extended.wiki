@@ -1,0 +1,10 @@
+Did you know that there is a [Nightly Updater](http://bridgewater-brunel.me.uk/downloads/Nightly%20Updater%20V2.zip) so that you can automatically update? Things to note:
+
+
+    Nightly Updater requires Java 9 or higher. You're on Windows, right? If so, you can get a suitable version [here](https://sap.github.io/SapMachine/). On Linux, get it from your distro.
+    It will update to wherever it is run, so it is very important that you run it in the same directory as the Simutrans-Extended executables (otherwise it will put ~2GB of files into some other directory).
+    The command to run it in Linux is java -jar ./Nightly-Updater-V2.jar
+    For Windows, remove the ./ . You might need to change java to javaw too.
+    By default it displays a pop-up window with information. To show the information on the command line, add -cl.
+
+The default download appears to be "Nightly Updater V2.jar" with spaces rather than hyphens.
