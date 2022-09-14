@@ -11,4 +11,4 @@ The default download appears to be "Nightly Updater V2.jar" with spaces rather t
 
 This works: `java -jar ./'Nightly Updater V2.jar' -cl`
 
-To run it in the Sim-Ex directory, as user `simutrans` in group `simutrans` (**none of the options have yet been tested**): `sudo -D /home/simutrans/simutrans-extended -g simutrans -U simutrans java -jar ./'Nightly Updater V2.jar' -cl`
+To run it in the Sim-Ex directory, as user `simutrans` in group `simutrans` (**none of the options have yet been tested**): `sudo -D /home/simutrans/simutrans-extended -g simutrans -u simutrans java -jar ./'Nightly Updater V2.jar' -cl`
