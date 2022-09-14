@@ -174,8 +174,7 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 
 `sudo chown -R Username:Groupname Directory` [source](https://unix.stackexchange.com/questions/222231/how-to-properly-recursively-chown-files-including-hidden-dirs)
 
-for example:
-`sudo chown -R matthew:simutrans /home/simutrans/simutrans-extended`
 
-* _Do not use with ./ because of the risk of accidentally changing / ownership, which will break the system_
+* E.g.`sudo chown -R matthew:simutrans /home/simutrans/simutrans-extended`
+* **Do not use with ./ because of the risk of accidentally changing / ownership, which will break the system**
 * This will change hidden files and directories too, which may or may not be desirable in Git repos.
