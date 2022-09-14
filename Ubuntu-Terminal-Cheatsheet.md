@@ -177,6 +177,5 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 for example:
 `sudo chown -R matthew:simutrans /home/simutrans/simutrans-extended`
 
-***Do not use with ./ because of the risk of accidentally changing / ownership, which will break the system***
-
-Also note that this will change hidden files and directories too, which may or may not be desirable in Git repos
+* _Do not use with ./ because of the risk of accidentally changing / ownership, which will break the system_
+* This will change hidden files and directories too, which may or may not be desirable in Git repos.
