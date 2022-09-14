@@ -8,7 +8,5 @@ If you have questions or comments, then you can contact me through the [Internat
 
 This server is dedicated to....
 
-(1) James Edwin Williams JP, employee of the Great Western Railway and first
-    general secretary of the National Union of Railwaymen (UK).
-(2) Milton P. Webster,  co-founder of the Brotherhood of Sleeping Car Porters,
-    the first US trade union led by African-Americans.
+1. James Edwin Williams JP, employee of the Great Western Railway and first general secretary of the National Union of Railwaymen (UK).
+2. Milton P. Webster,  co-founder of the Brotherhood of Sleeping Car Porters, the first US trade union led by African-Americans.
