@@ -166,7 +166,9 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 * [Release notes](https://discourse.ubuntu.com/t/jammy-jellyfish-release-notes/24668)
 * [The backend underneath `ufw` is changing](https://bugs.launchpad.net/ubuntu/+source/ufw/+bug/1968608). Check that everything is playing nicely together after migration and that the upgrader begins using `/usr/sbin/iptables-nft` to provide `/usr/sbin/iptables`.
 
-## Users, groups and ACL
+***
+
+### Users, groups and ACL
 
 #### Change the user or group ownership of everything in a directory, recursively
 
