@@ -76,7 +76,7 @@ Then enable ufw if not already done
 ***
 
 
-### Packages, PPAs and Repositories
+### Packages, PPAs, and Repositories
 
 #### Check the status of Unattended Upgrades
 
@@ -124,6 +124,39 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 ***
 
+### Secure File Transfer Protocol
+
+#### Start sftp session to server 12.34.56.67 on that server's port 12345
+
+`sftp -P 12345 12.34.56.78`
+
+#### Get files from the remote server
+
+`get remote-path` and then optionally `local-path`
+
+To resume large, interrupted transfers use `-a` (may cause corruption)
+
+#### Send files to the remote server
+
+`put local-path` and then optionally `remote-path`
+
+To recursively copy directories use `-r` (ignores symbolic links)
+
+#### Routine OS commands that sftp applies on the remote server
+
+`cd`, `chmod mode path`, `chmod own path` where `own` is the numeric UID, `ls` including `-l`and for UID/GID info `-n`, `mkdir`, `pwd`, `rename oldpath newpath`, `rm`, `rmdir`
+
+#### Routine OS commands that sftp applies on the local client
+
+`lcd`, `lls` `lmkdir`, `lpwd`
+
+To run other commands locally, use `!`, for example `!chown`
+
+#### Quit sftp
+
+`bye`, `exit`, `quit`
+
+***
 
 ### Upgrades and Migrations
 
@@ -168,7 +201,7 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 
 ***
 
-### Users, groups and ACL
+### Users, groups, and ACL
 
 #### Change the user or group ownership of everything in a directory, recursively
 
