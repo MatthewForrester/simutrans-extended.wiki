@@ -124,7 +124,13 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 ***
 
-### Secure File Transfer Protocol
+### Transfer files across the Internet
+
+#### Transfer files using KDE Dolphin to server 12.34.56.67 on that server's port 12345 as server user joebloggs
+
+In the location bar, type `fish://joebloggs@12.34.56.78:12345`
+
+NB: There is [a bug](https://bugs.kde.org/show_bug.cgi?id=296526) that means sftp transfers in Dolphin are very slow. It's not clear whether this also affects the completely separate FISH protocol.
 
 #### Start sftp session to server 12.34.56.67 on that server's port 12345
 
