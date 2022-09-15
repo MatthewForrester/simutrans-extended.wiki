@@ -1,4 +1,4 @@
-Notes on Simutrans
+# Notes on Simutrans
 
 Welcome to my notes on Simutrans and in particular Simutrans-Extended.
 
