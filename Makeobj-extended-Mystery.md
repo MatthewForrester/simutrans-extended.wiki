@@ -1,5 +1,7 @@
 [Forum post](https://forum.simutrans.com/index.php?topic=21919.msg201651;topicseen#msg201651)
 
+[Ranran's explanation](https://forum.simutrans.com/index.php?msg=201652)
+
 ## Ideas to try
 
 * Test makeobj-ex (B-B, GitHub, and 22.04-self-compiled) versions on the 1750 china shop in Ubuntu 20.04 (Paul)
