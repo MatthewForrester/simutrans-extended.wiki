@@ -5,6 +5,7 @@
 ## Ideas to try
 
 * Look at slashes - do the .dat files have Unix-style slashes and does it matter?
+  * [X] There are no filesystem slashes in the .dat files (the .png files are in the same directory), so that's not the issue.
 * Test makeobj-ex (B-B, GitHub, and 22.04-self-compiled) versions on the 1750 china shop in Ubuntu 20.04 (Paul)
 * Test makeobj-ex (B-B, GitHub, and 22.04-self-compiled) versions on the 1750 china shop in Ubuntu 18.04 (Lazarus)
 * Test makeobj-extended.exe (B-B and GitHub) versions on the 1750 china shop in Windows (MXS)
