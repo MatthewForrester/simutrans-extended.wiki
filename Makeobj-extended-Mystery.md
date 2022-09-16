@@ -9,5 +9,6 @@
 * Test makeobj-ex (B-B, GitHub, and 22.04-self-compiled) versions on the 1750 china shop in Ubuntu 20.04 (Paul)
 * Test makeobj-ex (B-B, GitHub, and 22.04-self-compiled) versions on the 1750 china shop in Ubuntu 18.04 (Lazarus)
 * Test makeobj-extended.exe (B-B and GitHub) versions on the 1750 china shop in Windows (MXS)
-* Look makeobj-ex dependencies using `ldd` to see whether there's anything surprising and/or missing
+* Try creating an Extended theme using a Standard makeobj (Ranran said this is possible)
+* Look makeobj-ex dependencies using `ldd` to see whether there's anything surprising and/or missing and/or different between versions
 * Compile a debug build of makeobj-ex and run it step-by-step in the VSC/GDB debugger until I get to the first error message
