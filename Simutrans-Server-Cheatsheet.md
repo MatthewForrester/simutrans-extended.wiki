@@ -1,3 +1,9 @@
+### *make* fails because it can't find *zstd.h*
+
+```bash
+$ sudo apt install libzstd-dev
+```
+
 ### Start a fresh game
 
 ```bash
