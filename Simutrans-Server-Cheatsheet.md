@@ -1,7 +1,6 @@
 ### *make* has a fatal error because it lacks *bzlib.h* or *zstd.h*
 
 ```bash
-$ sudo apt install libarchive-dev
 $ sudo apt install libzstd-dev
 ```
 
