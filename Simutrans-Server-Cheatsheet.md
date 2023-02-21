@@ -3,3 +3,7 @@
 ```bash
 $ /home/simutrans/simutrans-extended/simutrans-extended-cli -log 5 -debug 5 -server 13353 -lang en -load savegame.sve
 ```
+
+### Transfer files
+
+Use the bookmark in KDE Dolphin (as described [here](https://askubuntu.com/a/1283937/1007001)) except use `ssh` (i.e. `sftp`) instead of insecure `ftp`).
