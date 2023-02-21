@@ -1,8 +1,6 @@
-### *make* has a fatal error because it lacks *bzlib.h* or *zstd.h*
+### *make* has a fatal error because it lacks dependencies
 
-```bash
-$ sudo apt install libzstd-dev
-```
+See step 4 of [my compilation guide](https://forum.simutrans.com/index.php/topic,19477.0.html)
 
 ### Start a fresh game
 
