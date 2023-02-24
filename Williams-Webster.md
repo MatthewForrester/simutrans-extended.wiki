@@ -1,8 +1,9 @@
 _The correct title for this page is **Williams-Webster**. It does not display correctly due to technical limitations in GitHub Wiki._
 
-This is a Simutrans-Extended server. It is currently being used to gain experience of running a server. It is currently running the [Islands Nations v2.0 map](https://forum.simutrans.com/index.php/topic,19762.msg186025.html) created by Lord Vetinari and developed by 1993matias.
+This is a Simutrans-Extended server. It is currently being used to gain experience of running a server. It is currently running a modified version of the main Bridgewater-Brunel 5 game for testing purposes.
 
-Use at your own risk; this game will probably be deleted after a few days as I would like to test a new industry building and other things.
+~~Use at your own risk; this game will probably be deleted after a few days as I would like to test a new industry building and other things.~~
+A new branch of Simutrans-Extended is being tested so you won't be able to connect at the moment.
 
 If you have questions or comments, then you can contact me through the [International Simutrans Forum](https://forum.simutrans.com/index.php?board=78.0) or the Simutrans Discord server.
 
