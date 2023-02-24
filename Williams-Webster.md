@@ -1,6 +1,6 @@
 _The correct title for this page is **Williams-Webster**. It does not display correctly due to technical limitations in GitHub Wiki._
 
-This is a Simutrans-Extended server. It is currently being used to gain experience of running a server. It is currently running a modified version of the main Bridgewater-Brunel 5 game for testing purposes.
+This is a Simutrans-Extended server. It is currently running a modified version of the main Bridgewater-Brunel 5 game for testing purposes.
 
 ~~Use at your own risk; this game will probably be deleted after a few days as I would like to test a new industry building and other things.~~
 A new branch of Simutrans-Extended is being tested so you won't be able to connect at the moment.
