@@ -8,6 +8,13 @@ See step 4 of [my compilation guide](https://forum.simutrans.com/index.php/topic
 $ /home/simutrans/simutrans-extended/simutrans-extended-cli -log 5 -debug 5 -server 13353 -lang en -load savegame.sve
 ```
 
+
+### Start a fresh game as user *simutrans*
+
+```bash
+$ sudo -u simutrans /home/simutrans/simutrans-extended/simutrans-extended-cli -log 5 -debug 5 -server 13353 -lang en -load savegame.sve
+```
+
 ### Transfer files
 
 Use the bookmark in KDE Dolphin (as described [here](https://askubuntu.com/a/1283937/1007001) except use `ssh` [Dolphin's name for the secure `sftp` protocol] instead of insecure `ftp`).
