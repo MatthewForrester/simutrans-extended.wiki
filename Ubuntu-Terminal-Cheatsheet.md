@@ -37,6 +37,10 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 (Not totally sure if I have described correctly what this shows)
 
+#### Remove old kernels because GRUB has run out of space
+
+`sudo apt autoremove` :wink: 
+
 ***
 
 
