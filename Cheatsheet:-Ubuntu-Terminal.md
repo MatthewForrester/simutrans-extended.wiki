@@ -6,7 +6,7 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 #### Create a softlink
 
-ln -s path/to/target path/to/redirect
+```ln -s path/to/target path/to/redirect```
 
 ****
 
