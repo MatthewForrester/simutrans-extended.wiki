@@ -2,6 +2,14 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ***
 
+### File operations
+
+#### Create a softlink
+
+ln -s path/to/target path/to/redirect
+
+****
+
 ### KDE Baloo
 
 #### See whether Baloo is running
