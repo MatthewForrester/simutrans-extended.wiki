@@ -8,6 +8,10 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ```ln -s path/to/target path/to/redirect```
 
+#### Find smallest files in present working directory
+
+```find "$(pwd -P)" -maxdepth 3 -iname "*.blend" -type f -printf "%s %p\0" | sort -z -n | head -z -n 6 | cut -z -d ' ' -f 2- | tr '\0' '\n'```
+
 ****
 
 ### KDE Baloo
