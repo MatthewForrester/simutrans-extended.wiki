@@ -8,6 +8,10 @@ NB: This must be done *immediately* that the mesh is created
 
 ### Multimode
 
+#### pak128.Britain scale magic number
+
+```3.610107868819751```
+
 #### Why do my objects have inconsistent scales/measurements?
 
 Because Blender does not automatically recalculate the Edit Mode measurements when you change the scale in Object Mode.
