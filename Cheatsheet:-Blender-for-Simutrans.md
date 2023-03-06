@@ -6,11 +6,21 @@
 
 NB: This must be done *immediately* that the mesh is created
 
-### Multimode
+### pak128.Britain(-Ex)
 
 #### pak128.Britain scale magic number
 
 ```3.610107868819751```
+
+### Tile measurements
+
+At the magic scale, the east edge of the rendered tile is 15m on the X axis. Note that this is slightly (one in-game pixel?) beyond the Pavement object's edge.
+
+But note that the Pavement (and therefore the rendered tile) are **not** centered on Blender's 0,0 axis in any existing .blend file I have seen, which is a really unfortunate mistake that was presumably made at the creation of the pakset. Therefore all measurements must be calculated relatively (though using Blender's global co-ordinate system, not local co-ordinates.
+
+Therefore, to move objects between the left and right tiles (on the in-game X-axis), you must select all objects that will be rendered and move them 15m using Blender's 3DView > Properties `n` > Transform > Location > X. You must type (`-`)`15m`, not just `15`.
+
+### General FAQs
 
 #### Why do my objects have inconsistent scales/measurements?
 
