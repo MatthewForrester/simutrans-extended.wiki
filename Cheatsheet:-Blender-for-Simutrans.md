@@ -20,6 +20,8 @@ But note that the Pavement (and therefore the rendered tile) are **not** centere
 
 Therefore, to move objects between the left and right tiles (on the in-game X-axis), you must select all objects that will be rendered and move them 30m. Unfortunately, the Move `g` command does not work in metres, even if you have switched to meters, so you must use `g`+`x`+(`-`)`8.310001` (i.e. 30/3.610107868819751). I suspect that this may introduce minor rounding errors over time, but it shouldn't be a huge problem at 128x128px scale.
 
+If your building is too high for a single Simutrans tile (the top of the building is missing), then you must select the whole building and move it down 50m on the Z axis by selecting `g`+`z`+`-13.8500016667`. Then return it to its previous position.
+
 ~~using Blender's 3DView > Properties (only opens with shortcut `n`) > Transform > Location > X (this is the Properties toolbar on the right of 3D View, not the Properties Editor that opens in a separate internal window). You must type (`-`)`15m`, not just `15`.~~
 
 5m = `1.38500016667`
