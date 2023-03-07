@@ -22,6 +22,10 @@ Therefore, to move objects between the left and right tiles (on the in-game X-ax
 
 ~~using Blender's 3DView > Properties (only opens with shortcut `n`) > Transform > Location > X (this is the Properties toolbar on the right of 3D View, not the Properties Editor that opens in a separate internal window). You must type (`-`)`15m`, not just `15`.~~
 
+8.5m = `2.35450028333`
+15m = `4.1550005`
+30m = `8.310001`
+
 ### General FAQs
 
 #### Why do my objects have inconsistent scales/measurements?
