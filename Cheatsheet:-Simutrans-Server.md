@@ -5,14 +5,15 @@ See step 4 of [my compilation guide](https://forum.simutrans.com/index.php/topic
 ### Start a fresh game
 
 ```bash
-$ /home/simutrans/simutrans-extended/simutrans-extended-cli -log 5 -debug 5 -server 13353 -lang en -load savegame.sve
+$ (/home/simutrans/simutrans-extended/simutrans-extended-cli -log -debug 2 -server 13353 -lang en -load savegame.sve &)
 ```
 
 
-### Start a fresh game as user *simutrans*
+### Start a fresh game as user *simutrans*?
 
+Not convinced this actually works, and unclear how to make the terminal disown this process
 ```bash
-$ sudo -u simutrans /home/simutrans/simutrans-extended/simutrans-extended-cli -log 5 -debug 5 -server 13353 -lang en -load savegame.sve
+$ sudo -u simutrans /home/simutrans/simutrans-extended/simutrans-extended-cli -log -debug 2 -server 13353 -lang en -load savegame.sve
 ```
 
 ### Transfer files
