@@ -5,4 +5,4 @@
 ```bash
 $ sudo gdb -p <PID>
 ```
-where <PID> is the Simutrans process
+where \<PID\> is the Simutrans process
