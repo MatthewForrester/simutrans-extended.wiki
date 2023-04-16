@@ -5,9 +5,13 @@ Did you know that there is a [Nightly Updater](http://bridgewater-brunel.me.uk/d
 * It will update to wherever it is run, so it is very important that you run it in the same directory as the Simutrans-Extended executables (otherwise it will put ~2GB of files into some other directory).
 * The command to run it in Linux is 
 ```bash
+java -jar "./Nightly-Updater-V2.jar"
+```
+* For Windows:
+```batch
 java -jar "./Nightly Updater V2.jar"
 ```
-* For Windows, remove the `./` . You might need to change `java` to `javaw` too.
+You might need to change `java` to `javaw` too.
 * By default it displays a pop-up window with information. To show the information on the command line, or to use the Updater on a server without X11, run  
 ```bash
 java -jar "./Nightly Updater V2.jar" -cl
