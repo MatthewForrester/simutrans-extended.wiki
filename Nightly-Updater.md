@@ -9,7 +9,7 @@ java -jar "./Nightly-Updater-V2.jar"
 ```
 * For Windows:
 ```batch
-java -jar "./Nightly Updater V2.jar"
+java -jar "Nightly Updater V2.jar"
 ```
 You might need to change `java` to `javaw` too.
 * By default it displays a pop-up window with information. To show the information on the command line, or to use the Updater on a server without X11, run  
