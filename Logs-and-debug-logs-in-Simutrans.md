@@ -8,7 +8,7 @@ Possibilities for `level` (my term) are:
 * debug
 * error
 * fatal
-  * This causes Simutrans to soft crash
+  * This causes Simutrans to soft crash (and displays the log entry to the player IIRC)
 * message
 * vmessage
   * "writes to log using va_lists" — for scripted scenarios??
