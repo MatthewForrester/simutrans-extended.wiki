@@ -13,6 +13,7 @@ Possibilities for `level` (my term) are:
 * vmessage
   * "writes to log using va_lists" — for scripted scenarios??
 * warning
+
 Each of these is a separate function in `log.cc`.
 
 `who` is intended for the name of the function making the log entry, which written in double quotation marks, e.g.
