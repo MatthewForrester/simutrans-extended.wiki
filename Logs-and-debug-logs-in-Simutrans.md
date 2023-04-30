@@ -11,6 +11,7 @@ Possibilities for `level` (my term) are:
 * message
 * vmessage ("writes to log using va_lists" — for scripted scenarios??)
 * warning
+Each of these is a separate function in `log.cc`.
 
 `who` is normally the calling function written in double quotation marks, e.g.
 ```c++
