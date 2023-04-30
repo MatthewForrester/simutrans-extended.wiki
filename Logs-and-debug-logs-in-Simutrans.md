@@ -1,15 +1,12 @@
 ## Basic log entries
 
-```c++
-dbg->warning("karte_t::announce_server()", "Announcing to the server list took %f", announce_delay_in_seconds.count());
-```
-
 Entries take the format
 ```c++
 dbg->level(const char *who, const char *format, ...);
 ```
 Possibilities for `level` (my term) are:
 * debug
+* error
 * message
 * warning
 
@@ -28,5 +25,10 @@ The text string in `format` can use the standard C++ syntax for inserting variab
 "The result of the calculation was %f", calculate_result()
 ```
 where calculate result returns a `float` or `double`.
+
+A complete example:
+```c++
+dbg->warning("karte_t::announce_server()", "Announcing to the server list took %f", announce_delay_in_seconds.count());
+```
 
 ## Debug log entries
