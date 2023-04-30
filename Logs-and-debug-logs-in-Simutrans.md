@@ -13,10 +13,11 @@ Possibilities for `level` (my term) are:
 * warning
 Each of these is a separate function in `log.cc`.
 
-`who` is normally the calling function written in double quotation marks, e.g.
+`who` labels the calling function, written in double quotation marks, e.g.
 ```c++
 "karte_t::announce_server()"
 ```
+(This is a convention; it appears that any [ASCII?] string could be inserted here)
 
 `format` is the text string of the log entry in double quotation marks, e.g. 
 ```c++
