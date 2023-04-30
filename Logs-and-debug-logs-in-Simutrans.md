@@ -7,9 +7,11 @@ dbg->level(const char *who, const char *format, ...);
 Possibilities for `level` (my term) are:
 * debug
 * error
-* fatal (aborts program)
+* fatal
+  * This causes Simutrans to soft crash
 * message
-* vmessage ("writes to log using va_lists" — for scripted scenarios??)
+* vmessage
+  * "writes to log using va_lists" — for scripted scenarios??
 * warning
 Each of these is a separate function in `log.cc`.
 
