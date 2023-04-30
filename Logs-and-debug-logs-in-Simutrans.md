@@ -28,8 +28,8 @@ The text string in `format` can use the standard C++ syntax for inserting variab
 ```c++
 "The result of the calculation was %f", calculate_result()
 ```
-where calculate result returns a `float` or `double`.
-The function used is [cstdio::vfprintf](https://cplusplus.com/reference/cstdio/vfprintf/); the [the list of variable codes is here](https://cplusplus.com/reference/cstdio/printf/).
+where the `calculate_result()` function returns a `float` or `double`.
+The function that handles the string formatting is [cstdio::vfprintf](https://cplusplus.com/reference/cstdio/vfprintf/); the [the list of variable codes is here](https://cplusplus.com/reference/cstdio/printf/).
 
 A complete example:
 ```c++
