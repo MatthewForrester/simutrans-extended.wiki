@@ -7,7 +7,9 @@ dbg->level(const char *who, const char *format, ...);
 Possibilities for `level` (my term) are:
 * debug
 * error
+* fatal (aborts program)
 * message
+* vmessage ("writes to log using va_lists" — for scripted scenarios??)
 * warning
 
 `who` is normally the calling function written in double quotation marks, e.g.
@@ -25,6 +27,7 @@ The text string in `format` can use the standard C++ syntax for inserting variab
 "The result of the calculation was %f", calculate_result()
 ```
 where calculate result returns a `float` or `double`.
+The function used is [cstdio::vfprintf](https://cplusplus.com/reference/cstdio/vfprintf/); the [the list of variable codes is here](https://cplusplus.com/reference/cstdio/printf/).
 
 A complete example:
 ```c++
