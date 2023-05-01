@@ -90,7 +90,7 @@ Then enable ufw if not already done
 
 #### Stop this server sending messages to a particular port of a particular IP
 
-`sudo ufw deny out to 69.30.214.166 port 13353`
+`sudo ufw deny out to 69.30.214.166 port 8080`
 
 Currently accurate for list.extended.simutrans.org and Simutrans default port, but of course either could change
 
