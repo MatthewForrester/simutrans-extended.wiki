@@ -43,9 +43,11 @@ The function that handles the string formatting is [cstdio::vfprintf](https://cp
 dbg->warning("karte_t::announce_server()", "Announcing to the server list took %f", announce_delay_in_seconds.count());
 ```
 
-## Enabling basic logging
+## Enabling basic logging in a file
 
-TODO There must be a header to be #included for logging to be enabled and maybe `dbg` is some kind of shortcut.
+`#include "simdebug.h"`
+
+TODO Is `dbg` is some kind of shortcut?
 
 Most existing .cpp files will already #include this header.
 
