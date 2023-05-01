@@ -88,6 +88,12 @@ Then enable ufw if not already done
 1. If connected to a server by SSH, check that you have left a port open for that connection using `sudo ufw show added`!
 2. `sudo ufw enable`
 
+#### Stop this server sending messages to a particular IP's insecure HTTP port
+
+`sudo ufw deny out to 69.30.214.166 port 80`
+
+Currently accurate for list.extended.simutrans.org, but of course that might change
+
 
 ***
 
