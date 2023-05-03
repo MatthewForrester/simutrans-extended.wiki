@@ -19,6 +19,10 @@ git diff <A-BRANCH>..<ANOTHER-BRANCH>
 
 #### Create a new local branch
 ```bash
+git switch -c <MY-BRANCH>
+```
+which replaced
+```bash
 git checkout -b <MY-BRANCH>
 ```
 
