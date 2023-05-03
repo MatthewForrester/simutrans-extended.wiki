@@ -4,9 +4,12 @@
 
 #### Change branch
 
+
 ```bash
-$ git checkout <MY-BRANCH>
+git switch <MY-BRANCH>
 ```
+
+The old way was `git checkout <MY-BRANCH>` but that's confusing terminology and if <MY-BRANCH> shares a name with a file or a commit then unexpected things can happen.
 
 #### Compare two branches
 
