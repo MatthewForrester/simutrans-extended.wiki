@@ -4,7 +4,7 @@ This is a Simutrans-Extended server. It is currently running a modified version 
 
 Use at your own risk; this game will be deleted soon as I test different things.
 
-~~A new branch of Simutrans-Extended is being tested so you won't be able to connect at the moment.~~
+A new branch of Simutrans-Extended is being tested so you won't be able to connect at the moment.
 
 If you have questions or comments, then you can contact me through the [International Simutrans Forum](https://forum.simutrans.com/index.php?board=78.0) or the Simutrans Discord server.
 
