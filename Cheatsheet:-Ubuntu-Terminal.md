@@ -38,10 +38,11 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 `uname -mrs`
 
-#### List all kernels installed by this distro
+#### List all kernels installed (or installable?) by this distro
 
 `dpkg --list | grep linux-image`
 
+I think kernels labelled `ii` are installed and those labelled `rc` can be installed, but see the next command to check.
 
 #### List kernels of this distro available to Grub
 
