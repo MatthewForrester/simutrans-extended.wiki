@@ -16,6 +16,8 @@ NB: This is single-threaded.
 
 `tar xvf filename.tar`
 
+(or use Dolphin)
+
 #### Create a softlink
 
 ```ln -s path/to/target path/to/redirect```
