@@ -4,6 +4,18 @@ Not strictly Simutrans-related, but it's convenient for me to put these here so 
 
 ### File operations
 
+#### Compress a directory to a gzipped tarball
+
+`tar czf name_of_archive_file.tar.gz name_of_directory_to_tar`
+
+For whole of current directory, use `*` as the `name_of_directory_to_tar`.
+
+NB: This is single-threaded.
+
+#### Decompress a file/directory from a tarball
+
+`tar xvf filename.tar`
+
 #### Create a softlink
 
 ```ln -s path/to/target path/to/redirect```
