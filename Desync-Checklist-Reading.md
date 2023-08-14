@@ -34,7 +34,7 @@ That desync message is sent by the top-level function `karte_t::network_disconne
 	network_core_shutdown();
 ```
 
-So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode() (see §1).
+So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode() (see [appendix §1](#1-get_random_mode-and-random_origin)).
 
 This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 * *karte_t::load* triggers a disconnect when a savegame is loaded, probably due to joins and the hourly reloads, so irrelevant
