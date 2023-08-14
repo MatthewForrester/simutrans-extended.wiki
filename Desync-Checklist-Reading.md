@@ -68,7 +68,7 @@ void karte_t::do_network_world_command(network_world_command_t *nwc)
 
 This seems to is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is the focus of our interest.
 
-Its only parameter is a `*nwc*. I think this is a pointer to an object or variable of type network_world_command_t, but I don't think we need to be concerned about how or why this function is being called, just what it does.
+Its only parameter is a `*nwc*. I think this is a pointer to an object or variable of type `network_world_command_t` ("commands that have to be executed at a certain sync_step"), but I don't think we need to be concerned about how or why this function is being called, just what it does.
 
 It seems to consist of a series of checks that must be passed before "doing" (meaning uncertain) network commands, beginning with:
 * Do we "want to execute something in the past?" If so, disconnect (unless this check has been overridden by `ignore_old_events`).
@@ -80,12 +80,23 @@ If those checks are passed then we get to the random counter check:
 	// check random counter?
 ```
 
-Let's study this line by line
+Let's study this line by line.
 
-
+```c++
 	else if(  nwc->get_id()==NWC_CHECK  ) {
+```
+
+This calls the function get_id() so see whether it returns the enum entry NWC_CHECK for this instance of an nwc. If it does, we continue.
+
+```c++
 		nwc_check_t* nwcheck = (nwc_check_t*)nwc;
+```
+
+And so the pointer madness begins and I need to get some food or my brain will stop working altogether.
+
+```c++
  		const uint32 server_sync_step = nwcheck->server_sync_step;
+```
 
 
 ### checklist_t::print()
