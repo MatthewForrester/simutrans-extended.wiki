@@ -34,7 +34,7 @@ That desync message is sent by the top-level function `karte_t::network_disconne
 	network_core_shutdown();
 ```
 
-So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode().
+So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode() (see §1).
 
 This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 * *karte_t::load* triggers a disconnect when a savegame is loaded, probably due to joins and the hourly reloads, so irrelevant
@@ -45,20 +45,6 @@ This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 * But in line 10673 it is triggered `if(client_checklist != server_checklist)`, which definitely looks like our call
 * In line 10691 the disconnect is triggered due to ""skipping command due to checklist mismatch", which looks like a special case, similar to but perhaps not identical to our scenario
 * *nwc_routesearch_t::execute* also triggers a disconnect when "this command should be executed in the past" , so irrelevant
-
-#### Sidebar: get_random_mode() and random_origin
-
-This a simple getter, in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L260), which returns `random_origin` as an unsigned 16-bit integer. So signedness changes for no apparent reason.
-
-This is also declared in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L30), as follows:
-
-```c++
-static uint8 thread_local random_origin = 0;
-```
-
-Signedness is the same but now 8-bit. This is a static variable, so it is only available within this file and is not deallocated while the program runs. I assume we can ignore `thread_local` for now.
-
-random_origin is initialized as 0 and is still 0 in our scenario, so we will assume it is uninteresting for our purpose.
 
 ### karte_t::do_network_world_command() L10673
 
@@ -105,3 +91,16 @@ The desync checklist is printed by the top-level function `checklist_t::print()`
 
 Its parameters are the `buffer` that it will print to (of type `cbuffer_t`) and the `entity` that it concerns, which I suspect is either `client` or `server`, but not certain.
 
+#### §1 Appendix: get_random_mode() and random_origin
+
+This a simple getter, in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L260), which returns `random_origin` as an unsigned 16-bit integer. So signedness changes for no apparent reason.
+
+This is also declared in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L30), as follows:
+
+```c++
+static uint8 thread_local random_origin = 0;
+```
+
+Signedness is the same but now 8-bit. This is a static variable, so it is only available within this file and is not deallocated while the program runs. I assume we can ignore `thread_local` for now.
+
+random_origin is initialized as 0 and is still 0 in our scenario, so we will assume it is uninteresting for our purpose.
