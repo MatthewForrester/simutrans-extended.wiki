@@ -62,7 +62,7 @@ random_origin is initialized as 0 and is still 0 in our scenario, so we will ass
 
 ### karte_t::do_network_world_command() L10673
 
-````c++
+```c++
 void karte_t::do_network_world_command(network_world_command_t *nwc)
 ```
 
