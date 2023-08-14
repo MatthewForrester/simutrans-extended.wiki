@@ -66,7 +66,7 @@ random_origin is initialized as 0 and is still 0 in our scenario, so we will ass
 void karte_t::do_network_world_command(network_world_command_t *nwc)
 ```
 
-This seems to is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is the focus of our interest.
+This is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is the focus of our interest.
 
 Its only parameter is a `*nwc*. I think this is a pointer to an object or variable of type `network_world_command_t` ("commands that have to be executed at a certain sync_step"), but I don't think we need to be concerned about how or why this function is being called, just what it does.
 
