@@ -91,7 +91,9 @@ The desync checklist is printed by the top-level function `checklist_t::print()`
 
 Its parameters are the `buffer` that it will print to (of type `cbuffer_t`) and the `entity` that it concerns, which I suspect is either `client` or `server`, but not certain.
 
-#### §1 Appendix: get_random_mode() and random_origin
+## Appendices
+
+#### §1 get_random_mode() and random_origin
 
 This a simple getter, in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L260), which returns `random_origin` as an unsigned 16-bit integer. So signedness changes for no apparent reason.
 
