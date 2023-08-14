@@ -1,4 +1,4 @@
-### Scenario: an instant desync
+## Scenario: an instant desync
 
 If `debug 2` is set, an instant desync appears in `stdout` (or possibly `stderr`) as follows:
 
@@ -24,7 +24,7 @@ Warning: karte_t:::do_network_world_command:    Disconnected due to checklist mi
 
 We want to add more debugging information after the two checklists. That is, immediately before this "Lost synchronisation with server" message is sent.
 
-### karte_t::network_disconnect()
+## karte_t::network_disconnect()
 
 That desync message is sent by the top-level function `karte_t::network_disconnect()` in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L11093). It has no parameters. We are interested in this part:
 
@@ -46,7 +46,7 @@ This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 * In line 10691 the disconnect is triggered due to ""skipping command due to checklist mismatch", which looks like a special case, similar to but perhaps not identical to our scenario
 * *nwc_routesearch_t::execute* also triggers a disconnect when "this command should be executed in the past" , so irrelevant
 
-### karte_t::do_network_world_command() L10673
+## karte_t::do_network_world_command() L10673
 
 ```c++
 void karte_t::do_network_world_command(network_world_command_t *nwc)
@@ -85,7 +85,7 @@ And so the pointer madness begins and I need to get some food or my brain will s
 ```
 
 
-### checklist_t::print()
+## checklist_t::print()
 
 The desync checklist is printed by the top-level function `checklist_t::print()` in [utils/checklist.cc](https://github.com/jamespetts/simutrans-extended/blob/master/utils/checklist.cc).
 
