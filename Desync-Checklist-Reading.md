@@ -36,7 +36,17 @@ That desync message is sent by the top-level function `karte_t::network_disconne
 
 So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode().
 
-### get_random_mode()
+### get_random_mode() and random_origin
+
+This a simple getter, in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L260), which returns `random_origin` as an unsigned 16-bit integer. So signedness changes for no apparent reason.
+
+This is also declared in [utils/simrandom.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/simrandom.cc#L30), as follows:
+
+```c++
+static uint8 thread_local random_origin = 0;
+```
+
+Signedness is the same but now 8-bit. This is a static variable, so it is only available within this file and is not deallocated while the program runs. I assume we can ignore `thread_local` for now.
 
 ### checklist_t::print()
 
