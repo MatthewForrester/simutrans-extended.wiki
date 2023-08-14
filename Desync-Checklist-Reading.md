@@ -37,14 +37,14 @@ That desync message is sent by the top-level function `karte_t::network_disconne
 So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode().
 
 This function is called by 5 (Doxygen) to 8 (VSCode) functions:
-* **karte_t::load** triggers a disconnect when a savegame is loaded, probably due to joins and the hourly reloads, so irrelevant
-* **karte_t::process_network_commands** triggers a disconnect if there is a network activity problem, after printing a ""lost connection to server" debug message, which is not our scenario
-* **nwc_ready_t::execute** has a use when "disconnecting due to map counter mismatch" which is not our scenario either
-* **network_world_command_t::execute** triggers a disconnect when we might "want to execute something in the past?" 
-* **karte_t::do_network_world_command** is the same in line 10648
+* *karte_t::load* triggers a disconnect when a savegame is loaded, probably due to joins and the hourly reloads, so irrelevant
+* *karte_t::process_network_commands* triggers a disconnect if there is a network activity problem, after printing a ""lost connection to server" debug message, which is not our scenario
+* *nwc_ready_t::execute* has a use when "disconnecting due to map counter mismatch" which is not our scenario either
+* *network_world_command_t::execute* triggers a disconnect when we might "want to execute something in the past?" 
+* *karte_t::do_network_world_command* is the same in line 10648
 * But in line 10673 it is triggered `if(client_checklist != server_checklist)`, which definitely looks like our call
 * In line 10691 the disconnect is triggered due to ""skipping command due to checklist mismatch", which looks like a special case, similar to but perhaps not identical to our scenario
-* **nwc_routesearch_t::execute** also triggers a disconnect when "this command should be executed in the past" , so irrelevant
+* *nwc_routesearch_t::execute* also triggers a disconnect when "this command should be executed in the past" , so irrelevant
 
 #### Sidebar: get_random_mode() and random_origin
 
@@ -60,7 +60,33 @@ Signedness is the same but now 8-bit. This is a static variable, so it is only a
 
 random_origin is initialized as 0 and is still 0 in our scenario, so we will assume it is uninteresting for our purpose.
 
-#### karte_t::do_network_world_command() L10673
+### karte_t::do_network_world_command() L10673
+
+````c++
+void karte_t::do_network_world_command(network_world_command_t *nwc)
+```
+
+This seems to is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is the focus of our interest.
+
+Its only parameter is a `*nwc*. I think this is a pointer to an object or variable of type network_world_command_t, but I don't think we need to be concerned about how or why this function is being called, just what it does.
+
+It seems to consist of a series of checks that must be passed before "doing" (meaning uncertain) network commands, beginning with:
+* Do we "want to execute something in the past?" If so, disconnect (unless this check has been overridden by `ignore_old_events`).
+* Are we trying to do something from another world/map? If so, print a debug warning.
+
+If those checks are passed then we get to the random counter check:
+
+```c++
+	// check random counter?
+```
+
+Let's study this line by line
+
+
+	else if(  nwc->get_id()==NWC_CHECK  ) {
+		nwc_check_t* nwcheck = (nwc_check_t*)nwc;
+ 		const uint32 server_sync_step = nwcheck->server_sync_step;
+
 
 ### checklist_t::print()
 
