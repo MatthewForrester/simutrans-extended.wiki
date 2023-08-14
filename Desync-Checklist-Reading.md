@@ -36,12 +36,15 @@ That desync message is sent by the top-level function `karte_t::network_disconne
 
 So the disconnection is carried out by network_core_shutdown(). The message contains "Random flags", which is a signed integer returned by  get_random_mode().
 
-This function is called by 5 functions:
-* **karte_t::load**
-* **karte::do_network_world_command**
-* **network_world_command_t::execute**
-* **nwc_ready_t::execute**
-* **nwc_routesearch_t::execute**
+This function is called by 5 (Doxygen) to 8 (VSCode) functions:
+* **karte_t::load** triggers a disconnect when a savegame is loaded, probably due to joins and the hourly reloads, so irrelevant
+* **karte_t::process_network_commands** triggers a disconnect if there is a network activity problem, after printing a ""lost connection to server" debug message, which is not our scenario
+* **nwc_ready_t::execute** has a use when "disconnecting due to map counter mismatch" which is not our scenario either
+* **network_world_command_t::execute** triggers a disconnect when we might "want to execute something in the past?" 
+* **karte_t::do_network_world_command** is the same in line 10648
+* But in line 10673 it is triggered `if(client_checklist != server_checklist)`, which definitely looks like our call
+* In line 10691 the disconnect is triggered due to ""skipping command due to checklist mismatch", which looks like a special case, similar to but perhaps not identical to our scenario
+* **nwc_routesearch_t::execute** also triggers a disconnect when "this command should be executed in the past" , so irrelevant
 
 #### Sidebar: get_random_mode() and random_origin
 
@@ -57,7 +60,7 @@ Signedness is the same but now 8-bit. This is a static variable, so it is only a
 
 random_origin is initialized as 0 and is still 0 in our scenario, so we will assume it is uninteresting for our purpose.
 
-
+#### karte_t::do_network_world_command() L10673
 
 ### checklist_t::print()
 
