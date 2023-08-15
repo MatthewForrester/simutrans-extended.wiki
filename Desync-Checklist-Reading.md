@@ -54,7 +54,7 @@ void karte_t::do_network_world_command(network_world_command_t *nwc)
 
 This is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is one focus of our interest.
 
-Its only parameter is a `*nwc`. This is a pointer to an object of type `network_world_command_t` ("commands that have to be executed at a certain sync_step", see [appendix §2](#§2_network_world_command_t)), i.e. a network world command. One of the network world commands is `nwc_check_t` which looks worthy of investigation too. 
+Its only parameter is a `*nwc`. This is a pointer to an object of type `network_world_command_t` ("commands that have to be executed at a certain sync_step", see [appendix §2](#§2_network_world_command_t)), i.e. a network world command. One of the network world commands is `nwc_check_t` which looks worthy of investigation too. We're going to call this "the pointer to our NWC".
 
 It seems to consist of a series of checks that must be passed before "doing" (meaning uncertain) network world commands, beginning with:
 * Do we "want to execute something in the past?" If so, disconnect (unless this check has been overridden by `ignore_old_events`).
@@ -72,18 +72,57 @@ Let's study this line by line.
 	else if(  nwc->get_id()==NWC_CHECK  ) {
 ```
 
-This calls the function get_id() so see whether it returns the enum entry NWC_CHECK for this instance of an nwc. If it does, we continue.
+This uses the arrow operator, which is a way to access a member function/variable through a pointer. So in this case, we call the function get_id() of the pointer to our NWC to so see whether it returns the enum entry NWC_CHECK for this instance of an nwc. If it does, we continue.
 
 ```c++
 		nwc_check_t* nwcheck = (nwc_check_t*)nwc;
 ```
 
-And so the pointer madness begins and I need to get some food or my brain will stop working altogether.
+We now declare a local pointer variable `nwcheck` of type `nwc_check_t`. It points to the pointer that has been passed in the function parameter and casts it from network_world_command_t to nwc_check_t. So we have a pointer to the same memory address, but we are now able to handl it with the properties of the subclasss nwc_check_t rather than the more general network_world_command_t.
 
 ```c++
- 		const uint32 server_sync_step = nwcheck->server_sync_step;
+        const uint32 server_sync_step = nwcheck->server_sync_step;
 ```
 
+We now declare a unsigned 32-bit local read-only variable `server_sync_step` and initialize it to the server_sync_step member variable of the pointer to our NWC.
+
+
+```c++
+        // this was the random number at the previous sync step on the server
+		const checklist_t &server_checklist = nwcheck->server_checklist;
+```
+
+This uses the pass-by-reference operator `&`; it is written here as a prefix to the object name `&server_checklist` but confusingly [this has identical effects](https://www.learncpp.com/cpp-tutorial/lvalue-references/) to using as a suffix of the type `checklist_t&`. (For `checklist_t`, see [appendix 3](#§3_checklist_t)). So we create a local read-only reference of type `checklist_t` to the `server_checklist` member of the object pointed to by nwcheck, which is the pointer to our NWC. This local read-only reference is also called `server_checklist`.
+
+```c+++
+        const checklist_t client_checklist = LCHKLST(server_sync_step);
+```
+
+Now we create a local read-only variable of type `checklist_t`, called `client_checklist`. At first sight this looks like it is obtained from a call to a function LCHKLST() using parameter server_sync_step, but I am wary of that interpreation because LCHKLST is all-uppercase and VSCode colours it differently from function calls. 
+
+#### Excursus into LCHKLST (move to appendix?)
+
+`LCHKLST` is declared as a preprocessor `#define` [over in simworld.h](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.h#L527). This macro means `(last_checklists[(x) % LAST_CHECKLISTS_COUNT])` where `x` is the macro parameter.
+
+This refers back to another preprocessor macro #LAST_CHECKLISTS_COUNT which is #defined [a few lines before](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.h#L524) as literal integer 64.
+
+In between those two #defines in simworld.h is this line 
+
+```c++
+	checklist_t last_checklists[LAST_CHECKLISTS_COUNT];
+```
+
+So this declares an object of type checklist_t. But I don't yet understand the [] syntax, though it's obviously to do with the fact that checklist_t is a struct.
+
+#### Back to network_world_command_t()
+
+ So we can expand the line we are interested in as follows:
+
+```c+++
+        const checklist_t client_checklist = (last_checklists[(server_sync_step) % 64]);
+```
+
+need to finish excurses first.
 
 ## checklist_t::print()
 
@@ -109,4 +148,10 @@ random_origin is initialized as 0 and is still 0 in our scenario, so we will ass
 
 #### §2 network_world_command_t
 
-This class is defined in [network/network_cmd_ingame.h](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/network/network_cmd_ingame.h#L177) and inherits(?) from network_command_t. It has protected member variables sync_step and map_counter. It has an overloaded `operator<=` which is something to do with sync_step. Subclasses include nwc_sync_t, nwc_routesearch_t, and criticaly for our purpose **nwc_check_t**.
+This class is defined in [network/network_cmd_ingame.h](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/network/network_cmd_ingame.h#L177) and inherits(?) from network_command_t. It has protected member variables sync_step and map_counter. It has an overloaded `operator<=` which is something to do with sync_step. Subclasses include nwc_sync_t, nwc_routesearch_t, and critically for our purpose **nwc_check_t**.
+
+#### §3 checklist_t
+
+`server_checklist` has the type `checklist_t`. This type is defined in [utils/checklist.h](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/utils/checklist.h#L18) as a struct containing the numerous unsigned integers familiar from our scenario, such as `hash`, `convoy entry`, and the ??arrays `rand` and `debug_sum`.
+
+This file also declares three(!) functions called checklist_t(), distinguished by their parameters, and overloads the operator `==` and `!=`. I think it is safe to assume that these check the identity of two objects of this type.
