@@ -52,6 +52,8 @@ This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 void karte_t::do_network_world_command(network_world_command_t *nwc)
 ```
 
+#### Context
+
 This is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is one focus of our interest.
 
 Its only parameter is a `*nwc`. This is a pointer to an object of type `network_world_command_t` ("commands that have to be executed at a certain sync_step", see [appendix §2](#§2_network_world_command_t)), i.e. a network world command. One of the network world commands is `nwc_check_t` which looks worthy of investigation too. We're going to call this "the pointer to our NWC".
@@ -69,6 +71,8 @@ If those checks are passed then we get to the random counter check:
 ```
 
 Let's study this line by line.
+
+#### Setting up the random counter checklists
 
 ```c++
 	else if(  nwc->get_id()==NWC_CHECK  ) {
@@ -100,7 +104,7 @@ This uses the pass-by-reference operator `&`; it is written here as a prefix to 
         const checklist_t client_checklist = LCHKLST(server_sync_step);
 ```
 
-Now we create a local read-only variable of type `checklist_t`, called `client_checklist`. At first sight this looks like it is obtained from a call to a function LCHKLST() using parameter server_sync_step, but I am wary of that interpretation because LCHKLST is all-uppercase and VSCode colours it differently from function calls. 
+Now we create a local read-only variable of type `checklist_t`, called `client_checklist`. At first sight this looks like it is obtained from a call to a function LCHKLST() using parameter server_sync_step, but I am wary of that interpretation because LCHKLST is all-uppercase and VSCode colours it differently from function calls.
 
 #### Excursus into LCHKLST (move to appendix?)
 
@@ -145,7 +149,77 @@ So we can expand the line we are interested in as follows:
 
 So this means: assign, to a read-only variable `client_checklist` of the struct type checklist_t, the value of the checklist for (the current?) server_sync_step.
 
-need to finish excurses first.
+#### Printing to the buffer
+
+We have now reached a new "paragraph" of code.
+
+```c++
+        cbuffer_t buf;
+		server_checklist.print(buf, "server");
+		buf.append(" ");
+		client_checklist.print(buf, "client");
+
+		dbg->warning("karte_t:::do_network_world_command", "sync_step=%u  %s", server_sync_step, buf.get_str());
+```
+
+The first line creates a local variable `buf` of type `cbuffer_t`. This type is defined in `utils/cbuffer_t.h` as "A character buffer. Main operation is 'append'".
+
+The second line calls the `print()` member function on `server_checklist`. This is defined over in checklist.h::checklist_t and is discussed in more detail below. It will print the server checklist to `buf`.
+
+The third line appends a single space to `buf` using the `append` member function which "Appends text, at most n characters worth. Buffer will be extended if needed." If we look back at our scenario text, I speculate that this is the reason why the client checklist appears on a new line but the server checklist does not.
+
+TODO: Try duplicating the third line in front of the first line to see whether it makes the server and client checklists line up more nicely. Although beware that appending to `buf` when it's empty might cause weirdness/UB.
+
+The fourth line prints the client checklist (chosen by `server_sync_step` to `buf`.
+
+The final line sends a debug warning reporting the value of `server_sync_step` and then uses the `get_str()` member function to finally print out the contents of the `buf` buffer. This produces most of the output seen in our scenario.
+
+But we have not finished. We are still the "random counter?" check of do_network_world_command().
+
+#### Checklist mismatch check
+
+The next paragraph is an actual synchronization check (there may be others, of course).
+
+```c++
+		if(client_checklist != server_checklist)
+```
+
+We use the `checklist_t` overloaded `operator!=` to compare the two checklists. If they do not match....
+
+```c+++
+		{
+			network_disconnect();
+```
+
+...we summon the core  disconnection function.
+
+The next two lines are labelled
+
+```c++
+			// output warning / throw fatal error depending on heavy mode setting
+```
+
+and require further careful study.
+
+```c++
+			void (log_t::*outfn)(const char*, const char*, ...) = (env_t::network_heavy_mode == 2 ? &log_t::fatal : &log_t::warning);
+```
+
+This begins with `void`, like a function declaration. But it isn't a conventional one, because there are no curly brackets to define the function and its return. And VSCode can't find `*outfn` used anywhere except these two lines. After half an hour's googling (Stack Overflow [to the rescue](https://stackoverflow.com/questions/840501/how-do-function-pointers-in-c-work) once again!), I have discovered that this a function pointer. So this line creates a function pointer called `*outfn` in class log_t (??) with no return type that apparently takes an indeterminate number of read-only pointers to characters as parameters. This can operate in two ways:
+* The command-line parameter `env_t::network_heavy_mode` may be set to 2. According to t[he forum post on heavy mode](https://forum.simutrans.com/index.php/topic,21211.msg198073.html#msg198073), this "Stores the adler32 hash of the game state for every sync_step and compares the hashes every server_frames_between_checks sync_steps. Essentially this replaces the current checklist mechanism by a game state hash comparison. ... additionally, both client and server save the game for every sync_step to <user_dir>/save/heavy/ and abort on connection loss/desync to allow comparing the save at the exact sync_step where the desync occurred. As this generates a lot of disk IO, using a ramdisk is recommended." In this case, the function pointer points to the address of `log_t::fatal`, a member function of log_t, which "writes an error into the log/stderr and aborts the program".
+* If the command-line parameter is not 2, then the function points to the address of `log_t::warning`, a member function of log_t, which "writes a warniong into the log/stderr".
+
+In both cases, the first parameter is internally `who` and the second is `format`, which in this case probably means something like 'a string formatted for printf-style printing including variables' and the indeterminate subsequent parameters would be variables that would be incorporated into the string through format specifiers.
+
+
+```c++
+			(dbg->*outfn)("karte_t:::do_network_world_command", "Disconnected due to checklist mismatch" );
+		}
+```
+
+This calls the appropriate member function of the logger instance `dbg`. The first parameter (`who`) is the name of this function and the second parameter (`format`) is the error message that we ends our scenario. This is the only place in the code where this phrase appears, so we can be certain that this error message is being printed from this function.
+
+TODO: Which begs the question, how did `Warning: nwc_routesearch_t::reset:      all static variables are reset` get there, in between the messages printed by lines 10669 and 10676? That's weird. Maybe because the PE runs in a separate thread to whatever is calling do_network_world_command()??
 
 ## checklist_t::print()
 
