@@ -52,11 +52,11 @@ This function is called by 5 (Doxygen) to 8 (VSCode) functions:
 void karte_t::do_network_world_command(network_world_command_t *nwc)
 ```
 
-This is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is the focus of our interest.
+This is a top-level function in [simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L10642) and is one focus of our interest.
 
-Its only parameter is a `*nwc`. I think this is a pointer to an object or variable of type `network_world_command_t` ("commands that have to be executed at a certain sync_step"), but I don't think we need to be concerned about how or why this function is being called, just what it does.
+Its only parameter is a `*nwc`. This is a pointer to an object of type `network_world_command_t` ("commands that have to be executed at a certain sync_step", see [appendix §2](#§2_network_world_command_t)), i.e. a network world command. One of the network world commands is `nwc_check_t` which looks worthy of investigation too. 
 
-It seems to consist of a series of checks that must be passed before "doing" (meaning uncertain) network commands, beginning with:
+It seems to consist of a series of checks that must be passed before "doing" (meaning uncertain) network world commands, beginning with:
 * Do we "want to execute something in the past?" If so, disconnect (unless this check has been overridden by `ignore_old_events`).
 * Are we trying to do something from another world/map? If so, print a debug warning.
 
@@ -106,3 +106,7 @@ static uint8 thread_local random_origin = 0;
 Signedness is the same but now 8-bit. This is a static variable, so it is only available within this file and is not deallocated while the program runs. I assume we can ignore `thread_local` for now.
 
 random_origin is initialized as 0 and is still 0 in our scenario, so we will assume it is uninteresting for our purpose.
+
+#### §2 network_world_command_t
+
+This class is defined in [network/network_cmd_ingame.h](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/network/network_cmd_ingame.h#L177) and inherits(?) from network_command_t. It has protected member variables sync_step and map_counter. It has an overloaded `operator<=` which is something to do with sync_step. Subclasses include nwc_sync_t, nwc_routesearch_t, and criticaly for our purpose **nwc_check_t**.
