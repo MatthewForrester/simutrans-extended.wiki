@@ -1,5 +1,7 @@
 ## Scenario: an instant desync
 
+When a network game desyncs, a window pops up containing the message "Lost synchronisation with server." with a new line after "synchronisation".
+
 If `debug 2` is set, an instant desync appears in `stdout` (or possibly `stderr`) as follows:
 
 ```cpp
@@ -22,7 +24,10 @@ Warning: nwc_routesearch_t::reset:      all static variables are reset
 Warning: karte_t:::do_network_world_command:    Disconnected due to checklist mismatch
 ```
 
-We want to add more debugging information after the two checklists. That is, immediately before this "Lost synchronisation with server" message is sent.
+We want to add more debugging information after the two checklists. That is, immediately before this "Lost synchronisation with server" message is sent. 
+
+TODO: And perhaps in the pop-up window too.
+TODO: Why does the `karte_t::network_disconnect()` log entry (which is just before the info window is created) appear before the `karte_t:::do network_world_command` log entry? And why does the latter apparently contain a typo?
 
 ## karte_t::network_disconnect()
 
@@ -226,6 +231,27 @@ TODO: Which begs the question, how did `Warning: nwc_routesearch_t::reset:      
 The desync checklist is printed by the top-level function `checklist_t::print()` in [utils/checklist.cc](https://github.com/jamespetts/simutrans-extended/blob/master/utils/checklist.cc).
 
 Its parameters are the `buffer` that it will print to (of type `cbuffer_t`) and the `entity` that it concerns, which I suspect is either `client` or `server`, but not certain.
+
+## "Lost synchronisation with server."
+
+This message is sent by `karte_t::network_disconnect()`, found [in simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L11103].
+
+It is created using the function `create_win()`, but for added fun, VSCode reports two functions with this name: one with 3 parameters and one with 6 parameters, both in `gui/simwin.cc`. This call has five parameters, because of course it does:
+
+```c++
+create_win( display_get_width()/2-128, 40, new news_img("Lost synchronisation\nwith server."), w_info, magic_none);
+```
+
+If we compare these to [the later and longer of the two functions in gui/simwin.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/gui/simwin.cc#L771)...
+
+```c++
+int create_win(scr_coord_val x, scr_coord_val y, gui_frame_t* const gui, wintype const wt, ptrdiff_t const magic, bool move_to_full_view)
+```
+
+...then we get a match for the window's width, height, content, 'wintype' and 'magic number status', but the final boolean is missing. Apparently, it is possible to omit the later parameters in function calls if you are content to use the values with which they were initialized (see the "second way" [in this Stack Overflow answer](https://stackoverflow.com/a/32191980/9721173)). 
+
+Two things are noteworthy here. Firstly, the newline after synchronisation is (as I suspected) intentional. Secondly, the call does not set the window width, though it might be an attribute of the 'wintype' or another parameter. But I am pretty certain that I have read that the maximum window width is a pakset or game setting and that this is intentionally small to allow for Standard's use on Android and similar platforms with very narrow screens, which might be something Extended can abandon.
+
 
 ## Appendices
 
