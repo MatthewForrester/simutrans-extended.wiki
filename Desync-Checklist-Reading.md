@@ -234,7 +234,7 @@ Its parameters are the `buffer` that it will print to (of type `cbuffer_t`) and 
 
 ## "Lost synchronisation with server."
 
-This message is sent by `karte_t::network_disconnect()`, found [in simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L11103].
+This message is sent by `karte_t::network_disconnect()`, found [in simworld.cc](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.cc#L11103).
 
 It is created using the function `create_win()`, but for added fun, VSCode reports two functions with this name: one with 3 parameters and one with 6 parameters, both in `gui/simwin.cc`. This call has five parameters, because of course it does:
 
@@ -252,6 +252,84 @@ int create_win(scr_coord_val x, scr_coord_val y, gui_frame_t* const gui, wintype
 
 Two things are noteworthy here. Firstly, the newline after synchronisation is (as I suspected) intentional. Secondly, the call does not set the window width, though it might be an attribute of the 'wintype' or another parameter. But I am pretty certain that I have read that the maximum window width is a pakset or game setting and that this is intentionally small to allow for Standard's use on Android and similar platforms with very narrow screens, which might be something Extended can abandon.
 
+
+## Debug sums
+
+The numbers I am getting reported for debug sums do not make sense to me. They seem to be one index too high, both in hand observations and with my in-game convoy identifier. In addition, I notice that debug_sum[0] is always 0, which surprises me. So let's investigate the debug sums.
+
+They are declared in utils/checklist.h within `checklist_t`'s private struct `checklist_t`:
+
+```c++
+	uint32 debug_sum[CHK_DEBUG_SUMS];
+```
+
+where ```c++
+#define CHK_DEBUG_SUMS 10
+```
+
+i.e. there are ten entries in the array so 10 is one higher than the highest index value, 9.
+
+They can be set by `checklist_t`'s public member function `checklist_t`, through the parameter *_debug_sums.
+
+#### add_to_debug_sums()
+
+But they are normally set by a function declared [in simworld.h's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simworld.h#L957) `karte_t` public member function `add_to_debug_sums`, which is `inline void` (remember that `inline` is no guarantee that the compiler will actually inline it). It takes two parameters, the `debug_sums` index as a `uint8` and the value to be added to the debug sum (we'call it the 'additional value') as a `uint32`. It adds the additional value to the present value. It is worth restating here that this function is `void`; there is **no** return value. It all seems straightforward.
+
+#### sync_step()
+
+Debug sums 0 to 4 are set [in simconvoi.cc's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simconvoi.cc#L1368) `sync_step()` function, one of the most important in Simutrans. A comment explains:
+
+```
+    // Debug sums:
+	// The difference of sums[1] should be divisible by the difference of sums[0] whenever a single convoi is out of sync.
+	// They should be kept low enough to avoid excessive overflow that would make this impractical
+```
+
+Let's take this line by line again.
+
+```c++
+	uint32 sum = (v.get_mantissa() % 256) + 1;
+```
+
+We have a unsigned integer local variable called `sum`. Its value is affected by the `get_mantissa()` member function of `v`. 
+
+#### Excursus: get_mantissa()
+
+`get_mantissa` is defined [in float23e8_t.h's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/float23e8_t.h#L310) `float32e8_t` class as an 'inline' public member function of type `uint32` "[f]For efficient use in checksums". It returns `m`, which is defined [earlier]((https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/float23e8_t.h#L53) in the class as a protected member variable of type `uint32` accompanied by a `sint16` sister `e` for the exponent and a `bool called `ms` which is ??initialized (using `ms:1`) as the sign of the mantissa (perhaps this is the [hidden bit](https://en.wikipedia.org/wiki/Mantissa_(floating_point_number)#Significands_and_the_hidden_bit) of binary mantissas?). There are accommpanied by what perhaps might be an 'initializing' (is that a thing?) protected member function:
+
+```c++
+	inline void set_zero() { m = 0L; e = 0; ms = false; }
+```
+
+There are also more than overloaded operators than the loading bay of a Tesco distribution depot, which may or may not be relevant.
+
+There must be somewhere that sets the mantissa but as this is a long header file with many variations depending on type (polymorphism??), let's see if we can trace the one we want more directly.
+
+#### Back to sync_step()
+
+`v` is defined [in simconvoi.h's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simconvoi.h#L457) `convoi_t` class as a `float32e8_t` private member variable. It's set by `convoi_t::set_akt_speed()`, which is called from half a dozen places (not including `sync_step()` but I believe that `step()` is more frequent anyway). It uses `speed_to_v` which is called-indirectly-by-3-hops by `sync_step()`, in `calc_move()`. Which is important, because that's the only other function that uses `v`.
+
+#### Excursus into calc_move()
+
+It it declared and defined [in simconvoi.h's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simconvoi.h#L261) `convoi_t` class as an 'inline' public member variable with no return value:
+
+```c++
+	inline void calc_move(const settings_t &settings, long delta_t, sint32 akt_speed_soll, sint32 next_speed_limit, sint32 steps_til_limit, sint32 steps_til_brake, sint32 &akt_speed, sint32 &sp_soll, float32e8_t &akt_v)
+	{
+		validate_weight_summary();
+		convoy_t::calc_move(settings, delta_t, weight, akt_speed_soll, next_speed_limit, steps_til_limit, steps_til_brake, akt_speed, sp_soll, akt_v);
+	}
+```
+
+There is a comment underneath the function saying "// BG, 31.12.2012: end of virtual methods of lazy_convoy_t." Bernd Gabriel committed the current version of calc_move() with comment "convoi_t becomes a lazy_convoy_t", so it's presumably relevant. Note that convoy (the vehicle physics classes) ≠ convoi (the on-map movement classes, roughly speaking).
+
+
+```c+++
+	welt->add_to_debug_sums(0, sum);
+	welt->add_to_debug_sums(1, sum * self.get_id())
+```
+
+**COULD THE LOGGING BUG BE CAUSED BY AN INCORRECT NUMBER OF %uS IN CHECKLIST_T::PRINT??**
 
 ## Appendices
 
