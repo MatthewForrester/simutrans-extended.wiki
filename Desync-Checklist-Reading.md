@@ -105,7 +105,7 @@ We now declare a unsigned 32-bit local read-only variable `server_sync_step` and
 
 This uses the pass-by-reference operator `&`; it is written here as a prefix to the object name `&server_checklist` but confusingly [this has identical effects](https://www.learncpp.com/cpp-tutorial/lvalue-references/) to using as a suffix of the type `checklist_t&`. (For `checklist_t`, see [appendix 3](#§3_checklist_t)). So we create a local read-only reference of type `checklist_t` to the `server_checklist` member of the object pointed to by nwcheck, which is the pointer to our NWC. This local read-only reference is also called `server_checklist`.
 
-```c+++
+```c++
         const checklist_t client_checklist = LCHKLST(server_sync_step);
 ```
 
@@ -136,7 +136,7 @@ When expanded this declares a karte_t private member array called `last_checklis
 
 And we remember that in this particular case, we know that `x` is `server_sync_step`. So we can now expand the `LCHKLST` macro as follows:
 
-```c+++
+```c++
 (last_checklists[(server_sync_step) % 64])
 ```
 
@@ -148,7 +148,7 @@ Having spent a couple of hours figuring this out, we can now return to do_networ
 
 So we can expand the line we are interested in as follows:
 
-```c+++
+```c++
         const checklist_t client_checklist = (last_checklists[(server_sync_step) % 64]);
 ```
 
@@ -191,7 +191,7 @@ The next paragraph is an actual synchronization check (there may be others, of c
 
 We use the `checklist_t` overloaded `operator!=` to compare the two checklists. If they do not match....
 
-```c+++
+```c++
 		{
 			network_disconnect();
 ```
@@ -281,7 +281,7 @@ But they are normally set by a function declared [in simworld.h's](https://githu
 
 Debug sums 0 to 4 are set [in simconvoi.cc's](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simconvoi.cc#L1368) `sync_step()` function, one of the most important in Simutrans. A comment explains:
 
-```
+```c++
     // Debug sums:
 	// The difference of sums[1] should be divisible by the difference of sums[0] whenever a single convoi is out of sync.
 	// They should be kept low enough to avoid excessive overflow that would make this impractical
@@ -326,7 +326,7 @@ It it declared and defined [in simconvoi.h's](https://github.com/jamespetts/simu
 There is a comment underneath the function saying "// BG, 31.12.2012: end of virtual methods of lazy_convoy_t." Bernd Gabriel committed the current version of calc_move() with comment "convoi_t becomes a lazy_convoy_t", so it's presumably relevant. Note that convoy (the vehicle physics classes) ≠ convoi (the on-map movement classes, roughly speaking).
 
 
-```c+++
+```c++
 	welt->add_to_debug_sums(0, sum);
 	welt->add_to_debug_sums(1, sum * self.get_id())
 ```
