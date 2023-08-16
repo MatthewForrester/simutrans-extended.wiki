@@ -263,7 +263,9 @@ They are declared in utils/checklist.h within `checklist_t`'s private struct `ch
 	uint32 debug_sum[CHK_DEBUG_SUMS];
 ```
 
-where ```c++
+where 
+
+```c++
 #define CHK_DEBUG_SUMS 10
 ```
 
