@@ -33,3 +33,9 @@ typedef quickstone_tpl<convoi_t> convoihandle_t;
 ```
 
 There is no `convoihandle_t.cc`.
+
+---
+
+Another route: how does the convoy ID get added to the `debug_sum`? OK, it uses `self.get_id()` too in `convoi.cc` L1373. This returns `entry`, which is a `uint16`. So that's comparable to a uint32.
+
+Looking through `quickstone_tpl.h`, there is an overloaded `operator==` for checking variable `entry`, which looks useful.
