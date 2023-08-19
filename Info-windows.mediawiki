@@ -17,7 +17,7 @@ Those two parameters can be omitted (together). It is not clear how the window s
 
 '''w_info'''. This is the line that makes it an info window.
 
-'''Magic pointers'''. Don't know what this does yet, but ''magic_none'' seems to be a safe default.
+'''Magic pointers'''. I think is a system to ensure that there is no more than one instance of toolbars, the Line Window, etc. ''magic_none'' seems to be a safe default.
 
 ==Inserting variables into a message==
 
