@@ -20,6 +20,8 @@ Line numbers are as of commit #210bfad57.
 2. simfab.cc new_month() L3482
 3. simfab.cc add_supplier() L4268, with a parallel message in L4270 (presumably used when a Factory only has a single output, but haven't checked). Maybe the English text is only for that message."I
 
+# Plan
+
 ### Desired key and new parameter
 
 1. "Industry: %s near %s has closed down, with the loss of %d jobs. %d upstream suppliers and %d downstream customers are affected." Second %s is the city/town name.
@@ -47,23 +49,25 @@ The pointer `*stadt` is set by calling `welt->find_nearest_city()`§ using an ex
 
 ### Useful member functions and variables
 
-A. `public const char* stadt_t::get_name() gives `stadt_t::name`
-B. `private stadt_t*  fabrik_t::city` "This is the city within whose city limits the factory is located. NULL if it is outside a city. This is re-checked monthly."
-C. `public stadt* fabrik_t::get_city()` returns `city`
-D. `private stadt_t* fabrik::check_local_city()` gives NULL if not a city. This checks from first principles, so prefer the getter.,
-E. `stadt_t* karte_t::find_nearest_city(koord,` irrelevant `uint32)`, appears to return NULL if not city can be found
-F. `private koord3d fabrik_t::pos` "Position of a building of the factory." but NB 3D not 2D so unsuitable for find_nearest_city()
-G. `public koord3d get_pos() const` returns `pos`
-H. `public koord koord3d::get_2d()` returns the 2D version of a koord3d
-I. `private gebaeude_t* fabrik_t::building` is a pointer to the building that is the factory 
-J. `public gebaude_t* access_first_tile()`
+1. `public const char* stadt_t::get_name() gives `stadt_t::name`
+2. `private stadt_t*  fabrik_t::city` "This is the city within whose city limits the factory is located. NULL if it is outside a city. This is re-checked monthly."
+3. `public stadt* fabrik_t::get_city()` returns `city`
+4. `private stadt_t* fabrik::check_local_city()` gives NULL if not a city. This checks from first principles, so prefer the getter.,
+5. `stadt_t* karte_t::find_nearest_city(koord,` irrelevant `uint32)`, appears to return NULL if not city can be found
+6. `private koord3d fabrik_t::pos` "Position of a building of the factory." but NB 3D not 2D so unsuitable for find_nearest_city()
+7. `public koord3d get_pos() const` returns `pos`
+8. `public koord koord3d::get_2d()` returns the 2D version of a koord3d
+9. `private gebaeude_t* fabrik_t::building` is a pointer to the building that is the factory 
+10. `public gebaude_t* access_first_tile()`
 
 ### Logic (plain English)
 
+```
 if (this factory has a city) { print "in %s" string }
 else { look for nearest city
      if (nearest city not NULL) { print "near %s" }
      else { print existing string }
       }
+```
 
 ### 
