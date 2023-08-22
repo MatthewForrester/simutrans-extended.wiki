@@ -4,7 +4,7 @@
 
 1. "Industry: Market has closed, with the loss of 60 jobs...."
 2. "Industry: Sheep farm has been upgraded to industry: Sheep farm"
-3. "New shipping destination added to Factory Brewery for beer" (it does not start as "Industry" and that work is part of the text string, not the result of a parameter.
+3. "New shipping destination added to Factory Brewery for beer" (it does not start as "Industry" and that word is part of the text string, not the result of a parameter).
 
 ### /simutrans/text keys
 
