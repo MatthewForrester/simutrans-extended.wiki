@@ -18,7 +18,7 @@ Line numbers are as of commit #210bfad57.
 
 1. simfab.cc ~fabrik_t() L1082
 2. simfab.cc new_month() L3482
-3. simfab.cc add_supplier() L4268, with a parallel message in L4270 (presumably used when a Factory only has a single output, but haven't checked). Maybe the English text is only for that message."I
+3. simfab.cc add_supplier() L4268, with a parallel message in L4270 (presumably used when a Factory only has a single output, but haven't checked). Maybe the English text is only for that message.
 
 # Plan
 
