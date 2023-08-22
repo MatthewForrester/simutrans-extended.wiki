@@ -29,7 +29,9 @@ Line numbers are as of commit #210bfad57.
 3. "New shipping destination added to Factory %s near $s for %s" Second %s is the city/town name.
 
 Stretch goal: Use regions, not cities, as the new string when the industry is outside a city.
+
 Extra credit: Use "in %s" for factories in cities and "near %s" for those outside.
+
 Fallback goal: Use "in %s" rather than "near %s" only when the factory is in a city, otherwise use the current string as a fallback.
 
 ### Strategy (working backwards from string)
