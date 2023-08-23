@@ -90,7 +90,7 @@ git branch -u <THEIR-REPO>/<THEIR-BRANCH>
 Make sure that you are on the branch that you want to use
 
 ```bash
-git switch <MY-BRANCH`
+git switch <MY-BRANCH>`
 ```
 In the following, change `master` to `main` if the repository uses that
 
