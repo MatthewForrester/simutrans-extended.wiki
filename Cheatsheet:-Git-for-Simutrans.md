@@ -94,7 +94,8 @@ git switch <MY-BRANCH`
 ```
 In the following, change `master` to `main` if the repository uses that
 
-```git reset --soft $(git merge-base master HEAD)
+```bash
+git reset --soft $(git merge-base master HEAD)
 git commit -m "<MY-COMMIT-MESSAGE>"
 ```
 
