@@ -78,4 +78,8 @@ When a Factory opens, closes or changes its contracts, Simutrans-Extended posts 
 
 ![](https://i.imgur.com/igaY4N6.png)
 
-PR#???? is a small patch that adds locations to more of the industrial messages. If an industry is inside a city, it will state that, and if not it will use the nearest city. If it can't find any cities then it will fall back to the existing messages.
+PR#???? is a small patch that adds locations to more of the industrial messages. If an industry is inside a city, it will state that, and if not it will use the nearest city:
+
+![](https://i.imgur.com/HeQuq6y.png)
+
+If it can't find any cities then it will fall back to the existing messages.
