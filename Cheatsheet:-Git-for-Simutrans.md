@@ -85,6 +85,25 @@ git remote add <NEW-REPO> <http://THEIR.REPO.URL>
 git branch -u <THEIR-REPO>/<THEIR-BRANCH>
 ```
 
+#### Squash all commits on current branch into one
+
+Make sure that you are on the branch that you want to use
+
+```bash
+git switch <MY-BRANCH`
+```
+In the following, change `master` to `main` if the repository uses that
+
+```git reset --soft $(git merge-base master HEAD)
+git commit -m "<MY-COMMIT-MESSAGE>"
+```
+
+There should not be an any need to `git add` with this approach.
+
+If this branch has already been pushed to a remote, you will probably need to use `git push --force-with-lease` to force this push. This is not advised if other people could have already pulled from the remote (e.g. to assess a PR), which you should be warned about with if you use `--force-with-lease` rather than the riskier `-f` or `--force`.
+
+[Source](https://stackoverflow.com/a/25357146/9721173) [CC-BY-SA](https://stackoverflow.com/help/licensing)
+
 #### Rebase forked main branch onto upstream main branch
 
 Change `main` to `master` if the repositories predate that change
