@@ -72,4 +72,10 @@ else { look for nearest city
       }
 ```
 
-### 
+### Forum post
+
+When a Factory opens, closes or changes its contracts, Simutrans-Extended posts a message. But only the chain extension messages mention the location of the industry. In other cases, you don't know whether or not that Factory is near your network, so you have to check every such message. On a large map, there can be dozens of messages just for one month and checking every one isn't particularly fun:
+
+![](https://i.imgur.com/igaY4N6.png)
+
+PR#???? is a small patch that adds locations to more of the industrial messages. If an industry is inside a city, it will state that, and if not it will use the nearest city. If it can't find any cities then it will fall back to the existing messages.
