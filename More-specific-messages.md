@@ -83,3 +83,7 @@ PR#???? is a small patch that adds locations to more of the industrial messages.
 ![](https://i.imgur.com/HeQuq6y.png)
 
 If it can't find any cities then it will fall back to the existing messages.
+
+Following the practice of other recent patches, I have added the new strings (but not the fallback ones) to `text/en.tab`.
+
+I have also asked for a SimuTranslator login. I couldn't find a tutorial explaining how to add texts that should be translated ("base texts"?), but I guess from https://forum.simutrans.com/index.php/topic,16696.0.html that I should just add a new .dat file to the root of the repo in the same format as the others. Is that correct?
