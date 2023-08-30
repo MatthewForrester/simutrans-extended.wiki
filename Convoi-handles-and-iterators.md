@@ -29,3 +29,11 @@ Happily, this is one of the best-documented parts of the Simutrans code:
  * FORT()/FORTX() need to be used, if type is a dependent name.
  */
 ```
+VSCode finds 573 references in 119 files, plus many more "inactive references", which appear to me to also be normal uses of these macros.
+
+## Examples of parameters passed
+
+```
+FOR   (type, elem, container) source
+FOR   (vector_tpl<bridge_desc_t const*>, const i, matching) brueckenbauer.cc#L167
+```
