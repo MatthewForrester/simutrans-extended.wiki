@@ -157,4 +157,6 @@ There is a public member function to get the handle (L248):
 	inline uint16 get_id() const { return entry; }
 ```
 
+This function is called [in convoi_t::sync_step()](https://github.com/jamespetts/simutrans-extended/blob/210bfad57f3dbb8ac3c6cbd88787efaf039dc5b4/simconvoi.cc#L1373) to create the second convoy debug sum, as discussed [here](https://github.com/MatthewForrester/simutrans-extended/wiki/Desync-Checklist-Reading#Back-to-the-interesting-bit-of-sync_step).. And voilá, we we have confirmation that the debug sum is created using the `convoihandle_t id`, which proves that the `id` indices listed in the tombstone **are** the same as the "internal IDs" displayed by the UI and included by default in the convoy name strings that players see!
+
 Be aware that the dot and arrow operators are both overloaded.

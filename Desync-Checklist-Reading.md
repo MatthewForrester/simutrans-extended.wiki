@@ -325,13 +325,20 @@ It it declared and defined [in simconvoi.h's](https://github.com/jamespetts/simu
 
 There is a comment underneath the function saying "// BG, 31.12.2012: end of virtual methods of lazy_convoy_t." Bernd Gabriel committed the current version of calc_move() with comment "convoi_t becomes a lazy_convoy_t", so it's presumably relevant. Note that convoy (the vehicle physics classes) ≠ convoi (the on-map movement classes, roughly speaking).
 
+#### Back to the interesting bit of sync_step()
+
 
 ```c++
 	welt->add_to_debug_sums(0, sum);
 	welt->add_to_debug_sums(1, sum * self.get_id())
 ```
 
+For discussion of `self`, see [here](https://github.com/MatthewForrester/simutrans-extended/wiki/Convoi-handles-and-iterators#convoihandle_t).
+For discussion, of `.get_id()`, see [here](https://github.com/MatthewForrester/simutrans-extended/wiki/Convoi-handles-and-iterators#back-to-quickstone_tpl).
+
 **COULD THE LOGGING BUG BE CAUSED BY AN INCORRECT NUMBER OF %uS IN CHECKLIST_T::PRINT??**
+Yes, it was!
+
 
 ## Appendices
 
