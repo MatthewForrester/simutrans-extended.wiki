@@ -59,6 +59,14 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 ***
 
+###KDE Dolphin
+
+####Add a Dolphin Service Menu
+
+Drop the `.desktop` file in `/home/<USERNAME>/.local/share/kio/servicemenus/`?
+
+***
+
 ### Kernel
 
 #### Check currently running kernel
