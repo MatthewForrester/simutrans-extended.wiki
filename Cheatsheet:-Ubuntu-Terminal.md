@@ -39,7 +39,7 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 ```convert example.jpg -resize 50% example.png```
 
-
+***
 
 ### KDE Baloo
 
