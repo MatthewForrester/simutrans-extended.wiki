@@ -27,6 +27,19 @@ NB: This is single-threaded.
 ```find "$(pwd -P)" -maxdepth 3 -iname "*.blend" -type f -printf "%s %p\0" | sort -z -n | head -z -n 6 | cut -z -d ' ' -f 2- | tr '\0' '\n'```
 
 ****
+### ImageMagick
+
+These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/convert.php) (Ubuntu up to at least 23.10). The core command seems to change to `magick` [in ImageMagick 7](https://imagemagick.org/script/convert.php), if that's ever downstreamed.
+
+#### Convert image file format
+
+```convert example.jpg example.png```
+
+#### Convert image file format and resize
+
+```convert example.jpg -resize 50% example.png```
+
+
 
 ### KDE Baloo
 
