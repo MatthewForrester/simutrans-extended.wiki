@@ -41,7 +41,7 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 #### List all image formats supported by current installation
 
-6.x: `identify -list format`
+6.x: `identify -list format`<br>
 7.x: `magick identify -list format`
 
 ***
