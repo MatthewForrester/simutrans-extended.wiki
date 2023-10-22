@@ -39,6 +39,11 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 ```convert example.jpg -resize 50% example.png```
 
+#### List all image formats supported by current installation
+
+6.x: `identify -list format`
+7.x: `magick identify -list format`
+
 ***
 
 ### KDE Baloo
