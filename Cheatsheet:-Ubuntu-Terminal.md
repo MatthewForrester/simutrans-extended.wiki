@@ -24,9 +24,9 @@ NB: This is single-threaded.
 
 #### Find file by name in present working directory and subdirectories
 
-```find ./ -name example.txt```
+```find . -name example.txt```
 
-```find ./ -name *.txt```
+```find . -name *.txt```
 
 #### Find smallest files in present working directory
 
