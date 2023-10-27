@@ -22,9 +22,19 @@ NB: This is single-threaded.
 
 ```ln -s path/to/target path/to/redirect```
 
+#### Find file by name in present working directory and subdirectories
+
+```find ./ -name example.txt```
+
+```find ./ -name *.txt```
+
 #### Find smallest files in present working directory
 
 ```find "$(pwd -P)" -maxdepth 3 -iname "*.blend" -type f -printf "%s %p\0" | sort -z -n | head -z -n 6 | cut -z -d ' ' -f 2- | tr '\0' '\n'```
+
+#### Find text files and search them using grep
+
+```find ./ -type -f -name  "*.txt" -exec grep 'example' {} \;```
 
 ****
 ### ImageMagick
