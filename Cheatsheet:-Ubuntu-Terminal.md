@@ -179,11 +179,15 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 #### List all packages manually installed from .debs or similar
 
-`ubuntu-security-status --unavailable`
+~~ubuntu-security-status --unavailable~~
+
+`pro security-status --unavailable`
 
 #### List all packages from PPA/third party repos
 
-`ubuntu-security-status --thirdparty`
+~~ubuntu-security-status --thirdparty~~
+
+`pro security-status --thirdparty`
 
 #### List a package's dependencies and check whether they are installed
 
