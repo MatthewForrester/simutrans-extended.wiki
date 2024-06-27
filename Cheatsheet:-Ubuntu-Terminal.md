@@ -34,7 +34,7 @@ NB: This is single-threaded.
 
 #### Find text files and search them using grep
 
-```find ./ -type -f -name  "*.txt" -exec grep 'example' {} \;```
+```find ./ -type f -name  "*.txt" -exec grep 'example' {} \;```
 
 ****
 ### ImageMagick
