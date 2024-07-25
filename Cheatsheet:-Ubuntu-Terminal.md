@@ -66,6 +66,10 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 `java -version`
 
+#### Switch between (default?) Java versions
+
+[not tested!!]
+`sudo update-alternatives --config java`
 
 ***
 
