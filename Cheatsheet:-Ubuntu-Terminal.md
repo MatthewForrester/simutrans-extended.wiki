@@ -56,6 +56,19 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 
 ***
 
+### Java
+
+#### See all of the Java versions that are installed
+
+`sudo update-alternatives --display java`
+
+#### See the current default Java version
+
+`java -version`
+
+
+***
+
 ### KDE Baloo
 
 #### See whether Baloo is running
