@@ -71,6 +71,13 @@ These commands [apply in ImageMagick 6.x](https://legacy.imagemagick.org/script/
 [not tested!!]
 `sudo update-alternatives --config java`
 
+#### Find the default version of Java from the Ubuntu repos
+
+`apt-cache depends default-jdk`
+
+(From Debian documentation)
+
+
 ***
 
 ### KDE Baloo
