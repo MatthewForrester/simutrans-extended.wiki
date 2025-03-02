@@ -1,4 +1,4 @@
-A place to snarkily remind myself of new and/or confusing keywords. Not guaranteed to be technically accurate.
+A place to snarkily remind myself of new and/or confusing keywords. Not guaranteed to be technically accurate. The page title is spelled oddly due to limitations in GitHub's software (you can't write ++), which is somehow appropriate.
 
 Format: `keyword`: *(What it doesn't mean)* What is does mean *q.v. another relevant keyword*
 
