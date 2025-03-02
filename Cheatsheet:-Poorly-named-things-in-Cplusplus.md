@@ -2,7 +2,7 @@ A place to snarkily remind myself of new and/or confusing keywords. Not guarante
 
 Format: `keyword` *(What it doesn't mean)* What is does mean *q.v. another relevant keyword* Should be `a better keyword`
 
-`constexpr` *(This is a constant expression, i.e. an expression that it commonly used in many different programmes without any variation)* This line will be calculated at compile time. Should be `atcompilation` or `atcomp`.
+`constexpr` *(This is a constant expression, i.e. an expression that is commonly used in many different programmes without any variation)* This line will be calculated at compile time. Should be `atcompilation` or `atcomp`.
 
 `double` *(A set of two identical things)* The type you **should** use for floating-point numbers. *q.v. float*
 
