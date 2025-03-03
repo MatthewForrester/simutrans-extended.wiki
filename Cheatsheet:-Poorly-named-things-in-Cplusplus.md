@@ -10,6 +10,8 @@ Format: `keyword` *(What it doesn't mean)* What is does mean *q.v. another relev
 
 `.push_back` *(When one part of the programme doesn't like what another part of the programme is doing [and complains about it](https://en.wiktionary.org/wiki/push_back), so roughly equivalent to an exception)* The method for adding an element to the end of a container. Should be `.add`
 
+`static` *(This variable doesn't change after you initialize it, just like constants in other languages)* 1. This is a non-constant global variable, or a function, with internal linkage, so it isn't accessible outside this translation unit. 2. A variable that has a storage duration equal to the whole programme (even after it goes out of scope). (They are zero-initialized at programme start, but you need to properly initialize them somewhere) 3. Static member variable and functions, which are covered in a later lesson. Should be 1. `internal` 2. `permanent`.
+
 `vector` *(A co-ordinate in 3-dimension space OR an object that has both direction and magnitude/speed/momentum)* An array of variable size. Should be `dynamic array` (yes, I know that's something else).
 
 `void` *(This is something empty and therefore likely to be totally unimportant)* This indicates functions without a return value, which therefore exist for their side effects, and most of the important things in your programme will happen in them. Should be `function` or `fn`.
