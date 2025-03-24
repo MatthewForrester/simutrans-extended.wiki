@@ -19,7 +19,7 @@ That localization key occurs only one place in this file, [line 627](https://git
 ```cpp
 		if (restricted_speed != SINT32_MAX_VALUE) {
 ```
-`restricted_speed` initalizes to `SINT32_MAX_VALUE` but is set in line 461 from `way->get_max_speed()` if `(way->get_desc()->get_topspeed() > way->get_max_speed()`, which presumably means if the theoretical top speed of this waytype is higher than the actual max speed applicable to this way. So this code is only called if there's a speed restriction.
+`restricted_speed` initalizes to `SINT32_MAX_VALUE` but is set in line 461 from `way->get_max_speed()` if `(way->get_desc()->get_topspeed() > way->get_max_speed()`, which presumably means if the theoretical top speed of this way (or waytype?) is higher than the actual max speed applicable to this way. So this code is only called if there's a speed restriction.
 ```cpp
 			new_component<gui_empty_t>();
 			add_table(2,1);
