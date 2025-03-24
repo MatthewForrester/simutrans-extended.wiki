@@ -149,7 +149,7 @@ so the rapids check is
 
 Unfortunately, this isn't really much help for the purposes of a GUI window, because we don't have the kind of `from`...`to` data that would be possessed by a function building a way.
 
-#### Slope type
+#### Dead end: Slope type
 The Standard documentation shows a class `slope_t` is declared in `dataobj./ribi.h` L20. That suggests that we might be able to use the same strategy as for the code-paths for bridges & tunnels: is there a pointer to an object of this class? (L108 also has an older version of that, `slope4_t`, so we might need to account for older savegames that use that as well.) It turns out that the `bridge` and `tunnel` pointers are initialized in L59-60 like this:
 ```cpp
 const bruecke_t *bridge = gr->find<bruecke_t>();
