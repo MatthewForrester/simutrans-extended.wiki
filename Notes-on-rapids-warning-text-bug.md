@@ -176,3 +176,7 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 ```
 `hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
 We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope. We can also use `way->get_desc()->get_topspeed_gradient_n()` to check whether we have a `topspeed_gradient_n` of 0, in which case we show the error message.
+
+#### 
+
+A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here.
