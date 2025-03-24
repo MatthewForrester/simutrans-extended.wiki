@@ -76,18 +76,22 @@ Same again but for the crossing flag. So far, the tile in the bug report has not
 			}
 		}
 ```
-So it falls through to the last remaining path, the *de facto* default: `(speed_restricted_by_city)`.
+So it falls through to the last remaining code-path, the *de facto* default: `(speed_restricted_by_city)`.
 
 So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to an inappropriate error message.
 
 That suggests to me that there are three, complementary, aspects to fully resolving this bug:
-1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other paths above it do.
-2. Add another path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
+1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other code-paths above it do.
+2. Add another code-path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
 3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
 
-### (2) Code path for rapids
+### (2) Code-path for rapids
+
+We need a way to check whether this way is a Small River (and possibly other way, depending on paket??) and whether it's a slope.
+
+####Dead end: Canal height limits commit
 
 The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which a height check to `wegbauer.cc` L609. The old code was
 ```cpp
@@ -109,3 +113,13 @@ so the rapids check is
 ```cpp
  && (from->get_grund_hang() + to->get_grund_hang() == 0)
 ```
+
+Unfortunately, this isn't really much help for the purposes of a GUI window, because we don't have the kind of `from`...`to` data that would be possessed by a function building a way.
+
+####Slope type
+The Standard documentation shows a class `slope_t` is declared in `dataobj./ribi.h` L20. That suggests that we might be able to use the same strategy as for the code-paths for bridges & tunnels: is there a pointer to an object of this class? (L108 also has an older version of that, `slope4_t`, so we might need to account for older savegames that use that as well.) It turns out that the `bridge` and `tunnel` pointers are initialized in L59-60 like this:
+```cpp
+		const bruecke_t *bridge = gr->find<bruecke_t>();
+		const tunnel_t  *tunnel = gr->find<tunnel_t>();
+```
+`gr` here is obviously going to be "Grund", something giving the tile and L52 confirms it: it's a koord3d. That seems like a model we might be able to follow. Those two functions are in the *grund_t namespace.
