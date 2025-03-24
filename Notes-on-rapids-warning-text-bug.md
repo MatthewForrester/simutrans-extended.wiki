@@ -5,7 +5,7 @@ Starting [at line 33 of the latest commit](https://github.com/MatthewForrester/s
 ```cpp
 static char const* const speed_resticted_text = "speed_restricted";
 ```
-This first line should help us to confirm that we the right English localization. But [looking at en.tab shows](https://github.com/MatthewForrester/simutrans-extended/blob/a69bf4c0646ef4b81b9d1f74206ed3a14a669c0c/simutrans/text/en.tab#L6165C1-L6167C1) that "speed_restricted" should give us this error message:
+This first line should help us to confirm that we are looking at the right English localization. But [looking at en.tab shows](https://github.com/MatthewForrester/simutrans-extended/blob/a69bf4c0646ef4b81b9d1f74206ed3a14a669c0c/simutrans/text/en.tab#L6165C1-L6167C1) that "speed_restricted" should give us this error message:
 ```
 speed_restricted
 The speed of this way is restricted for reasons other than the nature of the way itself, e.g. by being in a built-up area.
@@ -78,9 +78,9 @@ Same again but for the crossing flag. So far, the tile in the bug report has not
 ```
 So it falls through to the last remaining path, the *de facto* default: `(speed_restricted_by_city)`.
 
-So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to in appropriate error message.
+So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to an inappropriate error message.
 
-That suggests to me that there are three, complementary aspects to fully resolving this bug:
+That suggests to me that there are three, complementary, aspects to fully resolving this bug:
 * Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other paths above it do.
 * Add another path below that which checks whether the speed restriction is caused by rapids (how?) and displays an appropriate message if so.
 * Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
