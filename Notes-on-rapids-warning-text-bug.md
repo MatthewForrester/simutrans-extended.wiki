@@ -26,7 +26,7 @@ That localization key occurs only one place in this file, [line 627](https://git
 			{
 				add_component(&speed_restricted);
 ```
-This displays a GUI component. Confusingly, this `speed_restricted` is different from the one in line 33: it's not text but a `gui_image_t` so almost certainly the triangular warning icon.
+This displays a GUI component. Confusingly, this `speed_restricted` is different from the one in line 33: it's not the text literal or the string that's in, but a `gui_image_t` so almost certainly the triangular warning icon.
 ```cpp
 				if( tunnel ) {
 ```
