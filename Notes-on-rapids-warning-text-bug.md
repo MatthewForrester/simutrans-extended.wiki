@@ -13,6 +13,49 @@ The speed of this way is restricted for reasons other than the nature of the way
 
 That isn't the message we are seeing here. We are seeing "The speed is limited on account of being in a built-up area". That's [a different message](https://github.com/MatthewForrester/simutrans-extended/blob/a69bf4c0646ef4b81b9d1f74206ed3a14a669c0c/simutrans/text/en.tab#L5293), `(speed_restricted_by_city)`.
 
+That localization key occurs only one place in this file, [line 627](https://github.com/MatthewForrester/simutrans-extended/blob/a69bf4c0646ef4b81b9d1f74206ed3a14a669c0c/gui/way_info.cc#L627). This appears to be the key passage so let's go through it line by line from 597:
+
+
+```cpp
+		if (restricted_speed != SINT32_MAX_VALUE) {
+```
+`restricted_speed` is set in line 461 from `way->get_max_speed()` if `(way->get_desc()->get_topspeed() > way->get_max_speed()`, which presumably means if the theoretical top speed of this waytype is higher than the actual max speed applicable to this way.
+```cpp
+			new_component<gui_empty_t>();
+			add_table(2,1);
+			{
+				add_component(&speed_restricted);
+				if( tunnel ) {
+					if (way->get_max_speed() == tunnel->get_desc()->get_topspeed() || tunnel->get_desc()->get_topspeed_gradient_1() || tunnel->get_desc()->get_topspeed_gradient_2())
+					{
+						new_component<gui_label_t>("(speed_restricted_by_tunnel)", SYSCOL_TEXT_STRONG);
+					}
+				}
+				else if (bridge) {
+					if (way->get_max_speed() == bridge->get_desc()->get_topspeed() || bridge->get_desc()->get_topspeed_gradient_1() || bridge->get_desc()->get_topspeed_gradient_2())
+					{
+						new_component<gui_label_t>("(speed_restricted_by_bridge)", SYSCOL_TEXT_STRONG);
+					}
+				}
+				else if (wayobj) {
+					if (way->get_max_speed() == wayobj->get_desc()->get_topspeed() || wayobj->get_desc()->get_topspeed_gradient_1() || wayobj->get_desc()->get_topspeed_gradient_2())
+					{
+						new_component<gui_label_t>("(speed_restricted_by_wayobj)", SYSCOL_TEXT_STRONG);
+					}
+				}
+				else if (way->is_degraded()) {
+					new_component<gui_label_t>("(speed_restricted_by_degradation)", SYSCOL_TEXT_STRONG);
+				}
+				else if (way->is_crossing()) {
+					new_component<gui_label_t>("(speed_restricted_by_crossing)", SYSCOL_TEXT);
+				}
+				else {
+					new_component<gui_label_t>("(speed_restricted_by_city)", SYSCOL_TEXT_STRONG);
+				}
+			}
+		}
+```
+
 ```cpp
 const uint8 severity_color[6] =
 {
