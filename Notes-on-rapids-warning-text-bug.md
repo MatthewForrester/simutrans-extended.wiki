@@ -85,4 +85,4 @@ That suggests to me that there are three, complementary, aspects to fully resolv
 * Add another path below that which checks whether the speed restriction is caused by rapids (how?) and displays an appropriate message if so.
 * Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
-Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it.
+Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
