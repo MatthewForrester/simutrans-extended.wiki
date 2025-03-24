@@ -19,57 +19,70 @@ That localization key occurs only one place in this file, [line 627](https://git
 ```cpp
 		if (restricted_speed != SINT32_MAX_VALUE) {
 ```
-`restricted_speed` is set in line 461 from `way->get_max_speed()` if `(way->get_desc()->get_topspeed() > way->get_max_speed()`, which presumably means if the theoretical top speed of this waytype is higher than the actual max speed applicable to this way.
+`restricted_speed` initalizes to SINT32_MAX_VALUE but is set in line 461 from `way->get_max_speed()` if `(way->get_desc()->get_topspeed() > way->get_max_speed()`, which presumably means if the theoretical top speed of this waytype is higher than the actual max speed applicable to this way. So this code is only called if there's a speed restriction.
 ```cpp
 			new_component<gui_empty_t>();
 			add_table(2,1);
 			{
 				add_component(&speed_restricted);
+```
+This displays a GUI component. Confusingly, this `speed_restricted` is different from the one in line 33: it's not text but a `gui_image_t` so almost certainly the triangular warning icon.
+```cpp
 				if( tunnel ) {
+```
+`tunnel` isn't a Boolean, but `const tunnel_t *tunnel`, which looks like a pointer to a tunnel object. If one exists then...
+```cpp
 					if (way->get_max_speed() == tunnel->get_desc()->get_topspeed() || tunnel->get_desc()->get_topspeed_gradient_1() || tunnel->get_desc()->get_topspeed_gradient_2())
 					{
 						new_component<gui_label_t>("(speed_restricted_by_tunnel)", SYSCOL_TEXT_STRONG);
 					}
 				}
+```
+...we check whether the tunnel max speed is actually the limiting factor, and if it is, we display the appropriate error message.
+```cpp
 				else if (bridge) {
 					if (way->get_max_speed() == bridge->get_desc()->get_topspeed() || bridge->get_desc()->get_topspeed_gradient_1() || bridge->get_desc()->get_topspeed_gradient_2())
 					{
 						new_component<gui_label_t>("(speed_restricted_by_bridge)", SYSCOL_TEXT_STRONG);
 					}
 				}
+```
+This does the same thing again: if there's a pointer to a bridge object, and that's actual the limiting factor, display the appropriate error message.
+```cpp
 				else if (wayobj) {
 					if (way->get_max_speed() == wayobj->get_desc()->get_topspeed() || wayobj->get_desc()->get_topspeed_gradient_1() || wayobj->get_desc()->get_topspeed_gradient_2())
 					{
 						new_component<gui_label_t>("(speed_restricted_by_wayobj)", SYSCOL_TEXT_STRONG);
 					}
 				}
+```
+Same again, but this time a pointer to a `wayobj` instead.
+```cpp
 				else if (way->is_degraded()) {
 					new_component<gui_label_t>("(speed_restricted_by_degradation)", SYSCOL_TEXT_STRONG);
 				}
+```
+Slightly different: this uses a getter to checker whether the way has the degraded flag, and displays an appropriate error message if so.
+```cpp
 				else if (way->is_crossing()) {
 					new_component<gui_label_t>("(speed_restricted_by_crossing)", SYSCOL_TEXT);
 				}
+```
+Same again but for the crossing flag. So far, the tile in the bug report has not met any of these cases.
+```cpp
 				else {
 					new_component<gui_label_t>("(speed_restricted_by_city)", SYSCOL_TEXT_STRONG);
 				}
 			}
 		}
 ```
+So it falls through to the last remaining path, the *de facto* default: `(speed_restricted_by_city)`.
 
-```cpp
-const uint8 severity_color[6] =
-{
-	COL_GREEN, COL_LIGHT_YELLOW, 30, COL_ORANGE, COL_RED, COL_PURPLE-1
-};
+So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to in appropriate error message.
 
-gui_way_detail_info_t::gui_way_detail_info_t(weg_t *way)
-{
-	this->way = way;
+That suggests to me that there are three, complementary aspects to fully resolving this bug:
+* Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other paths above it do.
+* Add another path below that which checks whether the speed restriction is caused by rapids (how?) and displays an appropriate message if so.
+* Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
-	speed_restricted.set_image(skinverwaltung_t::alerts ? skinverwaltung_t::alerts->get_image_id(2) : IMG_EMPTY, true);
-	speed_restricted.set_tooltip( translator::translate(speed_resticted_text) );
-
-	set_table_layout(1,0);
-	set_margin(scr_size(D_MARGIN_LEFT, D_V_SPACE), scr_size(D_H_SPACE, 0));
-}
-```
+Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it.
