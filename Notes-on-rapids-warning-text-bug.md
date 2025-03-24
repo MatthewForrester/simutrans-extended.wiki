@@ -47,7 +47,7 @@ This displays a GUI component. Confusingly, this `speed_restricted` is different
 					}
 				}
 ```
-This does the same thing again: if there's a pointer to a bridge object, and that's actual the limiting factor, display the appropriate error message.
+This does the same thing again: if there's a pointer to a bridge object, and that's actually the limiting factor, display the appropriate error message.
 ```cpp
 				else if (wayobj) {
 					if (way->get_max_speed() == wayobj->get_desc()->get_topspeed() || wayobj->get_desc()->get_topspeed_gradient_1() || wayobj->get_desc()->get_topspeed_gradient_2())
