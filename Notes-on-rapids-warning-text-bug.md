@@ -89,7 +89,7 @@ Of course, suggesting things to add to the Simutrans codebase is much easier tha
 
 ### (2) Code-path for rapids
 
-We need a way to check whether this way is a Small River (and possibly other way, depending on paket??) and whether it's a slope.
+The info message needs to reflect the conditions that actually create rapids. So we need a way to check whether this way is a Small River (and possibly other way,s depending on paket??) and whether it's a slope.
 
 ####Dead end: Canal height limits commit
 
@@ -119,7 +119,22 @@ Unfortunately, this isn't really much help for the purposes of a GUI window, bec
 ####Slope type
 The Standard documentation shows a class `slope_t` is declared in `dataobj./ribi.h` L20. That suggests that we might be able to use the same strategy as for the code-paths for bridges & tunnels: is there a pointer to an object of this class? (L108 also has an older version of that, `slope4_t`, so we might need to account for older savegames that use that as well.) It turns out that the `bridge` and `tunnel` pointers are initialized in L59-60 like this:
 ```cpp
-		const bruecke_t *bridge = gr->find<bruecke_t>();
-		const tunnel_t  *tunnel = gr->find<tunnel_t>();
+const bruecke_t *bridge = gr->find<bruecke_t>();
+const tunnel_t  *tunnel = gr->find<tunnel_t>();
 ```
-`gr` here is obviously going to be "Grund", something giving the tile and L52 confirms it: it's a koord3d. That seems like a model we might be able to follow. Those two functions are in the *grund_t namespace.
+`gr` here is obviously going to be "Grund", something giving the tile and L52 confirms it: it's a `koord3d`. That seems like a model we might be able to follow. The `find()` function is in the `*grund_t` namespace, and unfortunately it's a one-line template at `grund.h` L606:
+```cpp
+template<typename T> T* find(uint start = 0) const { return static_cast<T*>(objlist.suche(map_obj<T>::code, start)); }
+```
+A comment says that `objlist` is the "List of objects on this tile", which is exactly what we want. It seems that there's a reasonable chance that `find<slope_t>()` might be what we need. But unfortunately, VSCode says that's not present anywhere in the codebase. `grund.h` isn't immediately informative about what is added to `objlist`; I can't see anything obviously like `objlist.add()`. 
+
+But while looking for it, I found in L730:
+```cpp
+virtual slope_t::type get_weg_hang() const { return get_grund_hang(); }
+```
+And, lo and behold!, this is called in line 88 of `way_info.cc`, like so:
+```cpp
+const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
+```
+`hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
+We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope.
