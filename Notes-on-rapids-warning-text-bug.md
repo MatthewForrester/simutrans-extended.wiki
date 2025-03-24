@@ -91,6 +91,38 @@ Of course, suggesting things to add to the Simutrans codebase is much easier tha
 
 The info message needs to reflect the conditions that actually create rapids. So we need a way to check whether this way is a Small River (and possibly other way,s depending on paket??) and whether it's a slope.
 
+####What actually are the restrictions?
+A look at pak128.britain's rivers.dat shows a relevant comment:
+```
+# Small river
+# Navigable only on the flat
+```
+The machine-readable version of that is
+```
+topspeed_gradient_1=0	
+topspeed_gradient_2=0
+```
+
+A further variation on that is:
+```
+# Small river - iteration 2
+# Also navigable on shallow gradients
+...
+topspeed_gradient_1=5
+topspeed_gradient_2=0
+```
+and likewise
+```
+# Medium river
+# Navigable on the flat and shallow gradients
+...
+topspeed_gradient_1=10
+topspeed_gradient_2=0
+```
+In reality, I don't think I've ever seen Extended generate a double-height river slope, but we're now going to have two cases to check for.
+
+The `topspeed_gradient...` parameters in the .dat are declared as `sint32`s of the same name in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`. 
+
 ####Dead end: Canal height limits commit
 
 The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which a height check to `wegbauer.cc` L609. The old code was
