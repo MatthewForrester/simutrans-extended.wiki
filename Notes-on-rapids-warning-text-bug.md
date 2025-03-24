@@ -121,7 +121,7 @@ topspeed_gradient_2=0
 ```
 In reality, I don't think I've ever seen Extended generate a double-height river slope, but we're now going to have two cases to check for.
 
-The `topspeed_gradient...` parameters in the .dat are declared as `sint32`s of the same name in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`. 
+There are declarations of `sint32`s of the same name as the `topspeed_gradient...` parameters in the .dat in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`, but this class only seems to be used for vehicles, not ways, so this looks like a dead end.
 
 ####Dead end: Canal height limits commit
 
@@ -167,6 +167,8 @@ virtual slope_t::type get_weg_hang() const { return get_grund_hang(); }
 And, lo and behold!, this is called in line 88 of `way_info.cc`, like so:
 ```cpp
 const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
+const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : hang == 1 ? way->get_desc()->get_topspeed_gradient_1() : way->get_desc()->get_topspeed_gradient_2();
+
 ```
 `hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
-We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope.
+We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope. We can also use `way->get_desc()->get_topspeed_gradient_n()` to check whether we have a `topspeed_gradient_n` of 0, in which case we show the error message.
