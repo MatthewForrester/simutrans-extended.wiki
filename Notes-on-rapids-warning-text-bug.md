@@ -91,7 +91,7 @@ Of course, suggesting things to add to the Simutrans codebase is much easier tha
 
 The info message needs to reflect the conditions that actually create rapids. So we need a way to check whether this way is a Small River (and possibly other way,s depending on paket??) and whether it's a slope.
 
-####What actually are the restrictions?
+#### What actually are the restrictions?
 A look at pak128.britain's rivers.dat shows a relevant comment:
 ```
 # Small river
@@ -121,9 +121,10 @@ topspeed_gradient_2=0
 ```
 In reality, I don't think I've ever seen Extended generate a double-height river slope, but we're now going to have two cases to check for.
 
+#### Dead end: obj_desc
 There are declarations of `sint32`s of the same name as the `topspeed_gradient...` parameters in the .dat in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`, but this class only seems to be used for vehicles, not ways, so this looks like a dead end.
 
-####Dead end: Canal height limits commit
+#### Dead end: Canal height limits commit
 
 The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which a height check to `wegbauer.cc` L609. The old code was
 ```cpp
@@ -148,7 +149,7 @@ so the rapids check is
 
 Unfortunately, this isn't really much help for the purposes of a GUI window, because we don't have the kind of `from`...`to` data that would be possessed by a function building a way.
 
-####Slope type
+#### Slope type
 The Standard documentation shows a class `slope_t` is declared in `dataobj./ribi.h` L20. That suggests that we might be able to use the same strategy as for the code-paths for bridges & tunnels: is there a pointer to an object of this class? (L108 also has an older version of that, `slope4_t`, so we might need to account for older savegames that use that as well.) It turns out that the `bridge` and `tunnel` pointers are initialized in L59-60 like this:
 ```cpp
 const bruecke_t *bridge = gr->find<bruecke_t>();
@@ -164,6 +165,9 @@ But while looking for it, I found in L730:
 ```cpp
 virtual slope_t::type get_weg_hang() const { return get_grund_hang(); }
 ```
+
+#### A useful check we can steal!
+
 And, lo and behold!, this is called in line 88 of `way_info.cc`, like so:
 ```cpp
 const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
