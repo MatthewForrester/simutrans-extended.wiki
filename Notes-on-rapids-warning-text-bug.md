@@ -81,8 +81,31 @@ So it falls through to the last remaining path, the *de facto* default: `(speed_
 So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to an inappropriate error message.
 
 That suggests to me that there are three, complementary, aspects to fully resolving this bug:
-* Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other paths above it do.
-* Add another path below that which checks whether the speed restriction is caused by rapids (how?) and displays an appropriate message if so.
-* Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
+1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other paths above it do.
+2. Add another path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
+3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
+
+### (2) Code path for rapids
+
+The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which a height check to `wegbauer.cc` L609. The old code was
+```cpp
+	if(max_altitude > 0 && altitude > max_altitude)
+	{
+		// Too high
+		return false;
+	}
+```
+and the new code is
+```cpp
+	if(max_altitude > 0 && altitude > max_altitude && (from->get_grund_hang() + to->get_grund_hang() == 0))
+	{
+		// Too high - exclude slope tiles from this to allow canalising rapids
+		return false;
+	}
+```
+so the rapids check is 
+```cpp
+ && (from->get_grund_hang() + to->get_grund_hang() == 0)
+```
