@@ -206,7 +206,7 @@ We can't yet be sure if the `hang` variable still exists by the time we get to t
 		return;
 	}
 ```
-so if `gr` doesn't exist, then we should never reach anywhere near this far into the function.
+so if `gr` doesn't exist, then we should never reach anywhere near this far into the function. I guess that it's a standard pointer safety check inserted out of an abundance of caution to avoid crashes.
 
 #### Localization
 
