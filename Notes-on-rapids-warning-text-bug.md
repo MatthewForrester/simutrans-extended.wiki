@@ -83,6 +83,7 @@ So the bug is that the Info Window code does not check whether the speed restric
 That suggests to me that there are three, complementary, aspects to fully resolving this bug:
 1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other code-paths above it do.
 2. Add another code-path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
+2bis. Locks also cause a speed restriction. So we might want to distinguish cases where the speed is zero from cases where the speed is merely reduced.
 3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
@@ -177,6 +178,8 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 `hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
 We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope. We can also use `way->get_desc()->get_topspeed_gradient_n()` to check whether we have a `topspeed_gradient_n` of 0, in which case we show the error message.
 
-#### 
+#### Localization
 
-A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here.
+A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here. I can't find the forum post explaining this, so for the initial PR, probably just to edit `en.tab`.
+
+#### Pseudo-code draft
