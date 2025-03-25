@@ -246,7 +246,9 @@ sint32 weg_t::get_max_speed(bool needs_electrification) const
 	return max_speed;
 }
 ```
-So if the way is electrified, then it's the lower of `max_speed` or `topspeed`, otherwise it's `max_speed`. `max_speed` is declared as a uint16 in `/boden/wege/weg.h:L161` with  ?Prissi's comment "max speed; could not be taken for desc, since other object may modify the speed". The first part of that sentence is not clear to me: I know `desc` is about parameters read from pakset files, but "could not be taken for" isn't clear to me. But the fact that "other object may modify the speed` suggests that it is the speed without bridges, slopes etc. It's also settable through the `sint32 set_max_speed()` in weg.h, which is puzzling because (a) why would you need to set a parameter taken from a pakset file after the initial read and (b) why the implicit type casting?? 
+So if the way is electrified, then it's the lower of `max_speed` or the `topspeed` of the `wayobj` (e.g. OLE), otherwise it's `max_speed`. `max_speed` is declared as a uint16 in `/boden/wege/weg.h:L161` with  ?Prissi's comment "max speed; could not be taken for desc, since other object may modify the speed". The first part of that sentence is not clear to me: I know `desc` is about parameters read from pakset files, but "could not be taken for" isn't clear to me. But the fact that "other object may modify the speed` suggests that it is the speed without bridges, slopes etc. It's also settable through the `sint32 set_max_speed()` in `weg.h`§ and it's definitely read from pakset files. The point is that it's a property of ways.
+
+§ This function is puzzling because (a) why would you need to set a parameter taken from a pakset file after the initial read and (b) why the implicit type casting?? 
 
 ```cpp
                   } else if ( ( gr->get_weg_hang == 1 && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed ) || ( gr->get_weg_hang == 2 && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed ) ) {
