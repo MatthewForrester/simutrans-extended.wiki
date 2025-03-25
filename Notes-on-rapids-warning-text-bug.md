@@ -83,7 +83,9 @@ So the bug is that the Info Window code does not check whether the speed restric
 That suggests to me that there are three, complementary, aspects to fully resolving this bug:
 1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other code-paths above it do.
 2. Add another code-path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
+<br>
 2bis. Locks also cause a speed restriction. So we might want to distinguish cases where the speed is zero from cases where the speed is merely reduced.
+<br>
 3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
