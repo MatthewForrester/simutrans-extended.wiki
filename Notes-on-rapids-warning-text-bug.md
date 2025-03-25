@@ -87,6 +87,27 @@ That suggests to me that there are three, complementary, aspects to fully resolv
 3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
+### (1) Code-path for built-up areas
+
+#### Some helpful stuff
+
+...in `gui/wayinfo.cc:L1258-70`, come back to this later:
+
+```cpp
+					if (building->get_stadt() != NULL) {
+						cont_road_routes.new_component<gui_label_t>(building->get_stadt()->get_name());
+					}
+					else {
+						cont_road_routes.new_component<gui_empty_t>();
+					}
+
+					// region
+					if (!welt->get_settings().regions.empty()) {
+						lb = cont_road_routes.new_component<gui_label_buf_t>();
+						lb->buf().printf(" (%s)", translator::translate(welt->get_region_name(k).c_str()));
+						lb->update();
+					}
+```
 
 ### (2) Code-path for rapids
 
@@ -175,11 +196,46 @@ const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
 const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : hang == 1 ? way->get_desc()->get_topspeed_gradient_1() : way->get_desc()->get_topspeed_gradient_2();
 
 ```
-`hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
+`hang` is of course from German Hang, slope (I searched earlier for something like `ist_hang()` but got nowhere). So if the tile exists§, then the `slope_t` variable `hang` becomes a pointer to an object given by `get_weg_hang()` , otherwise it becomes the enum item(?) `flat`.
 We can't yet be sure if the `hang` variable still exists by the time we get to the warning, but it shows that how we check whether the present tile possesses a slope. We can also use `way->get_desc()->get_topspeed_gradient_n()` to check whether we have a `topspeed_gradient_n` of 0, in which case we show the error message.
+
+§ This check mystifies me. L53 of this function already has
+
+```cpp
+	if (!gr) {
+		return;
+	}
+```
+so if `gr` doesn't exist, then we should never reach anywhere near this far into the function.
 
 #### Localization
 
 A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here. I can't find the forum post explaining this, so for the initial PR, probably just to edit `en.tab`.
 
-#### Pseudo-code draft
+#### Pseudo-code draft for code path 2 (slope blocks movement)
+
+In `gui_way_detail_info_t::draw()`, insert after `gui/way_info.cc:L629`:
+
+```cpp
+         else if ( gr->get_weg_hang() ) {
+```
+We can definitely use `gr`, because it's created in the first line of this function, and there's a sanity check in L53.
+```cpp
+                  if ( ( gr->get_weg_hang == 1 && ( way->get_desc()->get_topspeed_gradient_1() == 0 ) || ( gr->get_weg_hang == 2 && ( way->get_desc()->get_topspeed_gradient_2() == 0  ) ) {
+```
+If we are on a slope of 1 and the 1-slope speed limit is zero, or the slope of 2 equivalent, then display the appropriate new error message:
+```cpp
+					new_component<gui_label_t>("(way_blocked_by_slope)", SYSCOL_TEXT_STRONG);
+```
+(Closing curly brackets are in the next section)
+
+#### Pseudo-code draft for code path 2bis (slope restricts speed without blocking)
+
+TODO: Is `topspeed` the correct variable to compare `get_topspeed_gradient_n` to?
+
+```cpp
+                  } else if ( ( gr->get_weg_hang == 1 && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed ) || ( gr->get_weg_hang == 2 && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed ) ) {
+                                        new_component<gui_label_t>("(speed_restricted_by_slope)", SYSCOL_TEXT);
+                  }
+         }
+```
