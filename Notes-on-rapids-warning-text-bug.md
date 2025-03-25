@@ -80,13 +80,11 @@ So it falls through to the last remaining code-path, the *de facto* default: `(s
 
 So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to an inappropriate error message.
 
-That suggests to me that there are three, complementary, aspects to fully resolving this bug:
+That suggests to me that there are four, complementary, aspects to fully resolving this bug:
 1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other code-paths above it do.
 2. Add another code-path below that which checks whether the speed restriction is caused by rapids (how?§) and displays an appropriate message if so.
-<br>
-2bis. Locks also cause a speed restriction. So we might want to distinguish cases where the speed is zero from cases where the speed is merely reduced.
-<br>
-3. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
+3. Locks also cause a speed restriction. So we might want to distinguish cases where the speed is zero from cases where the speed is merely reduced.
+4. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
 ### (1) Code-path for built-up areas
@@ -146,7 +144,7 @@ topspeed_gradient_2=0
 In reality, I don't think I've ever seen Extended generate a double-height river slope, but we're now going to have two cases to check for.
 
 #### Dead end: obj_desc
-There are declarations of `sint32`s of the same name as the `topspeed_gradient...` parameters in the .dat in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`, but this class only seems to be used for vehicles, not ways, so this looks like a dead end.
+There are declarations of `sint32`s of the same name as the `topspeed_gradient...` parameters in the .dat in `/descriptor/obj_base_desc.h:L90-91` for objects in the class `obj_desc_transport_related_t`. Following up the references suggests that this class only seems to be used for vehicles, not ways. Later on I found that this can't be right because they're used in `weg_info.cc`, but that's water under the bridge now, so let's park (or anchor!) this for now.
 
 #### Dead end: Canal height limits commit
 
@@ -231,9 +229,24 @@ If we are on a slope of 1 and the 1-slope speed limit is zero, or the slope of 2
 ```
 (Closing curly brackets are in the next section)
 
-#### Pseudo-code draft for code path 2bis (slope restricts speed without blocking)
+#### Pseudo-code draft for code path 3 (slope restricts speed without blocking)
 
-TODO: Is `topspeed` the correct variable to compare `get_topspeed_gradient_n` to?
+The difficulty here is working out what is the correct variable to compare `get_topspeed_gradient_n` to. We want the theoretical highest speed of the way __without__ slopes, bridges or other impediments. `topspeed` seems to be set (from the .dat file??) alongside `topspeed_gradient_n` in `obj_desc.h`, which looks right. But what is `maxspeed` then? In `boden/wege/weg.cc:L141`, we find `get_max_speed()` defined thus:
+
+```cpp
+
+sint32 weg_t::get_max_speed(bool needs_electrification) const
+{
+	if( needs_electrification && is_electrified() ) {
+		if( grund_t* gr = welt->lookup(get_pos()) ) {
+			// "is_electrified()==true" means tile has an overhead_line wayobj
+			return min(max_speed, gr->get_wayobj(get_waytype())->get_desc()->get_topspeed());
+		}
+	}
+	return max_speed;
+}
+```
+So if the way is electrified, then it's the lower of `max_speed` or `topspeed`, otherwise it's `max_speed`. `max_speed` is declared as a uint16 in `/boden/wege/weg.h:L161` with  ?Prissi's comment "max speed; could not be taken for desc, since other object may modify the speed". The first part of that sentence is not clear to me: I know `desc` is about parameters read from pakset files, but "could not be taken for" isn't clear to me. But the fact that "other object may modify the speed` suggests that it is the speed without bridges, slopes etc. It's also settable through the `sint32 set_max_speed()` in weg.h, which is puzzling because (a) why would you need to set a parameter taken from a pakset file after the initial read and (b) why the implicit type casting?? 
 
 ```cpp
                   } else if ( ( gr->get_weg_hang == 1 && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed ) || ( gr->get_weg_hang == 2 && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed ) ) {
