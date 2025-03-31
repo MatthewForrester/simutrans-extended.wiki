@@ -3,7 +3,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 ### 1. New variables
 * There is a new or repurposed global/`world` variable, perhaps `growth_factor`
 * Each world or possibly city has a vector (or similar container) of tiles suitable for new/re-developments, which we will call `developlist`.
-  * This list is discussed in more detail in part 5.
+  * This list is discussed in more detail in part 4.
 * Each citybuilding (RES/COM/IND) has a new sint variable, which we will call `capital`. For new buildings (including game start), it is initialized at 0.
 
 ### 2. Recording capital: changes to the Passenger Generation Algorithm
@@ -38,6 +38,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * In a more complex implementation, deduct `redevelopment_cost` from origin `capital` then copy origin `capital` to the target building and reset `origin` capital to 0.
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
-### 4. Downward renovation or destruction
+### 4. The `developlist`
 
-### 5. The `developlist`
+### 5. Downward renovation or destruction
+
