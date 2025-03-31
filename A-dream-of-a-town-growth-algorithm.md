@@ -3,7 +3,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 ### 1. New variables
 * There is a new or repurposed global/`world` variable, perhaps `growth_factor`
 * Each world or possibly city has a vector (or similar container) of tiles suitable for new/re-developments, which we will call `developlist`.
-  * This list is discussed in more detail in part 4.
+  * This list is discussed in more detail in part 5.
 * Each citybuilding (RES/COM/IND) has a new sint variable, which we will call `capital`. For new buildings (including game start), it is initialized at 0.
 
 ### 2. Recording capital: changes to the Passenger Generation Algorithm
@@ -17,7 +17,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
   * RES & Attraction journeys are also considered leisure travel & ignored.
   * The 'economic activity vs leisure' principle can also be followed be made for Town Halls and any other possible permutations.
 
-### 3. Renovation or redevelopment
+### 3. Upward renovation or redevelopment
 * If `capital` is higher than (the `level` of the citybuilding + `growth_factor`), then the citybuilding is ready for growth.
   * I think this check is very cheap, so could be carried out every time a tile is picked as an origin tile by the Passenger Generation Algorithm. But that is an optimization decision; this proposal works just as well if this check is carried out monthly or annually or whatever.
   * `Growth_factor` will obviously need to be set by pakset, because AFAIK some paksets might use `level` 1,2,3 and others might use 10,20,30. In the future, as an extension of this proposal, this could also be used to add economic cycles (i.e. `growth_factor` is lower in boom years and higher in bust years).
@@ -38,3 +38,6 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * In a more complex implementation, deduct `redevelopment_cost` from origin `capital` then copy origin `capital` to the target building and reset `origin` capital to 0.
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
+### 4. Downward renovation or destruction
+
+### 5. The `developlist`
