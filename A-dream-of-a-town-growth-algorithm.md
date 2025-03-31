@@ -21,6 +21,20 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 * If `capital` is higher than (the `level` of the citybuilding + `growth_factor`), then the citybuilding is ready for growth.
   * I think this check is very cheap, so could be carried out every time a tile is picked as an origin tile by the Passenger Generation Algorithm. But that is an optimization decision; this proposal works just as well if this check is carried out monthly or annually or whatever.
   * `Growth_factor` will obviously need to be set by pakset, because AFAIK some paksets might use `level` 1,2,3 and others might use 10,20,30. In the future, as an extension of this proposal, this could also be used to add economic cycles (i.e. `growth_factor` is lower in boom years and higher in bust years).
-* The existing `renovation` check is applied. If the citybuilding is going to be renovated, then that happens, and the tile's `capital` is reset to zero to begin the cycle again.
-* If the citybuilding fails the renovation check, then we carry out a 'migration' process. A tile from the `developlist` is randomly chosen as the destination. If the tile is considered suitable, then the 
+* The existing `renovation` check is applied. If the citybuilding is going to be renovated, then that happens, and the tile's `capital` is reset to begin the cycle again.
+  * A simple implementation would reset `capital` to 0.
+  * A more complex implementation might deduct ((new `level` + `growth factor`) - old `level`) from `capital`, so capital is actually spent on the renovation. 
+* If the citybuilding fails the renovation check, then we carry out a 'migration' process:
+  * A building from the `developlist` is randomly chosen as the destination. 
+  * Check whether the redevelopment of the destination building is affordable.
+    * Calculate the difference between the destination building's current `level` and its redeveloped `level`. This is the `redevelopment_cost`.
+    * If (origin `capital`>`redevelopment_cost`) >, then continue.
+    * Otherwise, look for another target building.
+  * Check whether the building is reachable, using the same function that's used for the Passenger Generation Algorithm. 
+    * This step and the one above can be swapped later if that's better for optimization.
+  * If the destination is affordable and reachable, then:
+    * Redevelop the destination building using the existing renovation code.
+    * In a simple implementation, reset the origin and target buildings' `capital` levels to 0.
+    * In a more complex implementation, deduct `redevelopment_cost` from origin `capital` then copy origin `capital` to the target building and reset `origin` capital to 0.
+    * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
