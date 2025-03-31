@@ -27,8 +27,8 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 * If the citybuilding fails the renovation check, then we carry out a 'migration' process:
   * A building from the `developlist` is randomly chosen as the destination. 
   * Check whether the redevelopment of the destination building is affordable.
-    * Calculate the difference between the destination building's current `level` and its redeveloped `level`. This is the `redevelopment_cost`.
-    * If (origin `capital`>`redevelopment_cost`) >, then continue.
+    * Calculate the difference between the destination building's current `level` and (its redeveloped `level`+`growth_factor`). This is the `redevelopment_cost`.
+    * If (origin `capital`>`redevelopment_cost`), then continue.
     * Otherwise, look for another target building.
   * Check whether the building is reachable, using the same function that's used for the Passenger Generation Algorithm. 
     * This step and the one above can be swapped later if that's better for optimization.
