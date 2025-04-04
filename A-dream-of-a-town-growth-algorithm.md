@@ -39,6 +39,12 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
 ### 4. The `developlist`
+The `developlist` is a list (technically, a container) of citybuildings that are suitable for redevelopment by migrants from other citybuildings. There are three types of citybuildings: greenfield sites, brownfield sites, and demolition sites.
+
+#### 4.1. Greenfield sites
+* These are a key innovation of this proposal. When the 
 
 ### 5. Downward renovation or destruction
+
+### 6. Multithreading considerations
 
