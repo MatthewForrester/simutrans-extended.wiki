@@ -1,12 +1,12 @@
 Not a serious proposal but some notes of how town growth might work one day, that will almost certainly never be implemented because I don't have the skill or the persistence to implement them.
 
-### 1. New variables
+## 1. New variables
 * There is a new or repurposed global/`world` variable, perhaps `growth_factor`
 * Each world or possibly city has a vector (or similar container) of tiles suitable for new/re-developments, which we will call `developlist`.
   * This list is discussed in more detail in part 4.
 * Each citybuilding (RES/COM/IND) has a new sint variable, which we will call `capital`. For new buildings (including game start), it is initialized at 0.
 
-### 2. Recording capital: changes to the Passenger Generation Algorithm (PGA)
+## 2. Recording capital: changes to the Passenger Generation Algorithm (PGA)
 * As part of the Passenger Generation Algorithm, every time a RES succeeds in making a Commuter journey, both the RES and the destination citybuilding increases `capital` (let's assume by 1). 
   * "Making a journey" for this purpose must be when the passenger packet is generated, rather than when the packet reaches its destination, because packets don't record their origin tile IIRC.
   * RES to Factory commutes will increase `capital` for the RES; we assume Factory growth is a separate system and ignore it here.
@@ -17,7 +17,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
   * RES & Attraction journeys are also considered leisure travel & ignored.
   * The 'economic activity vs leisure' principle can also be followed be made for Town Halls and any other possible permutations.
 
-### 3. Upward renovation or redevelopment
+## 3. Upward renovation or redevelopment
 * If `capital` is higher than (the `level` of the citybuilding + `growth_factor`), then the citybuilding is ready for growth.
   * I think this check is very cheap, so could be carried out every time a tile is picked as an origin tile by the Passenger Generation Algorithm. But that is an optimization decision; this proposal works just as well if this check is carried out monthly or annually or whatever.
   * `Growth_factor` will obviously need to be set by pakset, because AFAIK some paksets might use `level` 1,2,3 and others might use 10,20,30. In the future, as an extension of this proposal, this could also be used to add economic cycles (i.e. `growth_factor` is lower in boom years and higher in bust years).
@@ -38,23 +38,51 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * In a more complex implementation, deduct `redevelopment_cost` from origin `capital` then copy origin `capital` to the target building and reset `origin` capital to 0.
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
-### 4. The `developlist`
-The `developlist` is a list (technically, a container) of development sites that are suitable for redevelopment by migrants from other citybuildings. Development sites are a new group of citybuildings on certain tiles. Some of them will be chosen from the existing COM/RES/IND citybuildings that we know (and love) already. Development sites comes from three sources: greenfield sites, brownfield sites, and demolition sites.
+## 4. The `developlist`
+The `developlist` is a list (technically, a container) of development sites that are suitable for redevelopment by migrants from other citybuildings. Development sites are a new group of citybuildings on certain tiles. Some of them will be chosen from the existing COM/RES/IND citybuildings that we know (and love) already. Others will be of a new type (introduction in §4.2).
 
-#### 4.1. Greenfield sites
-* These are a key innovation of this proposal. At the moment, when a city expands (moving its city limits outwards), it adds roads. And due to a bug in Simutrans-Extended, it usually immediately fills the sides of those roads with citybuildings, creating square cities. In Standard, the roadsides are gradually filled up, so that cities' edges look naturally ragged. When this happened, it is proposed that the game would no longer add any of the exising city buildings. Instead, it would add a dummy, placeholder citybuilding and add it to the `developlist`. 
+### 4.1 Sources of development sites
+Development sites comes from three sources: greenfield sites, brownfield sites, and demolition sites.
 
-##### Dummy citybuildings
+#### 4.1.1 Greenfield sites
+At the moment, when a city expands (moving its city limits outwards), it adds roads. And due to a bug in Simutrans-Extended, it usually immediately fills the sides of those roads with citybuildings, creating square cities. In Standard, the roadsides are gradually filled up, so that cities' edges look naturally ragged. Either way, it is proposed that the game would no longer add any of the existing city buildings at this stage. Instead, it would add a placeholder 'dummy citybuilding' (explained in §4.2 below) and add it to the `developlist`. If normal citybuildings would only be constructed after they had been selected for redevelopment and received migrants, using the algorithm described in §3.
+
+#### 4.1.2 Brownfield sites
+These are existing citybuildings that have been identified as suitable for redevelopment. 
+
+NOTE: For each of the algorithms below, need to consider both per-town and mapwide effects.
+
+##### Bad algorithm: high capital, well-connected citybuildings
+
+##### Bad algorithm: low capital, poorly-connected citybuildings
+
+##### Least bad algorithm: randomness
+
+#### 4.1.3 Demolition sites
+These are tiles that become empty when players (including the public player) demolish Ways, Station Extensions, Factories, etc. — any object that would prevent a citybuilding being constructed on a tile. The demolition process (apparently in the various `remove()` member functions) would conclude by creating a placeholder 'dummy citybuilding' and adding it to the `developlist`. However, it would be essential to add some kind of timer or safeguard around demolitions by human players, perhaps by adding them to a temporary buffer until the end of the month, because it would be very annoying if players get citybuildings popping up every time they temporarily delete a Way tile or Station Extension building in order to reconfigure their track layouts or bus stations.
+
+
+### 4.2 Dummy citybuildings
 The dummy citybuilding have no population and the PGA would be changed so that passengers were not generated to or from it (ideally by excluding it from the list of possible destinations; if not by giving PGA searches an extra chance to find a suitable destination). If a player clicks a tile holding a dummy citybuilding, then then would get the normal Citybuilding Info window, and they would be able to see that was level=0. Dummy citybuildings would be RES, COM or IND. 
 
 ###### Graphical representation
 The graphical representation of the dummy citybuildings is a matter for pakset maintainers. Most (all?) of the Extended paksets currently have a construction-site graphic that is displayed during map generation ( [pak128.Britain-Ex](https://github.com/MatthewForrester/simutrans-pak128.britain/blob/master/gui/gui128/construction-site.png), [pak128.Sweden-Ex](https://github.com/VictorErik/Pak128.Sweden-Ex/blob/master/Base/Misc_GUI/construction.png), [possibly this for pak192.comic-Ex](https://github.com/Flemmbrav/Pak192.Comic/blob/Standard/pakset/landscape/ground/images/construction.png)), which would be highly suitable. At a minimum, even I could make a citybuilding graphic that was transparent except for pastel-coloured borders, similar to the graphics that *Cities:Skylines* and *SimCity* use to mark development zones on their maps.
 
-#### 4.4 Technical considerations
+### 4.3 What should be the extent of a `developlist`?
+Should there be a mapwide `developlist`, one per city, or a
 
-### 5. Downward renovation or destruction
+### 4.4 Technical considerations
+Would replace City Demand, so that means UI changes
 
-### 6. Multitile considerations
+#### The type of entries in the `developlist`
 
-### 7. Multithreading considerations
+## 5. Downward renovation or destruction
+
+## 6. Technical considerations
+
+### 6.1 Rotation considerations
+
+### 6.2 Multitile considerations
+
+### 6.3. Multithreading considerations
 
