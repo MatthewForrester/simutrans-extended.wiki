@@ -16,6 +16,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 * RES to RES Visitors journeys do not affect `capital`, because they represent leisure travel which does not affect the economic success of the household.
   * RES & Attraction journeys are also considered leisure travel & ignored.
   * The 'economic activity vs leisure' principle can also be followed be made for Town Halls and any other possible permutations.
+* None of this would apply to Mail, as Mail searches are not time-limited.
 
 ## 3. Upward renovation or redevelopment
 * If `capital` is higher than (the `level` of the citybuilding + `growth_factor`), then the citybuilding is ready for growth.
@@ -30,6 +31,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * Calculate the difference between the destination building's current `level` and (its redeveloped `level`+`growth_factor`). This is the `redevelopment_cost`.
     * If (origin `capital`>`redevelopment_cost`), then continue.
     * Otherwise, look for another target building.
+    * In §4.1.1 below, we explain some additional steps that apply in certain cases.
   * Check whether the building is reachable, using the same function that's used for the Passenger Generation Algorithm. 
     * This step and the one above can be swapped later if that's better for optimization.
   * If the destination is affordable and reachable, then:
@@ -39,16 +41,19 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
 ## 4. The `developlist`
-The `developlist` is a list (technically, a container) of development sites that are suitable for redevelopment by migrants from other citybuildings. Development sites are a new group of citybuildings on certain tiles. Some of them will be chosen from the existing COM/RES/IND citybuildings that we know (and love) already. Others will be of a new type (introduction in §4.2).
+The `developlist` is a list (technically, a container) of development sites that are suitable for redevelopment by migrants from other citybuildings. Development sites are a new group of citybuildings on certain tiles. Some of them will be chosen from the existing COM/RES/IND citybuildings that we know (and love) already. Others will be of a new type (introduced in §4.2). For each entry, the `developlist` would store at least three things: the tile's co-ordinates, what is currently built there, and what would be built there if it s redeveloped. We'll call that third thing "the Possible New Building".
 
 ### 4.1 Sources of development sites
-Development sites comes from three sources: greenfield sites, brownfield sites, and demolition sites.
+Development sites would come from three sources, which we will call greenfield sites, demolition sites, and brownfield sites.
 
 #### 4.1.1 Greenfield sites
-At the moment, when a city expands (moving its city limits outwards), it adds roads. And due to a bug in Simutrans-Extended, it usually immediately fills the sides of those roads with citybuildings, creating square cities. In Standard, the roadsides are gradually filled up, so that cities' edges look naturally ragged. Either way, it is proposed that the game would no longer add any of the existing city buildings at this stage. Instead, it would add a placeholder 'dummy citybuilding' (explained in §4.2 below) and add it to the `developlist`. If normal citybuildings would only be constructed after they had been selected for redevelopment and received migrants, using the algorithm described in §3.
+At the moment, when a city expands (moving its city limits outwards), it adds roads. And due to a bug in Simutrans-Extended, it usually immediately fills the sides of those roads with citybuildings, creating square cities. In Standard, the roadsides are gradually filled up, so that cities' edges look naturally ragged. Either way, it is proposed that the game would no longer add any of the existing city buildings at this stage. Instead, it would construct placeholder 'dummy citybuildings' (explained in §4.2 below) on each tile and add them to the `developlist` as being currently built on that tile. The program will still semi-randomly choose a suitable citybuilding (taking into account climate, region, clustering, etc.), but it instead of constructing it immediately, it will store it in the `developlist` as the Possible New Building. If and only if this tile became a destination for migrants, using the algorithm described in §3, then the Possible New Building would be constructed and 
 
-#### 4.1.2 Brownfield sites
-These are existing citybuildings that have been identified as suitable for redevelopment. 
+#### 4.1.2 Demolition sites
+In a similar fashion, these are tiles that become empty when players (including the public player) demolish Ways, Station Extensions, Factories, etc. — any object that would prevent a citybuilding being constructed on a tile. The demolition process (apparently in the various `remove()` member functions) would conclude by creating a placeholder 'dummy citybuilding' and adding it to the `developlist`. However, it would be essential to add some kind of timer or safeguard around demolitions by human players, perhaps by adding them to a temporary buffer until the end of the month, because it would be very annoying if players get citybuildings popping up every time they temporarily delete a Way tile or Station Extension building in order to reconfigure their track layouts or bus stations.
+
+#### 4.1.3 Brownfield sites
+These are existing citybuildings that have been identified as suitable for redevelopment (e.g. in pak128.Britain-Ex, it might be "the Warehouse at tile 123,456"). 
 
 NOTE: For each of the algorithms below, need to consider both per-town and mapwide effects.
 
@@ -58,14 +63,23 @@ NOTE: For each of the algorithms below, need to consider both per-town and mapwi
 
 ##### Least bad algorithm: randomness
 
-#### 4.1.3 Demolition sites
-These are tiles that become empty when players (including the public player) demolish Ways, Station Extensions, Factories, etc. — any object that would prevent a citybuilding being constructed on a tile. The demolition process (apparently in the various `remove()` member functions) would conclude by creating a placeholder 'dummy citybuilding' and adding it to the `developlist`. However, it would be essential to add some kind of timer or safeguard around demolitions by human players, perhaps by adding them to a temporary buffer until the end of the month, because it would be very annoying if players get citybuildings popping up every time they temporarily delete a Way tile or Station Extension building in order to reconfigure their track layouts or bus stations.
+.
 
 
 ### 4.2 Dummy citybuildings
-The dummy citybuilding have no population and the PGA would be changed so that passengers were not generated to or from it (ideally by excluding it from the list of possible destinations; if not by giving PGA searches an extra chance to find a suitable destination). If a player clicks a tile holding a dummy citybuilding, then then would get the normal Citybuilding Info window, and they would be able to see that was level=0. Dummy citybuildings would be RES, COM or IND. 
+There would actually be three dummy citybuilding types, for each of RES, COM or IND.  They would behave like normal citybuildings in most respects, but their `level` and `class_proportion` population statistics would be set to zero, and they would have the following special features.
 
-###### Graphical representation
+#### Use the Passenger Generation Algorithm to assess development potential
+If a dummy citybuilding was picked by the PGA (either as an origin or destination), then it would be handled a little differently from other buildings. We would still carry out the PGA searches, *as if* a passenger was going to travel from/to here, and use them to adjust the `capital` of the dummy citybuilding in such a way as to reduce the cost to potential migrants to the tile. I know it seems slightly counter-intuitive to make the sites with the best connections 'cheaper', but the effect would be exactly what we want and what would happen in the real world: well-connected development sites would be more likely to be redeveloped than poorly-connected ones. 
+
+But we wouldn't necessarily actually generate any Passenger packets for travel. It would be possible to actually generate Visitor packets travelling from the dummy citybuilding (representing potential migrants & investors checking out their potential new home/office/warehouse), but that's not necessary for this proposal to work. Likewise, it might be possible to set some `class_proportion_jobs` for COM and IND buildings to represent construction workers, but that's not necessary for this proposal. In both cases, I would start by making the bare minimum of changes here. Dummy citybuildings should not send or receive or Mail, both for performance and to model real-world economic decision-making.
+
+#### UI
+ If a player clicks a tile holding a dummy citybuilding, then then would get the normal Citybuilding Info window, and they would be able to see that has level=0. 
+
+#### Target citybuilding type already decided
+
+#### Graphical representation
 The graphical representation of the dummy citybuildings is a matter for pakset maintainers. Most (all?) of the Extended paksets currently have a construction-site graphic that is displayed during map generation ( [pak128.Britain-Ex](https://github.com/MatthewForrester/simutrans-pak128.britain/blob/master/gui/gui128/construction-site.png), [pak128.Sweden-Ex](https://github.com/VictorErik/Pak128.Sweden-Ex/blob/master/Base/Misc_GUI/construction.png), [possibly this for pak192.comic-Ex](https://github.com/Flemmbrav/Pak192.Comic/blob/Standard/pakset/landscape/ground/images/construction.png)), which would be highly suitable. At a minimum, even I could make a citybuilding graphic that was transparent except for pastel-coloured borders, similar to the graphics that *Cities:Skylines* and *SimCity* use to mark development zones on their maps.
 
 ### 4.3 What should be the extent of a `developlist`?
