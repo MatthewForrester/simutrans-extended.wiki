@@ -6,7 +6,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
   * This list is discussed in more detail in part 4.
 * Each citybuilding (RES/COM/IND) has a new sint variable, which we will call `capital`. For new buildings (including game start), it is initialized at 0.
 
-### 2. Recording capital: changes to the Passenger Generation Algorithm
+### 2. Recording capital: changes to the Passenger Generation Algorithm (PGA)
 * As part of the Passenger Generation Algorithm, every time a RES succeeds in making a Commuter journey, both the RES and the destination citybuilding increases `capital` (let's assume by 1). 
   * "Making a journey" for this purpose must be when the passenger packet is generated, rather than when the packet reaches its destination, because packets don't record their origin tile IIRC.
   * RES to Factory commutes will increase `capital` for the RES; we assume Factory growth is a separate system and ignore it here.
@@ -39,12 +39,22 @@ Not a serious proposal but some notes of how town growth might work one day, tha
     * For extra fun, you could spawn passenger packets from the origin building to the destination building. I say packets plural because you'd need different packets if the origin building had more than one class. These could be Visitors or we could even have a new Migrant class of passenger so players could watch the migration happening across their network (if the packet ends up being routed by public transport rather than walking or private car).
 
 ### 4. The `developlist`
-The `developlist` is a list (technically, a container) of citybuildings that are suitable for redevelopment by migrants from other citybuildings. There are three types of citybuildings: greenfield sites, brownfield sites, and demolition sites.
+The `developlist` is a list (technically, a container) of development sites that are suitable for redevelopment by migrants from other citybuildings. Development sites are a new group of citybuildings on certain tiles. Some of them will be chosen from the existing COM/RES/IND citybuildings that we know (and love) already. Development sites comes from three sources: greenfield sites, brownfield sites, and demolition sites.
 
 #### 4.1. Greenfield sites
-* These are a key innovation of this proposal. When the 
+* These are a key innovation of this proposal. At the moment, when a city expands (moving its city limits outwards), it adds roads. And due to a bug in Simutrans-Extended, it usually immediately fills the sides of those roads with citybuildings, creating square cities. In Standard, the roadsides are gradually filled up, so that cities' edges look naturally ragged. When this happened, it is proposed that the game would no longer add any of the exising city buildings. Instead, it would add a dummy, placeholder citybuilding and add it to the `developlist`. 
+
+##### Dummy citybuildings
+The dummy citybuilding have no population and the PGA would be changed so that passengers were not generated to or from it (ideally by excluding it from the list of possible destinations; if not by giving PGA searches an extra chance to find a suitable destination). If a player clicks a tile holding a dummy citybuilding, then then would get the normal Citybuilding Info window, and they would be able to see that was level=0. Dummy citybuildings would be RES, COM or IND. 
+
+###### Graphical representation
+The graphical representation of the dummy citybuildings is a matter for pakset maintainers. Most (all?) of the Extended paksets currently have a construction-site graphic that is displayed during map generation ( [pak128.Britain-Ex](https://github.com/MatthewForrester/simutrans-pak128.britain/blob/master/gui/gui128/construction-site.png), [pak128.Sweden-Ex](https://github.com/VictorErik/Pak128.Sweden-Ex/blob/master/Base/Misc_GUI/construction.png), [possibly this for pak192.comic-Ex](https://github.com/Flemmbrav/Pak192.Comic/blob/Standard/pakset/landscape/ground/images/construction.png)), which would be highly suitable. At a minimum, even I could make a citybuilding graphic that was transparent except for pastel-coloured borders, similar to the graphics that *Cities:Skylines* and *SimCity* use to mark development zones on their maps.
+
+#### 4.4 Technical considerations
 
 ### 5. Downward renovation or destruction
 
-### 6. Multithreading considerations
+### 6. Multitile considerations
+
+### 7. Multithreading considerations
 
