@@ -1,5 +1,17 @@
 Not a serious proposal but some notes of how town growth might work one day, that will almost certainly never be implemented because I don't have the skill or the persistence to implement them.
 
+## 0. Prolegomena
+
+#### 0.1 Aims
+
+* To fix the bug that means cities are always square. 
+   * Probably the most embarrassing current bug because it's always obvious on screenshots and when the game starts and we inherited the correct behaviour from Standard until we broke it.
+* To ensure that city buildings which have good passenger connections level up more quickly than those with poor passenger connections, so that density naturally grows around stations and players are rewarded for providing good service to the right places.
+* Simplicity, which will aid code maintenance in the future, in an already complex game.
+* Minimal impact on performance.
+
+#### 0.2 The Railroad Not Travelled
+
 ## 1. New variables
 * There is a new or repurposed global/`world` variable, perhaps `growth_factor`
 * Each world or possibly city has a vector (or similar container) of tiles suitable for new/re-developments, which we will call `developlist`.
