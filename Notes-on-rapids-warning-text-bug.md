@@ -210,7 +210,7 @@ so if `gr` doesn't exist, then we should never reach anywhere near this far into
 
 #### Localization
 
-A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here. I can't find the forum post explaining this, so for the initial PR, probably just to edit `en.tab`.
+A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here. I can't find the forum post explaining this, so for the initial PR, let's just edit `en.tab`.
 
 #### Pseudo-code draft for code path 2 (slope blocks movement)
 
