@@ -248,6 +248,8 @@ so if `gr` doesn't exist, then we should never reach anywhere near this far into
 
 A search of `en.tab` suggests that there's no relevant localizations warning about slopes or rapids. So we'll have to re-learn how to add a localization to SimuTranslator, which is really a topic for the Simutrans Wiki, not here. I can't find the forum post explaining this, so for the initial PR, let's just edit `en.tab`.
 
+The localization of `way_blocked_by_slope` in particular needs a bit of consideration. AFAIK this is only caused by rapids in pak128.Britain-Ex and we really want to hint to players that they can get around this by building canal locks, because that won't be intuitive to most players. But other paksets might set the way speed to 0 for other reasons. So maybe: `This way is blocked by the slope; check if you can improve the way (e.g. upgrading a river to a canal)`.
+
 #### Pseudo-code draft for code path 2 (slope blocks movement)
 
 In `gui_way_detail_info_t::draw()`, insert after `gui/way_info.cc:L629`:
@@ -264,8 +266,6 @@ If we are on a slope of 1 and the 1-slope speed limit is zero, or the slope of 2
 					new_component<gui_label_t>("(way_blocked_by_slope)", SYSCOL_TEXT_STRONG);
 ```
 (Closing curly brackets are in the next section)
-
-The localization of `way_blocked_by_slope` needs a bit more consideration. AFAIK this is only caused by rapids in pak128.Britain-Ex and we really want to hint to players that they can get around this by building canal locks, because that won't be intuitive to most players. But other paksets might set the way speed to 0 for other reasons. So maybe: `This way is blocked by the slope; check if you can improve the way (e.g. upgrading a river to a canal)`.
 
 #### Pseudo-code draft for code path 3 (slope restricts speed without blocking)
 
