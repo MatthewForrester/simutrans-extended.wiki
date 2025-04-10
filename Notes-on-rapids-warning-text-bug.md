@@ -111,7 +111,7 @@ Of course, suggesting things to add to the Simutrans codebase is much easier tha
 
 ### (2) Code-path for rapids
 
-The info message needs to reflect the conditions that actually create rapids. So we need a way to check whether this way is a Small River (and possibly other way,s depending on paket??) and whether it's a slope.
+The info message needs to reflect the conditions that actually create rapids. So we need a way to check whether this way is a Small River (and possibly other ways, depending on pakset??) and whether it's a slope.
 
 #### What actually are the restrictions?
 A look at pak128.britain's rivers.dat shows a relevant comment:
