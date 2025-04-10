@@ -12,7 +12,7 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 * Most player buildings create jobs, so player investment immediately improves a town's economic prospects.
 
 #### Weaknesses
-* Automatically generated cities are always square (built upright to the city limits) and no one knows why
+* Automatically generated cities are always square (built on almost every tile to the city limits) and no one knows why.
    * Probably the most embarrassing current bug because it's always obvious on screenshots and when the game starts and we inherited the correct behaviour from Standard until we broke it.
 * The level of individual citybuildings and the placement of Attractions takes no account of connectivity at the tile level, so providing good service at one station might result in buildings being levelled up 50 tiles away—potentially benefiting your rivals instead.
 * If you manually grow cities, particularly on non-default settings, then they just don't grow.
