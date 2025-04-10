@@ -2,15 +2,43 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 
 ## 0. Prolegomena
 
-#### 0.1 Aims
+### 0.1 Analysis of current town growth & associated systems
+
+#### Strengths
+* Produces fairly realistic looking towns, with clusters of similar buildings and high-value, high-density buildings in town centres.
+* Players can easily see on the minimap where there is demand for workers or unemployed workers needing connection to jobs.
+* Many, but not all, buildings are gradually replaced as the timeline progresses, resulting in a realistic mixture of old & new.
+* You can clearly see in the Town Info Window whether a town has unemployment or a surplus of workers, on a class-by-class basis.
+* Most player buildings create jobs, so player investment immediately improves a town's economic prospects.
+
+#### Weaknesses
+* Automatically generated cities are always square (built upright to the city limits) and no one knows why
+   * Probably the most embarrassing current bug because it's always obvious on screenshots and when the game starts and we inherited the correct behaviour from Standard until we broke it.
+* The level of individual citybuildings and the placement of Attractions takes no account of connectivity at the tile level, so providing good service at one station might result in buildings being levelled up 50 tiles away—potentially benefiting your rivals instead.
+* If you manually grow cities, particularly on non-default settings, then they just don't grow.
+* The Increase Industrial Density button doesn't do what it says on the tin.
+* The relationship between town growth and Factories is somewhat opaque.
+* The multitile building system incorporated from OTRP isn't used and Prissi reports it's broken.
+* The multitile building system doesn't take into account building rotation, so you can't be sure gates or doors will face the road.
+* The vast majority of journeys (80%+) take place by walking or private car, so players' actions only have a marginal effect on town growth.
+
+#### Opportunities
+* Standard has its own multitile building system that Prissi says fixes the problems with the OTRP one.
+* The `passengers_succeeded_...` variables already recorded detailed local connectivity data on a per-building basis that just needs to be exploited.
+* The `available_jobs_by_time` system already records some employment data on a per-building basis and more could be made of this if helpful.
+
+#### Threats
+* Extended relies on volunteer coders with varying skill levels, so everything needs to be as simple and maintainable as possible.
+* Most players are likely to be playing on the largest maps they can, so changes should not have major performance implications, including memory consumption.
+
+### 0.2 Aims
 
 * To fix the bug that means cities are always square. 
-   * Probably the most embarrassing current bug because it's always obvious on screenshots and when the game starts and we inherited the correct behaviour from Standard until we broke it.
 * To ensure that city buildings which have good passenger connections level up more quickly than those with poor passenger connections, so that density naturally grows around stations and players are rewarded for providing good service to the right places.
 * Simplicity, which will aid code maintenance in the future, in an already complex game.
 * Minimal impact on performance.
 
-#### 0.2 The Railroad Not Travelled
+### 0.3 The Railroad Not Travelled
 
 ## 1. New variables
 * There is a new or repurposed global/`world` variable, perhaps `growth_factor`
