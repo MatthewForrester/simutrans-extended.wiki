@@ -148,7 +148,7 @@ There are declarations of `sint32`s of the same name as the `topspeed_gradient..
 
 #### Dead end: Canal height limits commit
 
-The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which a height check to `wegbauer.cc` L609. The old code was
+The only commit message referring to rapids is `8b85fb4c448d03e2dabc34b909a10b37d9b658ff CHANGE: Disapply canal height limit for slope tiles to allow canalising rapids`, which adds a height check to `wegbauer.cc` L609. The old code was
 ```cpp
 	if(max_altitude > 0 && altitude > max_altitude)
 	{
