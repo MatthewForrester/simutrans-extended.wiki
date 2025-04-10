@@ -265,6 +265,8 @@ If we are on a slope of 1 and the 1-slope speed limit is zero, or the slope of 2
 ```
 (Closing curly brackets are in the next section)
 
+The localization of `way_blocked_by_slope` needs a bit more consideration. AFAIK this is only caused by rapids in pak128.Britain-Ex and we really want to hint to players that they can get around this by building canal locks, because that won't be intuitive to most players. But other paksets might set the way speed to 0 for other reasons. So maybe: `This way is blocked by the slope; check if you can improve the way (e.g. upgrading a river to a canal)`.
+
 #### Pseudo-code draft for code path 3 (slope restricts speed without blocking)
 
 The difficulty here is working out what is the correct variable to compare `get_topspeed_gradient_n` to. We want the theoretical highest speed of the way __without__ slopes, bridges or other impediments. `topspeed` seems to be set (from the .dat file??) alongside `topspeed_gradient_n` in `obj_desc.h`, which looks right. But what is `maxspeed` then? In `boden/wege/weg.cc:L141`, we find `get_max_speed()` defined thus:
@@ -295,4 +297,19 @@ So let's use `topspeed`:
          }
 ```
 
+The text of `speed_restricted_by_slope` could be: ``The speed is restricted here by the slope`.
 
+### (4) Fallback error message
+
+After the case above, add another `else` to act as a fallback if none of the previous error messages applies
+
+```cpp
+				else {
+					new_component<gui_label_t>("(speed_restricted)", SYSCOL_TEXT_STRONG);
+				}
+```
+The error message could be changed to:
+```
+speed_restricted
+The speed of this way is restricted for reasons other than the nature of the way itself; please report this as a bug.
+```
