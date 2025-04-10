@@ -123,7 +123,7 @@ This function itself is defined in `simworld.cc` as follows:
 ```cpp
 stadt_t *karte_t::get_city(const koord pos) const
 ```
-The function body doesn't seem to contain anything unusual. To use this function in `gui/wayinfo.cc`'s `gui_way_detail_info_t::draw()`, we're going to need to sort out three preliminary steps. Firstly, make sure `simworld.h` is included, which it is. Secondly, we will need to be able to use `welt`. This doesn't seem to be an issue here, as it's being used all over the file already, and we can all call `world()` if necessary. Thirdly, we need to see whether the `koord` of this tile has already been found in `draw()`. And looking for that led me to L300, which already uses `get_city()` inside `draw()`, like so:
+The function body doesn't seem to contain anything unusual. To use this function in `gui/wayinfo.cc`'s `gui_way_detail_info_t::draw()`, we're going to need to sort out three preliminary steps. Firstly, make sure `simworld.h` is included, which it is. Secondly, we will need to be able to use `welt`. Although it's used all over the file already, VSCode's IntelliSense thought that it wasn't recognized here, so let's fall back to calling `world()` instead. Thirdly, we need to see whether the `koord` of this tile has already been found in `draw()`. And looking for that led me to L300, which already uses `get_city()` inside `draw()`, like so:
 ```cpp
 world()->get_city(way->get_pos().get_2d())
 ```
