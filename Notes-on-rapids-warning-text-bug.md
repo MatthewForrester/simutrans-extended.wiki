@@ -89,9 +89,9 @@ That suggests to me that there are four, complementary, aspects to fully resolvi
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
 ### (1) Code-path for built-up areas
 
-#### Some helpful stuff
+#### Dead end: `get_stadt()` is only for buildings
 
-...in `gui/wayinfo.cc:L1258-70`, come back to this later:
+While I looking for something else, I stumbled across a `get_stadt()` function in `gui/wayinfo.cc:L1258-70`, which at first sight looked promising:
 
 ```cpp
 					if (building->get_stadt() != NULL) {
@@ -108,6 +108,21 @@ Of course, suggesting things to add to the Simutrans codebase is much easier tha
 						lb->update();
 					}
 ```
+
+However, this is a member function for a `building` of gebaeude_t*, so it's no use to us because we need something for a way.
+
+#### get_city()
+
+There is nothing like `get_stadt()` in the variables or functions in `boden/weg.h`. The closest was `bool should_city_adopt_this(const player_t* player);`, which turns out to contain `welt->get_city(pos)`, where `pos` is created by 
+```cpp
+const koord & pos = this->get_pos().get_2d();
+```
+
+This function itself is defined in `simworld.cc` as follows:
+```cpp
+stadt_t *karte_t::get_city(const koord pos) const
+```
+The function body doesn't seem to contain anything unusual. To use this function in `gui/wayinfo.cc`'s `gui_way_detail_info_t::draw()`, we're going to need to sort out three preliminary steps. Firstly, make sure `simworld.h` is included, which it is. Secondly, we will need to be able to use `welt`. This doesn't seem to be an issue here, as it's being used all over the file already, and we can all call `world()` if necessary. Thirdly, we need to see whether the `koord` of this tile has already been found in `draw()`.
 
 ### (2) Code-path for rapids
 
