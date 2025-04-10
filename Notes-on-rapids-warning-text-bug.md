@@ -87,6 +87,7 @@ That suggests to me that there are four, complementary, aspects to fully resolvi
 4. Add a proper fall-through default at the end, using the `speed_restricted` text, and perhaps make that message more generic, removing the reference to built-up areas.
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
+
 ### (1) Code-path for built-up areas
 
 #### Dead end: `get_stadt()` is only for buildings
@@ -122,7 +123,27 @@ This function itself is defined in `simworld.cc` as follows:
 ```cpp
 stadt_t *karte_t::get_city(const koord pos) const
 ```
-The function body doesn't seem to contain anything unusual. To use this function in `gui/wayinfo.cc`'s `gui_way_detail_info_t::draw()`, we're going to need to sort out three preliminary steps. Firstly, make sure `simworld.h` is included, which it is. Secondly, we will need to be able to use `welt`. This doesn't seem to be an issue here, as it's being used all over the file already, and we can all call `world()` if necessary. Thirdly, we need to see whether the `koord` of this tile has already been found in `draw()`.
+The function body doesn't seem to contain anything unusual. To use this function in `gui/wayinfo.cc`'s `gui_way_detail_info_t::draw()`, we're going to need to sort out three preliminary steps. Firstly, make sure `simworld.h` is included, which it is. Secondly, we will need to be able to use `welt`. This doesn't seem to be an issue here, as it's being used all over the file already, and we can all call `world()` if necessary. Thirdly, we need to see whether the `koord` of this tile has already been found in `draw()`. And looking for that led me to L300, which already uses `get_city()` inside `draw()`, like so:
+```cpp
+world()->get_city(way->get_pos().get_2d())
+```
+So we need see whether `way` is still available at L627. That is within the `if(way)` block that starts at L56, which guarantees that `way` is indeed available.
+
+#### Draft of code path 1 (built-up area restricts speed)
+
+Change L626 from:
+
+```cpp
+				else {
+					new_component<gui_label_t>("(speed_restricted_by_city)", SYSCOL_TEXT_STRONG);
+				}
+```
+to
+```cpp
+				else if( world()->get_city( way->get_pos().get_2d() ) ) {
+					new_component<gui_label_t>("(speed_restricted_by_city)", SYSCOL_TEXT_STRONG);
+				}
+```
 
 ### (2) Code-path for rapids
 
