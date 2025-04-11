@@ -343,3 +343,21 @@ All in my 2025Map save.
 5. Looking at the ford at (697,943), we get the untranslated text literal "(speed restricted by a crossing)". The warning emoji tooltip shows the "reasons other than" message so that seems not to vary.
 
 6. Mothballed railway track seems to retain its top speed, so I can't use that for testing.
+
+7. Railway tunnels continue to show the correct message about speed being restricted by the tunnel, so at least I haven't broken that.
+
+So the issues there are : 
+
+1. Locks (low-speed canal slopes) not showing `speed_restricted_by_slope`
+
+2. Rapids (zero-speed river slopes) not showing `way_blocked_by_slope`
+
+3. Roads not showing `speed_restricted_by_city` 
+
+4. Urban locks showing `speed_restricted_by_city` instead of `speed_restricted_by_slope`
+
+### Analysis
+
+* My first mistake is that we now have localization keys called `speed_restricted` and `(speed_restricted)`; I thought existing code consistently used brackets, but it seems not. Let's leave `speed_restricted` unchanged as the generic message in the emoji tooltip and use `(speed_restricted_fallback)` as the fallback message.
+* Swapping the code-paths for slopes and cities should fix (4) if we can fix the cause of (1) and (2).
+* 
