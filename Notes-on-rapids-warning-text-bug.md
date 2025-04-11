@@ -364,4 +364,4 @@ So the issues there are :
 
 #### Analysis of `gui/wayinfo.cc:L88-89`
 
-Really this is a continuation of [[Debugging fix|Notes-on-rapids-warning-text-bug#a-useful-check-we-can-steal]] above.
+Really this is a continuation of *[[A useful check we can steal|Notes-on-rapids-warning-text-bug#a-useful-check-we-can-steal]]* above.
