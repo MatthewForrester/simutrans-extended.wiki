@@ -1,8 +1,10 @@
-# Summary
+# Outline
 
-[[Problem diagnosis|problem_diagnosis]]
+* [[Bug diagnosis|Notes-on-rapids-warning-text-bug#bug-diagnosis]]
+* [[Proposed fix|Notes-on-rapids-warning-text-bug#proposed-fix]]
+* [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
 
-# Problem Diagnosis
+# Bug Diagnosis
 
 Conveniently, some relevant code seems to be right at the top of /gui/way_info.cc:
 
@@ -85,6 +87,8 @@ Same again but for the crossing flag. So far, the tile in the bug report has not
 So it falls through to the last remaining code-path, the *de facto* default: `(speed_restricted_by_city)`.
 
 So the bug is that the Info Window code does not check whether the speed restriction is caused by 'rapids', and falls through to an inappropriate error message.
+
+# Proposed fix
 
 That suggests to me that there are four, complementary, aspects to fully resolving this bug:
 1. Change the current *de facto* default path so that it properly checks whether the speed restriction is actually caused by being in a city, just like the other code-paths above it do.
@@ -319,3 +323,23 @@ The error message could be changed to:
 speed_restricted
 The speed of this way is restricted for reasons other than the nature of the way itself; please report this as a bug.
 ```
+
+# Debugging fix
+
+The first attempt at the fix does not work.
+
+### Tests
+
+All in my 2025Map save.
+
+1. (936,730) is a Narrowboat Canal lock. No warning text is displayed. Hovering over the exclamation mark emoji produces a tooltip saying "...this way is restricted for reasons other the nature of the way itself, e.g. by reason of being in a built-up area".
+
+2. (811,966) has Upstream Small River rapids created for testing this fix. The speed ins 0km/h. Again, no text, and the same tooltip as above.
+
+3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all.
+
+4. Clicking on the urban Barge Canal lock at (776,729) shows the warning "This speed is limited on account of being a built-up area". This is what I wrote in the code, and confirms that at least some of my code is working, but isn't a desirable outcome, because the speed is actually limited by the slope, so we've gone down the wrong code path.
+
+5. Looking at the ford at (697,943), we get the untranslated text literal "(speed restricted by a crossing)". The warning emoji tooltip shows the "reasons other than" message so that seems not to vary.
+
+6. Mothballed railway track seems to retain its top speed, so I can't use that for testing.
