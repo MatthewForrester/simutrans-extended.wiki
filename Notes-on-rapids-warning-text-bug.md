@@ -1,3 +1,9 @@
+# Summary
+
+[[Problem diagnosis|problem_diagnosis]]
+
+# Problem Diagnosis
+
 Conveniently, some relevant code seems to be right at the top of /gui/way_info.cc:
 
 Starting [at line 33 of the latest commit](https://github.com/MatthewForrester/simutrans-extended/blob/a69bf4c0646ef4b81b9d1f74206ed3a14a669c0c/gui/way_info.cc#L33):
