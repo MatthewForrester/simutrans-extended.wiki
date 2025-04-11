@@ -356,8 +356,12 @@ So the issues there are :
 
 4. Urban locks showing `speed_restricted_by_city` instead of `speed_restricted_by_slope`
 
-### Analysis
+### Analysis of mistakes
 
 * My first mistake is that we now have localization keys called `speed_restricted` and `(speed_restricted)`; I thought existing code consistently used brackets, but it seems not. Let's leave `speed_restricted` unchanged as the generic message in the emoji tooltip and use `(speed_restricted_fallback)` as the fallback message.
 * Swapping the code-paths for slopes and cities should fix (4) if we can fix the cause of (1) and (2).
-* 
+* The common thread of (1) and (2) is that they go through the `if ( gr->get_weg_hang()` check and make use of `if ( gr->get_weg_hang() == 1` etc. I now realize that really was pseudo-code not draft code. It seems that `get_weg_hang()` doesn't returns a `slope_t::type`, which according to `/dataobj/ribi.h:L36` is a `sint8`. Note that  as well as `slope_t::type` there is `slope_t::_type``, which is an enum with a very similar name. The comment for it says it's "Named constants for special cases.", i.e. of the values packed into `slope_t::type`, such as `slope_t::flat`, though I don't know how `_type` interacts with `type`. So I think I need to a much more careful analysis of `gui/wayinfo.cc:L88-89` and figure out exactly what's going on there. I stuck to C++ that I was certain I understood but it seems that `get_weg_hang()` is going to require learning some things.
+
+#### Analysis of `gui/wayinfo.cc:L88-89`
+
+Really this is a continuation of [[Debugging fix|Notes-on-rapids-warning-text-bug#a-useful-check-we-can-steal]] above.
