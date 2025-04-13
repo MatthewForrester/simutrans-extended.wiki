@@ -421,7 +421,7 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 		}
 ```
 
-Here we can see that Prissi allows the equivalent of `if (hang = gr->get_weg_hang())" as a check to see whether this tile (not yet a way in this case, because we're building a bridge) is a slope. But interestingly, to see whether a slope is a double slope, he doesn't just compare the value returned by `gr->get_weg_hang()` to integer 2. Instead, he calls `slope_t::max_diff()` to the result. At least in Extended, this function returns a uint and the comment says it "Returns maximal height difference between the corners of this slope". So that might be another avenue that we go down to find which `topspeed_gradient...` variable is applicable.
+Here we can see that Prissi allows the equivalent of `if (hang = gr->get_weg_hang())` as a check to see whether this tile (not yet a way in this case, because we're building a bridge) is a slope. But interestingly, to see whether a slope is a double slope, he doesn't just compare the value returned by `gr->get_weg_hang()` to integer 2. Instead, he calls `slope_t::max_diff()` to the result. At least in Extended, this function returns a uint and the comment says it "Returns maximal height difference between the corners of this slope". So that might be another avenue that we go down to find which `topspeed_gradient...` variable is applicable.
 
 ##### Studying `slope_t::type` itself in get_wang_hang()
 
