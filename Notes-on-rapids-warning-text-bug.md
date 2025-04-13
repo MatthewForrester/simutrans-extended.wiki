@@ -385,7 +385,19 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
   * If `hang` is nonzero, then we have another ternary operator to check whether `hang` (which remember is a `slope_t::type`) is 1. Now, according to `/dataobj/ribi.h:L48`, the special case where `slope_t::type == 1` is `slope_t::southwest` explained by the comment "SW corner". AFAIK you can never build a way on a tile that slopes to *only* its southwest corner, so this check will never find TRUE.
     * But if it did, we would call `way->get_desc()->get_topspeed_gradient_1()` and so `potential_way_speed` would be set to `obj_desc_transport_related_t::topspeed_gradient_1`, which the comment explains as "maximum allowed speed in km/h for a half/single height gradient".
     * In all cases, we will therefore call `way->get_desc()->get_topspeed_gradient_2()`, which will set `potential_way_speed` to `obj_desc_transport_related_t::topspeed_gradient_2`, which the comment explains as "maximum allowed speed in km/h for a single/double height gradient".
-* Let's think more about that `!hang!`.
+* Let's think more about that `!hang`.
   * If `hang` == 0, then `hang` evaluates to FALSE, which `!hang` reverses to TRUE, and we go down the `topspeed` path.
   * If `hang` >= 1, then `hang` evaluates to TRUE, which `!hang` reverses to FALSE, and we go down the `topspeed_gradient` paths.
   * If `hang` <= -1, then `hang` [evaluates to TRUE](https://stackoverflow.com/questions/18840422/do-negative-numbers-return-false-in-c-c), which `!hang` reverses to FALSE, and we go down the `topspeed_gradient` paths. I don't know whether this actually occurs (it's possible that `slope_t::type` was made a `sint` so that overflows show up more obviously) but I need to allow for the possibility.
+* Let's think more about that `hang == 1`. Is there anywhere else in the Simutrans codebase using integer checks on `slope_t::type`? The very ambiguous name does not help here.
+  * There are some potentially helpful notes in `simtool.cc:L3450ff.` as follows:
+```cpp
+	// get initial height of bridge from start tile
+	// flat -> height is 1 if conversion factor 1, 2 if conversion factor 2
+	// single height -> height is 1
+	// double height -> height is 2
+	const slope_t::type slope = gr->get_weg_hang();
+	uint8 max_height = slope ?  slope_t::max_diff(slope) : bridge_height;
+```
+  * I think here `->` is being used to mean something like `==` rather than as the member operator. 
+  * Maybe `get_weg_hang` is returning `slope_t::type` in some special way so that it really does equal the height of the slope rather than the values used in the `slope_t::_type` (NB underscore) enum???
