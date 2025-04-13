@@ -468,4 +468,23 @@ While researching the above sections, I stumbled across two potentially helpful 
 	static bool is_doubles(type x) { return (flags[x] & doubles) != 0; }
 ```
 
-These would seem to be public member functions that we can use to avoid comparing integers, which is the part that is worrying me.
+These would seem to be public functions that we can use to avoid comparing integers, which is the part that is worrying me. But what puzzles me is what we call them *on*. My C++ instincts aren't good, but they tell me to expect something like `slope.is_single()`. But I guess we can try just passing get_weg_hang() as the parameter, as long as we include `ribi.h` in `gui/weginfo.h`.
+
+### Trying to fix the fix
+
+#### Code-path (2) rapids and locks
+
+We included `ribi.h`.
+
+```cpp
+else if ( gr->get_weg_hang() ) {
+```
+Standard uses this, so we can be sure it's a safe way to check that this is a slope. Now switch `gr->get_weg_hang() == 1` to `is_single(gr->get_weg_hang())` and likewise for 2, like so:
+
+```cpp
+					if ( ( is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() == 0 ) ) || ( is_doubles(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_2() == 0 ) ) ) {
+						new_component<gui_label_t>("(way_blocked_by_slope)", SYSCOL_TEXT_STRONG);
+					} else if ( ( is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed() ) ) || ( is_doubles(gr->get_weg_hang())  && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed() ) ) ) {
+						new_component<gui_label_t>("(speed_restricted_by_slope)", SYSCOL_TEXT);
+  					}
+				}
