@@ -364,4 +364,18 @@ So the issues there are :
 
 #### Analysis of `gui/wayinfo.cc:L88-89`
 
-Really this is a continuation of *[[A useful check we can steal|Notes-on-rapids-warning-text-bug#a-useful-check-we-can-steal]]* above.
+Really this is a continuation of *[[A useful check we can steal!|Notes-on-rapids-warning-text-bug#a-useful-check-we-can-steal]]* above. A reminder of L88:
+
+```cpp
+const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
+```
+
+* This initializes constant `hang` (remember that "Hang" is German for "slope") of type `slope_t::type` (which is a `sint8` type) will be initialized to one of two possibilities:
+  * If `gr` exists, the we call the `get_weg_hang()` function on `gr`. This return a value of type `slope_t::type`.
+  * If `gr` goes not exist, then we set `hang` to `slope_t::flat`` which is a scoped enum value, a special case of `slope_t::type`. IIRC it's equal to 0.
+
+```cpp
+const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : hang == 1 ? way->get_desc()->get_topspeed_gradient_1() : way->get_desc()->get_topspeed_gradient_2();
+```
+
+T
