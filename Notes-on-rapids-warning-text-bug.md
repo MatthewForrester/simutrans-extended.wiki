@@ -336,7 +336,7 @@ All in my 2025Map save.
 
 2. (811,966) has Upstream Small River rapids created for testing this fix. The speed ins 0km/h. Again, no text, and the same tooltip as above.
 
-3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all.
+3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all. [BTW in future, check whether any solution also handles urban bridges & tunnels correctly]
 
 4. Clicking on the urban Barge Canal lock at (776,729) shows the warning "This speed is limited on account of being a built-up area". This is what I wrote in the code, and confirms that at least some of my code is working, but isn't a desirable outcome, because the speed is actually limited by the slope, so we've gone down the wrong code path.
 
@@ -352,7 +352,7 @@ So the issues there are :
 
 2. Rapids (zero-speed river slopes) not showing `way_blocked_by_slope`
 
-3. Roads not showing `speed_restricted_by_city` 
+3. Roads not showing `speed_restricted_by_city` [NB: consider bridges & tunnels more carefully]
 
 4. Urban locks showing `speed_restricted_by_city` instead of `speed_restricted_by_slope`
 
@@ -389,6 +389,9 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
   * If `hang` == 0, then `hang` evaluates to FALSE, which `!hang` reverses to TRUE, and we go down the `topspeed` path.
   * If `hang` >= 1, then `hang` evaluates to TRUE, which `!hang` reverses to FALSE, and we go down the `topspeed_gradient` paths.
   * If `hang` <= -1, then `hang` [evaluates to TRUE](https://stackoverflow.com/questions/18840422/do-negative-numbers-return-false-in-c-c), which `!hang` reverses to FALSE, and we go down the `topspeed_gradient` paths. I don't know whether this actually occurs (it's possible that `slope_t::type` was made a `sint` so that overflows show up more obviously) but I need to allow for the possibility.
+
+##### Studying `slope_t::type` in simtool.cc
+
 * Let's think more about that `hang == 1`. Is there anywhere else in the Simutrans codebase using integer checks on `slope_t::type`? The very ambiguous name does not help here.
   * There are some potentially helpful notes in `simtool.cc:L3450ff.` as follows:
 ```cpp
@@ -401,6 +404,9 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 ```
   * I think here `->` is being used to mean something like `==` rather than as the member operator. 
   * Maybe `get_weg_hang` is returning `slope_t::type` in some special way so that it really does equal the height of the slope rather than the values used in the `slope_t::_type` (NB underscore) enum???
+
+##### Studying `slope_t::type` in Standard's brueckenbauer.cc
+
 * See also Standard's `/src/simutrans/builder/brueckenbauer.cc:L350ff.` where:
 ```cpp
 	if (slope_t::type sl = gr->get_weg_hang()) {
@@ -415,4 +421,51 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 		}
 ```
 
-Here we can see that Prissi allows the equivalent of `if (hang = gr->get_weg_hang())" as a check to see whether this tile (not yet a way in this case, because we're building a bridge) is a slope. And then he does compare the value returned by `gr->get_weg_hang()` to integer 2 to check for a double slope, so that is clearly permissible.
+Here we can see that Prissi allows the equivalent of `if (hang = gr->get_weg_hang())" as a check to see whether this tile (not yet a way in this case, because we're building a bridge) is a slope. But interestingly, to see whether a slope is a double slope, he doesn't just compare the value returned by `gr->get_weg_hang()` to integer 2. Instead, he calls `slope_t::max_diff()` to the result. At least in Extended, this function returns a uint and the comment says it "Returns maximal height difference between the corners of this slope". So that might be another avenue that we go down to find which `topspeed_gradient...` variable is applicable.
+
+##### Studying `slope_t::type` itself in get_wang_hang()
+
+We've been saying that this returns a `slope_t::type`, but maybe that's incorrect. It's declared in `boden\grund.h:L730` as:
+
+```cpp
+virtual slope_t::type get_weg_hang() const { return get_grund_hang(); }
+```
+
+If it's a virtual function, there must be some subclass which has its own version of get_weg_hang(). This is fact the case, and searching header files finds the following:
+
+brueckenboden.h: `slope_t::type get_weg_hang() const OVERRIDE { return weg_hang; }`
+pier_deck.h: `slope_t::type get_weg_hang() const override {return way_slope; }`
+tunnelboden.h: `slope_t::type get_weg_hang() const OVERRIDE { return ist_karten_boden() ? (slope_t::type)slope_t::flat : get_grund_hang(); }`
+
+These are for bridges, piers, and tunnels, which makes perfect sense, because these are cases where the slope of the way might (usually *will*) be different from the slope of the ground. If you called `gr->get_weg_hang` fron a codepath handling one of these then you'd at best get the wrong information (for our use case, the Way Info Window). This is a complication I hadn't considered and I need to check that the urban roads codepath handles this correctly. But the main point here is that on-the-ground ways like locks and rapids don't have subclasses and they should be using the base virtual function.
+
+Let's follow the white rabbit to `get_grund_hang()` at `boden\grund.h:L432`:
+
+```cpp
+	// slope are now maintained locally
+	slope_t::type get_grund_hang() const { return slope; }
+```
+
+We then follow that to 
+
+```cpp
+	/**
+	 * Slope (now saved locally), because different grounds need different slopes
+	 */
+	slope_t::type slope;
+```
+
+Let's stop and consider this. `gr->get_weg_hang()` is ultimately going to return us this variable `slope`, which of the type `slope_t::type`, which is really a sint8, but which always seems to be manipulated using the various enum values and is probably a bitfield or something very similar to one. I am more and more convinced that the `hang == 1` method used in ~L89 of `weginfo.cc` is based on the assumption that `get_weg_hang()` returns an integer value for the slope height, when actually it's returning a bitfield value.
+
+##### Something we can use?
+
+While researching the above sections, I stumbled across two potentially helpful functions at `dataobj/ribi.h:L90`:
+
+```cpp
+	/// Returns if slope prefers certain way directions (either n/s or e/w).
+	static bool is_single(type x) { return (flags[x] & single) != 0; }
+
+	static bool is_doubles(type x) { return (flags[x] & doubles) != 0; }
+```
+
+These would seem to be public member functions that we can use to avoid comparing integers, which is the part that is worrying me.
