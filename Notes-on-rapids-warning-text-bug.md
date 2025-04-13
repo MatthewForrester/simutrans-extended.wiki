@@ -470,9 +470,9 @@ While researching the above sections, I stumbled across two potentially helpful 
 
 These would seem to be public functions that we can use to avoid comparing integers, which is the part that is worrying me. But what puzzles me is what we call them *on*. When I've seen `is_adjective()` functions in tutorials, they've been called on objects using the `slope.is_single()` syntax. But I guess we can try just passing get_weg_hang() as the parameter, as long as we include `ribi.h` in `gui/weginfo.h`, since slopes are variables of ground objects, rather than being a free-floating object in their own right.
 
-### Trying to fix the fix
+### Fix to code-path (2) rapids and locks
 
-#### Code-path (2) rapids and locks
+#### Patch
 
 We included `ribi.h`.
 
@@ -488,3 +488,24 @@ Standard uses this, so we can be sure it's a safe way to check that this is a sl
 						new_component<gui_label_t>("(speed_restricted_by_slope)", SYSCOL_TEXT);
   					}
 				}
+#### Tests
+
+### Tests
+
+All in my 2025Map save.
+
+1. (936,730) is a Narrowboat Canal lock. The speed restriction text is correctly displayed. Yay!
+
+2. (811,966) has Upstream Small River rapids created for testing this fix. The speed ins 0km/h. The movement blocked text is correctly displayed. Yay!
+
+3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all, so no change here, as expected.
+
+4.  (776,729) is an urban Barge Canal lock. The speed restriction text is correctly displayed. Yay!
+
+5. Looking at the ford at (697,943), we  still get the untranslated text literal "(speed restricted by a crossing)". Still needs fixing.
+
+6. n/a
+
+7. Railway tunnels continue to show the correct message about speed being restricted by the tunnel, so at least I haven't broken that. However, 
+
+8. At (776,750,2), we have a slope in a railway tunnel. It shows the correct message about speed being restricted by the tunnel, but it would be good to test with canal and road tunnels too.
