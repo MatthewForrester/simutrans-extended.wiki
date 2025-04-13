@@ -401,3 +401,18 @@ const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : han
 ```
   * I think here `->` is being used to mean something like `==` rather than as the member operator. 
   * Maybe `get_weg_hang` is returning `slope_t::type` in some special way so that it really does equal the height of the slope rather than the values used in the `slope_t::_type` (NB underscore) enum???
+* See also Standard's `/src/simutrans/builder/brueckenbauer.cc:L350ff.` where:
+```cpp
+	if (slope_t::type sl = gr->get_weg_hang()) {
+		if (!slope_t::is_way(sl)) {
+			// it's not a straight slope
+			return "Bruecke muss an\neinfachem\nHang beginnen!\n";
+		}
+
+		if (slope_t::max_diff(gr->get_weg_hang()) == 2  &&  !desc->has_double_start()) {
+			// cannot handle double slope
+			return "Bruecke muss an\neinfachem\nHang beginnen!\n";
+		}
+```
+
+Here we can see that Prissi allows the equivalent of `if (hang = gr->get_weg_hang())" as a check to see whether this tile (not yet a way in this case, because we're building a bridge) is a slope. And then he does compare the value returned by `gr->get_weg_hang()` to integer 2 to check for a double slope, so that is clearly permissible.
