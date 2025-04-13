@@ -479,12 +479,12 @@ We included `ribi.h`.
 ```cpp
 else if ( gr->get_weg_hang() ) {
 ```
-Standard uses this, so we can be sure it's a safe way to check that this is a slope. Now switch `gr->get_weg_hang() == 1` to `is_single(gr->get_weg_hang())` and likewise for 2, like so:
+Standard uses this, so we can be sure it's a safe way to check that this is a slope. Now switch `gr->get_weg_hang() == 1` to `slope_t::is_single(gr->get_weg_hang())` and likewise for 2, like so:
 
 ```cpp
-					if ( ( is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() == 0 ) ) || ( is_doubles(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_2() == 0 ) ) ) {
+					if ( ( slope_t::is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() == 0 ) ) || ( slope_t::is_doubles(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_2() == 0 ) ) ) {
 						new_component<gui_label_t>("(way_blocked_by_slope)", SYSCOL_TEXT_STRONG);
-					} else if ( ( is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed() ) ) || ( is_doubles(gr->get_weg_hang())  && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed() ) ) ) {
+					} else if ( ( slope_t::is_single(gr->get_weg_hang()) && ( way->get_desc()->get_topspeed_gradient_1() < way->get_desc()->get_topspeed() ) ) || ( slope_t::is_doubles(gr->get_weg_hang())  && ( way->get_desc()->get_topspeed_gradient_2() < way->get_desc()->get_topspeed() ) ) ) {
 						new_component<gui_label_t>("(speed_restricted_by_slope)", SYSCOL_TEXT);
   					}
 				}
