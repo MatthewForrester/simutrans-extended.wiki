@@ -372,10 +372,16 @@ const slope_t::type hang = gr ? gr->get_weg_hang() : slope_t::flat;
 
 * This initializes constant `hang` (remember that "Hang" is German for "slope") of type `slope_t::type` (which is a `sint8` type) will be initialized to one of two possibilities:
   * If `gr` exists, the we call the `get_weg_hang()` function on `gr`. This return a value of type `slope_t::type`.
-  * If `gr` goes not exist, then we set `hang` to `slope_t::flat`` which is a scoped enum value, a special case of `slope_t::type`. IIRC it's equal to 0.
+  * If `gr` goes not exist, then we set `hang` to `slope_t::flat`` which is a enum value, a special case for when `slope_t::type` == 0 (as per `dataobj/ribi.h:L43`).
+* I am not clear whether or not `slope_t::flat` is a [scoped enum](https://www.learncpp.com/cpp-tutorial/scoped-enumerations-enum-classes/) or not. It isn't declared using the `enum class` or `enum struct` keyword. But that appears to be a C++11 feature, and it's very plausible that Simutrans has reinvented the wheel here (in the same way that it has reimplemented `printf` and parts of the the Standard Library). If it behaves like a scoped enum, then you can't implicitly convert it to an integer. VSCode can't find any uses of `_type` except where it's declared, so it's not at all clear how it relates to `type`.
 
 ```cpp
 const sint32 potential_way_speed = !hang ? way->get_desc()->get_topspeed() : hang == 1 ? way->get_desc()->get_topspeed_gradient_1() : way->get_desc()->get_topspeed_gradient_2();
 ```
 
-T
+* This initializes a `sint32` constant `potential_way_speed`.
+* The ternary operator is used to check whether `hang` is nonzero. Remember that if `hang` is zero, that equals `slope_t::flat`. I need to come back and consider the case where `hang` is negative.
+  * If `hang` is zero, then we have a pile-up of member functions: `way->get_desc()->get_topspeed()`. `way` is a pointer to the way, obviously the one for this Way Info Window. `get_desc()` appears to return a pointer to the description of the way (in the .dat stored in the .pak file). `get_topseed()` gets the top speed of the way from that pointer.
+  * If `hang` is nonzero, then we have another ternary operator to check whether `hang` (which remember is a `slope_t::type`) is 1. Now, according to `/dataobj/ribi.h:L48`, the special case where `slope_t::type == 1` is `slope_t::southwest` explained by the comment "SW corner". AFAIK you can never build a way on a tile that slopes to *only* its southwest corner, so this check will never find TRUE.
+    * But if it did, we would call `way->get_desc()->get_topspeed_gradient_1()` and so `potential_way_speed` would be set to `obj_desc_transport_related_t::topspeed_gradient_1`, which the comment explains as "maximum allowed speed in km/h for a half/single height gradient".
+   * In all cases, we will therefore call `way->get_desc()->get_topspeed_gradient_2()`, which will set `potential_way_speed` to `obj_desc_transport_related_t::topspeed_gradient_2`, which the comment explains as "maximum allowed speed in km/h for a single/double height gradient".
