@@ -468,7 +468,7 @@ While researching the above sections, I stumbled across two potentially helpful 
 	static bool is_doubles(type x) { return (flags[x] & doubles) != 0; }
 ```
 
-These would seem to be public functions that we can use to avoid comparing integers, which is the part that is worrying me. But what puzzles me is what we call them *on*. My C++ instincts aren't good, but they tell me to expect something like `slope.is_single()`. But I guess we can try just passing get_weg_hang() as the parameter, as long as we include `ribi.h` in `gui/weginfo.h`.
+These would seem to be public functions that we can use to avoid comparing integers, which is the part that is worrying me. But what puzzles me is what we call them *on*. When I've seen `is_adjective()` functions in tutorials, they've been called on objects using the `slope.is_single()` syntax. But I guess we can try just passing get_weg_hang() as the parameter, as long as we include `ribi.h` in `gui/weginfo.h`, since slopes are variables of ground objects, rather than being a free-floating object in their own right.
 
 ### Trying to fix the fix
 
