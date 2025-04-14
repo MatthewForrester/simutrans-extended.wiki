@@ -356,6 +356,8 @@ So the issues there are :
 
 4. Urban locks showing `speed_restricted_by_city` instead of `speed_restricted_by_slope`
 
+5. Crossings seem to show a text key, `(speed restricted by a crossing)`, rather than localized text
+
 ### Analysis of mistakes
 
 * My first mistake is that we now have localization keys called `speed_restricted` and `(speed_restricted)`; I thought existing code consistently used brackets, but it seems not. Let's leave `speed_restricted` unchanged as the generic message in the emoji tooltip and use `(speed_restricted_fallback)` as the fallback message.
