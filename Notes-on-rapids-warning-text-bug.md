@@ -98,7 +98,7 @@ That suggests to me that there are four, complementary, aspects to fully resolvi
 
 Of course, suggesting things to add to the Simutrans codebase is much easier than actually doing it! :weary: 
 
-### (1) Code-path for built-up areas
+### (1) Code-path for roads in built-up areas
 
 #### Dead end: `get_stadt()` is only for buildings
 
@@ -139,7 +139,7 @@ world()->get_city(way->get_pos().get_2d())
 ```
 So we need see whether `way` is still available at L627. That is within the `if(way)` block that starts at L56, which guarantees that `way` is indeed available.
 
-#### Draft of code path 1 (built-up area restricts speed)
+#### Draft of code path 1 (built-up area restricts road speed)
 
 Change L626 from:
 
@@ -358,7 +358,7 @@ So the issues there are :
 
 5. Crossings seem to show a text key, `(speed restricted by a crossing)`, rather than localized text
 
-### Analysis of mistakes
+### Analysis of mistakes in code-paths (1-3), built-up areas, rapids & locks
 
 * My first mistake is that we now have localization keys called `speed_restricted` and `(speed_restricted)`; I thought existing code consistently used brackets, but it seems not. Let's leave `speed_restricted` unchanged as the generic message in the emoji tooltip and use `(speed_restricted_fallback)` as the fallback message.
 * Swapping the code-paths for slopes and cities should fix (4) if we can fix the cause of (1) and (2).
@@ -494,15 +494,13 @@ Standard uses this, so we can be sure it's a safe way to check that this is a sl
 
 #### Tests
 
-### Tests
-
 All in my 2025Map save.
 
 1. (936,730) is a Narrowboat Canal lock. The speed restriction text is correctly displayed. Yay!
 
 2. (811,966) has Upstream Small River rapids created for testing this fix. The speed ins 0km/h. The movement blocked text is correctly displayed. Yay!
 
-3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all, so no change here, as expected.
+3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all. So swapping the city and slope checks wasn't the cause and/or wasn't enough to fix the bug.
 
 4.  (776,729) is an urban Barge Canal lock. The speed restriction text is correctly displayed. Yay!
 
@@ -513,3 +511,33 @@ All in my 2025Map save.
 7. Railway tunnels continue to show the correct message about speed being restricted by the tunnel, so at least I haven't broken that. However, 
 
 8. At (776,750,2), we have a slope in a railway tunnel. It shows the correct message about speed being restricted by the tunnel, but it would be good to test with canal and road tunnels too.
+
+### Re-analysis of mistakes in code-path (1), roads in built-up areas
+
+Let's look again at the check that I introduced:
+
+```cpp
+				else if ( world()->get_city( way->get_pos().get_2d() ) ) {
+					new_component<gui_label_t>("(speed_restricted_by_city)", SYSCOL_TEXT_STRONG); 
+				} else {
+```
+
+The first things that stands out is that we are using a mix arrow and dot operators. Maybe I'm using the wrong operator or one of the steps is returning a Boolean value that I didn't expect.
+
+#### Analyis of built-up areas check
+
+`simworld.h:L144` tell us that `world()` returns a pointer of type `karte_t*` to the single instance of the world.
+We dereference that with the `->` operator.
+`simworld.h:L2155` and `L4136` tell us that `karte_t*::get_city(koord pos)` returns a pointer of type `stadt_t*` and the comment confirms
+```cpp
+	// Returns the city at the position given.
+	// Returns NULL if there is no city there.
+```
+[NULL evaluates to FALSE](https://stackoverflow.com/questions/2053709/is-null-the-same-as-false-in-c), and a pointer is nonzero so will evaluate to TRUE. So let's look at the parameter we are passing to get_city().
+
+`gui\way_info.h:L25` tells us that `way` is a pointer of type `weg_t` and a member of class `gui_way_detail_info_t`. Everything that I am touching in `gui\way_info.cc` (except the #include) is within the body of the `if(way)` check in L57, so we can be certain that a `way` exists. And it's also all within the function `draw()`, which is also a member of `*gui_way_detail_info_t`, so I am fairly certain we can access `way` at all times for this instance of the class. 
+We dereference `way` with arrow operator. Then we call `get_pos()`, which is a member function of the class `obj_t`.
+
+(`obj/simobj.h:L29` tell us this "Base class of all objects on the map, obj == thing". A way is obviously a thing on the map, so it likely to be derived from this base class. This is confirmed by `boden/wege/weg.h:L89 stating that `weg_t` is a class of `obj_no_info_t`, which in turn is declared in `obj\simobj.h:L380` to be of type `obj_t`. But the comment here explains that `obj_no_info_t` is for "Game objects that do not have description windows (for instance zeiger_t, wolke_t)". But in Extended, ways ***do*** have description windows, because that's exactly what I'm modifying. I am not going to start changing major classes like this, but it's worth bearing in mind as a possible cause.)
+
+`obj/simobj.h:L297` tells us that this returns a `koord3d`.
