@@ -488,6 +488,8 @@ Standard uses this, so we can be sure it's a safe way to check that this is a sl
 						new_component<gui_label_t>("(speed_restricted_by_slope)", SYSCOL_TEXT);
   					}
 				}
+```
+
 #### Tests
 
 ### Tests
