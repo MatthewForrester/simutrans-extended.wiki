@@ -540,4 +540,15 @@ We dereference `way` with arrow operator. Then we call `get_pos()`, which is a m
 
 (`obj/simobj.h:L29` tell us this "Base class of all objects on the map, obj == thing". A way is obviously a thing on the map, so it likely to be derived from this base class. This is confirmed by `boden/wege/weg.h:L89 stating that `weg_t` is a class of `obj_no_info_t`, which in turn is declared in `obj\simobj.h:L380` to be of type `obj_t`. But the comment here explains that `obj_no_info_t` is for "Game objects that do not have description windows (for instance zeiger_t, wolke_t)". But in Extended, ways ***do*** have description windows, because that's exactly what I'm modifying. I am not going to start changing major classes like this, but it's worth bearing in mind as a possible cause.)
 
-`obj/simobj.h:L297` tells us that this returns a `koord3d`.
+`obj/simobj.h:L297` tells us that this returns a `koord3d`. But get_city() needs a 2D `koord`, not a `koord3D`, so we use the dot operator to call `get_2d()` on it. `dataobj\koord3d.h:L40` tells us that this function indeed returns a `koord` and is in the class `koord3d` so the `koord3d` must have access to it.
+
+So we dereference the `way` pointer to get_pos(), which returns a `koord3d`, which `get_2d()` converts to a `koord`, which is passed to this world instance's `get_city()`, which will return a pointer evaluating to TRUE if the way is on a tile in a city, and a NULL evaluating to FALSE if not.
+
+In addition, L74 of this same function also uses `world()->get_city(way->get_pos().get_2d())`, which is where I stole it from. And it works there. The difference there is that the if-check also checks for `way->get_desc()->get_waytype() == road_wt`. But in the absence of that check, my code path should still be taken (I might expect the code path to be taken too often, e.g. on canals, but what I am not seeing it taken at all).
+
+I have double-checked the brackets in the parameter calls and they are fine.
+
+So far, I am stumped.
+
+### Investigate `lookup()`
+
