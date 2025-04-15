@@ -522,23 +522,26 @@ Let's look again at the check that I introduced:
 				} else {
 ```
 
-The first things that stands out is that we are using a mix arrow and dot operators. Maybe I'm using the wrong operator or one of the steps is returning a Boolean value that I didn't expect.
+The first things that stands out is that we are using a mix of arrow and dot operators. Maybe I'm using the wrong operator or one of the steps is returning a Boolean value that I didn't expect.
 
 #### Analyis of built-up areas check
 
 `simworld.h:L144` tell us that `world()` returns a pointer of type `karte_t*` to the single instance of the world.
 We dereference that with the `->` operator.
 `simworld.h:L2155` and `L4136` tell us that `karte_t*::get_city(koord pos)` returns a pointer of type `stadt_t*` and the comment confirms
+
 ```cpp
 	// Returns the city at the position given.
 	// Returns NULL if there is no city there.
 ```
+
 [NULL evaluates to FALSE](https://stackoverflow.com/questions/2053709/is-null-the-same-as-false-in-c), and a pointer is nonzero so will evaluate to TRUE. So let's look at the parameter we are passing to get_city().
 
 `gui\way_info.h:L25` tells us that `way` is a pointer of type `weg_t` and a member of class `gui_way_detail_info_t`. Everything that I am touching in `gui\way_info.cc` (except the #include) is within the body of the `if(way)` check in L57, so we can be certain that a `way` exists. And it's also all within the function `draw()`, which is also a member of `*gui_way_detail_info_t`, so I am fairly certain we can access `way` at all times for this instance of the class. 
-We dereference `way` with arrow operator. Then we call `get_pos()`, which is a member function of the class `obj_t`.
 
-(`obj/simobj.h:L29` tell us this "Base class of all objects on the map, obj == thing". A way is obviously a thing on the map, so it likely to be derived from this base class. This is confirmed by `boden/wege/weg.h:L89 stating that `weg_t` is a class of `obj_no_info_t`, which in turn is declared in `obj\simobj.h:L380` to be of type `obj_t`. But the comment here explains that `obj_no_info_t` is for "Game objects that do not have description windows (for instance zeiger_t, wolke_t)". But in Extended, ways ***do*** have description windows, because that's exactly what I'm modifying. I am not going to start changing major classes like this, but it's worth bearing in mind as a possible cause.)
+We dereference `way` with the arrow operator. Then we call `get_pos()`, which is a member function of the class `obj_t`.
+
+(`obj/simobj.h:L29` tell us that is the "Base class of all objects on the map, obj == thing". A way is obviously a thing on the map, so it likely to be derived from that base class. This is confirmed by `boden/wege/weg.h:L89` stating that `weg_t` is a class of `obj_no_info_t`, which in turn is declared in `obj\simobj.h:L380` to be of type `obj_t`. But the comment here explains that `obj_no_info_t` is for "Game objects that do not have description windows (for instance zeiger_t, wolke_t)". But in Extended, ways ***do*** have description windows, because that's exactly what I'm modifying. I am not going to start changing major classes like this, but it's worth bearing in mind as a possible cause.)
 
 `obj/simobj.h:L297` tells us that this returns a `koord3d`. But get_city() needs a 2D `koord`, not a `koord3D`, so we use the dot operator to call `get_2d()` on it. `dataobj\koord3d.h:L40` tells us that this function indeed returns a `koord` and is in the class `koord3d` so the `koord3d` must have access to it.
 
