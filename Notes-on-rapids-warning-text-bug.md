@@ -3,6 +3,7 @@
 * [[Bug diagnosis|Notes-on-rapids-warning-text-bug#bug-diagnosis]]
 * [[Proposed fix|Notes-on-rapids-warning-text-bug#proposed-fix]]
 * [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
+  *[[Analysis of built-up areas check|Notes-on-rapids-warning-text-bug#analysis-of-built-up-areas-check]]
 
 # Bug Diagnosis
 
@@ -524,7 +525,7 @@ Let's look again at the check that I introduced:
 
 The first things that stands out is that we are using a mix of arrow and dot operators. Maybe I'm using the wrong operator or one of the steps is returning a Boolean value that I didn't expect.
 
-#### Analyis of built-up areas check
+#### Analysis of built-up areas check
 
 `simworld.h:L144` tell us that `world()` returns a pointer of type `karte_t*` to the single instance of the world.
 We dereference that with the `->` operator.
@@ -543,15 +544,17 @@ We dereference `way` with the arrow operator. Then we call `get_pos()`, which is
 
 (`obj/simobj.h:L29` tell us that is the "Base class of all objects on the map, obj == thing". A way is obviously a thing on the map, so it likely to be derived from that base class. This is confirmed by `boden/wege/weg.h:L89` stating that `weg_t` is a class of `obj_no_info_t`, which in turn is declared in `obj\simobj.h:L380` to be of type `obj_t`. But the comment here explains that `obj_no_info_t` is for "Game objects that do not have description windows (for instance zeiger_t, wolke_t)". But in Extended, ways ***do*** have description windows, because that's exactly what I'm modifying. I am not going to start changing major classes like this, but it's worth bearing in mind as a possible cause.)
 
-`obj/simobj.h:L297` tells us that this returns a `koord3d`. But get_city() needs a 2D `koord`, not a `koord3D`, so we use the dot operator to call `get_2d()` on it. `dataobj\koord3d.h:L40` tells us that this function indeed returns a `koord` and is in the class `koord3d` so the `koord3d` must have access to it.
+`obj/simobj.h:L297` tells us that `get_pos()` returns a `koord3d`. But `get_city()` needs a 2D `koord`, not a `koord3D`, so we use the dot operator to call `get_2d()` on it. `dataobj\koord3d.h:L40` tells us that this function indeed returns a `koord` and is in the class `koord3d` so the `koord3d` must have access to it.
 
-So we dereference the `way` pointer to get_pos(), which returns a `koord3d`, which `get_2d()` converts to a `koord`, which is passed to this world instance's `get_city()`, which will return a pointer evaluating to TRUE if the way is on a tile in a city, and a NULL evaluating to FALSE if not.
+So we dereference the `way` pointer to `get_pos()`, which returns a `koord3d`, which `get_2d()` converts to a `koord`, which is passed to this world instance's `get_city()`, which will return a pointer evaluating to TRUE if the way is on a tile in a city, and a NULL evaluating to FALSE if not.
 
-In addition, L74 of this same function also uses `world()->get_city(way->get_pos().get_2d())`, which is where I stole it from. And it works there. The difference there is that the if-check also checks for `way->get_desc()->get_waytype() == road_wt`. But in the absence of that check, my code path should still be taken (I might expect the code path to be taken too often, e.g. on canals, but what I am not seeing it taken at all).
+In addition, L74 of this same function also uses `world()->get_city(way->get_pos().get_2d())`, which is where I stole it from. And it works there. The difference there is that the if-check also checks for `way->get_desc()->get_waytype() == road_wt`. But in the absence of that check, my code path should still be taken (I might expect the code path to be taken too often, e.g. on canals, but I am not seeing it taken at all).
 
 I have double-checked the brackets in the parameter calls and they are fine.
 
 So far, I am stumped.
+
+Could it be a mistake in the curly brackets of the `if`/`else` blocks?
 
 ### Investigate `lookup()`
 
