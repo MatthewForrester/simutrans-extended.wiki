@@ -646,11 +646,17 @@ So the `town_road_speed_limit` absolutely should be applied to the `max_speed` v
 
 ### Investigate `lookup()`
 
-Yesterday I noticed that a few places in `gui/weg_info.cc` use the `lookup()` function. For example, L53 has:
+Yesterday I noticed that a few places in `gui/weg_info.cc` use the `lookup()` function. Am I missing a step here? For example, L53 has:
 
 `grund_t *gr = world()->lookup(way->get_pos())`
 
-My code-path doesn't use `lookup()`, the equivalent of that using the approach I borrowed/stole would be:
+The approach that I borrowed/stole for my code-path doesn't use `lookup()`; for convenience here it is:
 
-`grund_t *gr = world()->way->get_pos()`
+`world()->get_city( way->get_pos().get_2d() )`
+
+`simworld.h:L1898` explains that `lookup()` returns the "grund an pos/height", i.e. a pointer to the given tile on the map. So the former code (L53) uses `lookup()` to get a pointer to the tile that the Way Info Window is interested in (perhaps using the co-ordinates passed by the mouse event??). My code already has a pointer to the Way; we're getting that Way's co-ordinates variable in order to pass the co-ordinates to get_city(). So I'm doing the reverse process and `lookup()` is no use to me.
+
+### Debugging test
+
+I'm now firing arrows blindly into the dark. Let's add a message to see whether this codepath is even taken.
 
