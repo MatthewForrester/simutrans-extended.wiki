@@ -583,9 +583,74 @@ I still don't fully understand Prissi's comment about the difference between the
 
 (`restricted_speed` is checked a few times again in L477f., L486 & L496, but that's for replacement ways (i.e. railway track renewals), which we don't care about for this bug.)
 
-### Investigate `get_max_speed()` again
+#### Investigate `town_road_speed_limit`
 
+The built-up areas speed limit is set in `simuconf.tab` by `town_road_speed_limit` and the comment says the mechanism is disabled by setting it to 0. The getter is the usual `get_town_road_speed_limit()` in `dataobj/settings.h`. This is called in a few places that are too abstract for our concerns and four places that look highly relevant.
 
+At `boden/wege/weg.cc:L411`, in `weg_t::calc_speed_limit()`, we have two calls to the getter:
+
+```cpp
+	if (desc->get_wtyp() == road_wt)
+	{
+		if (hat_gehweg())
+		{
+			if (welt->get_settings().get_town_road_speed_limit())
+			{
+				set_max_speed(min(welt->get_settings().get_town_road_speed_limit(), get_desc()->get_topspeed()));
+			}
+			else
+			{
+				set_max_speed(get_desc()->get_topspeed());
+			}
+		}
+	}
+```
+
+* First, check if the Waytype is a Road.
+  * If so, check if the the Way has a pavement (Gehweg = pavement/sidewalk, i.e. the road has been adopted by the city)
+    * If so, check if there is a `town_road_speed_limit`
+      * If so, `set_max_speed()` to the lower of (a) the `town_road_speed_limit` or (b) the `topspeed` from the `.pak`.
+      * If not.... then it's irrelevant to us.
+
+So that means that max_speed **does** take account of `town_road_speed_limit`, so long as `calc_speed_limit` has been applied to the Way before the Way Info Window accesses it.
+
+We have two more calls to the `town_road_speed_limit` getter at `boden/wege/strasse.cc:L37`, in `strasse_t::set_gehweg()`. So we are in the Roads (`strasse_t`) subclass of Ways (`weg_t`) and this sets the pavement (i.e. adopts the road); the function takes a single Boolean parameter, the (un)helpfully named `janein` ("yesno"):
+
+```cpp
+	weg_t::set_gehweg(janein);
+	if(janein && get_desc())
+	{
+		if(welt->get_settings().get_town_road_speed_limit())
+		{
+			set_max_speed(min(welt->get_settings().get_town_road_speed_limit(), get_desc()->get_topspeed()));
+		}
+		else
+		{
+			set_max_speed(get_desc()->get_topspeed());
+		}
+	}
+```
+
+Having passed initial checks irrelevant to us, this function calls its base class sibling, which sets a SIDEWALK flag on the Way/Road.
+
+* Now check whether the Boolean `janein` is positive and we can get the Road's description from the .pak (why couldn't we???).
+  * If so, check whether there is a `town_road_speed_limit`
+    * If so, `set_max_speed()` to the lower of (a) the `town_road_speed_limit` or (b) the `topspeed` from the `.pak`.
+    * If not.... then it's irrelevant to us.
+
+So for our purposes, `strasse_t::set_gehweg()` does the same thing as `weg_t::calc_speed_limit()`: it sets the Road/Way's `max_speed` to the `town_road_speed_limit`. It's called in various places you'd expect: when roads are built, when citybuildings are built, etc.
+
+#### Conclusion: `restricted_speed` looks good
+
+So the `town_road_speed_limit` absolutely should be applied to the `max_speed` variable of at least every adopted Road in a built-up area and therefore `restricted_speed` should pass the if-check on those Roads. Yet the Way Info Window is not taking the desired code path.
 
 ### Investigate `lookup()`
+
+Yesterday I noticed that a few places in `gui/weg_info.cc` use the `lookup()` function. For example, L53 has:
+
+`grund_t *gr = world()->lookup(way->get_pos())`
+
+My code-path doesn't use `lookup()`, the equivalent of that using the approach I borrowed/stole would be:
+
+`grund_t *gr = world()->way->get_pos()`
 
