@@ -2,6 +2,7 @@
 
 * [[Bug diagnosis|Notes-on-rapids-warning-text-bug#bug-diagnosis]]
 * [[Proposed fix|Notes-on-rapids-warning-text-bug#proposed-fix]]
+  * [[Pseudo-code draft for code path 3 (slope restricts speed without blocking)|Notes-on-rapids-warning-text-bug#pseudo-code draft-for-code-path-3-slope-restricts-speed-without-blocking]]
 * [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
   * [[Analysis of built-up areas check|Notes-on-rapids-warning-text-bug#analysis-of-built-up-areas-check]]
 
@@ -568,7 +569,7 @@ if (restricted_speed != SINT32_MAX_VALUE) {
 
 Perhaps `restricted_speed` is not affected by built-up areas?
 
-This is initialized earlier in the same function (in L287) to `SINT32_MAX_VALUE`. At L460 we have:
+This is initialized earlier in the same function (in L287) to `SINT32_MAX_VALUE`. At L460 the variable may be set to a useful value:
 
 ```cpp
 			if (way->get_desc()->get_topspeed() > way->get_max_speed()) {
@@ -576,7 +577,15 @@ This is initialized earlier in the same function (in L287) to `SINT32_MAX_VALUE`
 				restricted_speed = way->get_max_speed();
 ```
 
-We explored the difference between `topspeed` and `max_speed` extensively earlier in *[[Pseudo-code draft for code path 3 (slope restricts speed without blocking)|Notes-on-rapids-warning-text-bug#pseudo-code draft-for-code-path-3-slope-restricts-speed-without-blocking]]*.
+We explored the difference between `topspeed` and `max_speed` extensively earlier in *[[Pseudo-code draft for code path 3 (slope restricts speed without blocking)|Notes-on-rapids-warning-text-bug#pseudo-code draft-for-code-path-3-slope-restricts-speed-without-blocking]]*. Looking back at that section, I realize that `get_max_speed()` checks for electrification, but not for being in a built-up area.
+
+I still don't fully understand Prissi's comment about the difference between the two. I suppose we need to see how the built-up areas limit is actually applied/used and whether that uses `topspeed` or `max_speed`. If it's using `topspeed` from `desc` then we have a big problem with the whole structure of the codepaths in the Way Info Window. But if it doesn't interfere with the working of `get_max_speed()` in other places, could we perhaps incorporate a built-up areas checks into it and then use that to set `restriced_speed` to a more accurate value?
+
+(`restricted_speed` is checked a few times again in L477f., L486 & L496, but that's for replacement ways (i.e. railway track renewals), which we don't care about for this bug.)
+
+### Investigate `get_max_speed()` again
+
+
 
 ### Investigate `lookup()`
 
