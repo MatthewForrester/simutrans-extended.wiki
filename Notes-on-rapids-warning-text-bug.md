@@ -554,7 +554,29 @@ I have double-checked the brackets in the parameter calls and they are fine.
 
 So far, I am stumped.
 
-Could it be a mistake in the curly brackets of the `if`/`else` blocks?
+I have double-checked that the localization key exists.
+
+Could it be a mistake in the curly brackets of the `if`/`else` blocks? Checked using VSCode's colour-coding and careful reading and I can't see a problem there.
+
+### Investigate `restricted_speed`
+
+All the code paths are within the body of the initial branch in L598:
+
+```cpp
+if (restricted_speed != SINT32_MAX_VALUE) {
+```
+
+Perhaps `restricted_speed` is not affected by built-up areas?
+
+This is initialized earlier in the same function (in L287) to `SINT32_MAX_VALUE`. At L460 we have:
+
+```cpp
+			if (way->get_desc()->get_topspeed() > way->get_max_speed()) {
+				...
+				restricted_speed = way->get_max_speed();
+```
+
+We explored the difference between `topspeed` and `max_speed` extensively earlier in *[[Pseudo-code draft for code path 3 (slope restricts speed without blocking)|Notes-on-rapids-warning-text-bug#pseudo-code draft-for-code-path-3-slope-restricts-speed-without-blocking]]*.
 
 ### Investigate `lookup()`
 
