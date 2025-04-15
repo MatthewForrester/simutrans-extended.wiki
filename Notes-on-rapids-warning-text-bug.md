@@ -3,6 +3,7 @@
 * [[Bug diagnosis|Notes-on-rapids-warning-text-bug#bug-diagnosis]]
 * [[Proposed fix|Notes-on-rapids-warning-text-bug#proposed-fix]]
 * [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
+
   *[[Analysis of built-up areas check|Notes-on-rapids-warning-text-bug#analysis-of-built-up-areas-check]]
 
 # Bug Diagnosis
