@@ -660,9 +660,39 @@ The approach that I borrowed/stole for my code-path doesn't use `lookup()`; for 
 
 I'm now firing arrows blindly into the dark. Let's add a message to see whether this codepath is even taken.
 
-#### Test results - cause for issue 
+#### Test results - cause for issue (3)
 
-It is not taken on ordinary urban roads. It is taken on canal locks. So something must be happening earlier in `gui/weg_info.cc` to stop this.
+The code-path was not taken on ordinary urban roads. It was taken on canal locks. So something must be happening earlier in `gui/weg_info.cc` to stop this.
 
 ***D'oh! D'oh! D'oh!*** The reason that the code-path isn't taken is that I'm testing on 19th century roads where the `topspeed` is 35km/h and so the built-up areas limit doesn't reduce them anyway.... My initial implementation works fine when tested on 21st century roads.
 
+### Reconsider code-path (2) for roads
+
+#### Wayobj testing
+
+I tested this wayobj testing by building light rail catenary, third-rail electricification, and a one train staff cabinet on high speed (320 km/h) track. Neither display the appropriate explanation. But there might be good reasons for that: I'm not certain that the electrification wayobjs actually reduce the speed of e.g. diesel trains. It's also possible that the one-train-staff-cabinet only limits speed in one direction or has other oddities. I'm going to decide that fixing this is outside the scope of this bug, which is really about rapids.
+
+#### Underground tunnel testing
+
+Underground canal locks don't seem to apply any speed limits on slopes. That simplifies matters considerably.
+
+#### Unadopted road testing
+
+The urban speed limit is not applied to unadopted (no `Gehweg`) roads.
+
+#### Do we need serial or parallel warnings?
+
+The original code used an `elif` chain:
+
+* If a bridge, that caused the restriction, but if not...
+  * ...and a tunnel, that caused the restriction, but if not...
+    * ...and have a wayobj, that caused the restriction, but if not...
+      * ...and degraded, that caused the restriction, but if not...
+        * ...and a crossing, that caused the restriction, but if not...
+          * ...then guess it's the urban speed limit.
+
+Some of these might overlap: it seems that in principle you could have a degraded tunnel. But it's likely the original coder understood this better than I do.
+
+Where do slopes and an independent urban speed limit check fit into this?
+
+Although pak128.Britain-Ex only uses the `topspeed_gradient_n` restrictions for ground canals and rivers, they could in principle be applied to bridges, which seem to be scripted simply as ways, or to road types that are used in urban areas. So we need parallel warning checks, for the original chain (minus urban speed limit), for slopes, and for the urban speed limit (checking properly for road adoption, which we have learned is the key factor). That means adding two more rows to the table or learning how to conditionally expand the table.
