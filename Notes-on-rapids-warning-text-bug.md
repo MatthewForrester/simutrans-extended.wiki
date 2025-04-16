@@ -338,7 +338,7 @@ All in my 2025Map save.
 
 2. (811,966) has Upstream Small River rapids created for testing this fix. The speed ins 0km/h. Again, no text, and the same tooltip as above.
 
-3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all. [BTW in future, check whether any solution also handles urban bridges & tunnels correctly]
+3. Clicking on roads that are limited by being in a built-up area doesn't produce any speed warning at all. [Note: I later realized this is because I tested on a 19th century map, this actually works fine when correctly tested]
 
 4. Clicking on the urban Barge Canal lock at (776,729) shows the warning "This speed is limited on account of being a built-up area". This is what I wrote in the code, and confirms that at least some of my code is working, but isn't a desirable outcome, because the speed is actually limited by the slope, so we've gone down the wrong code path.
 
@@ -354,7 +354,7 @@ So the issues there are :
 
 2. Rapids (zero-speed river slopes) not showing `way_blocked_by_slope`
 
-3. Roads not showing `speed_restricted_by_city` [NB: consider bridges & tunnels more carefully]
+3. Roads not showing `speed_restricted_by_city` [NB: not an issue, I tested on inappropriate 19th-century roads]
 
 4. Urban locks showing `speed_restricted_by_city` instead of `speed_restricted_by_slope`
 
@@ -659,4 +659,10 @@ The approach that I borrowed/stole for my code-path doesn't use `lookup()`; for 
 ### Debugging test
 
 I'm now firing arrows blindly into the dark. Let's add a message to see whether this codepath is even taken.
+
+#### Test results - cause for issue 
+
+It is not taken on ordinary urban roads. It is taken on canal locks. So something must be happening earlier in `gui/weg_info.cc` to stop this.
+
+***D'oh! D'oh! D'oh!*** The reason that the code-path isn't taken is that I'm testing on 19th century roads where the `topspeed` is 35km/h and so the built-up areas limit doesn't reduce them anyway.... My initial implementation works fine when tested on 21st century roads.
 
