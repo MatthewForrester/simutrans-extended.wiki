@@ -21,6 +21,11 @@ Not a serious proposal but some notes of how town growth might work one day, tha
 * The multitile building system incorporated from OTRP isn't used and Prissi reports it's broken.
 * The multitile building system doesn't take into account building rotation, so you can't be sure gates or doors will face the road.
 * The vast majority of journeys (80%+) take place by walking or private car, so players' actions only have a marginal effect on town growth.
+* Only the lowest level of town hall is ever built, perhaps because `simcity.cc:L5545` specifically blocks the renovation of town halls:
+```cpp
+if (!gb->is_city_building())
+				continue; // Definately not a building we want to renovate
+```
 
 #### Opportunities
 * Standard has its own multitile building system that Prissi says fixes the problems with the OTRP one.
