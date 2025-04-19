@@ -696,3 +696,54 @@ Some of these might overlap: it seems that in principle you could have a degrade
 Where do slopes and an independent urban speed limit check fit into this?
 
 Although pak128.Britain-Ex only uses the `topspeed_gradient_n` restrictions for ground canals and rivers, they could in principle be applied to bridges, which seem to be scripted simply as ways, or to road types that are used in urban areas. So we need parallel warning checks, for the original chain (minus urban speed limit), for slopes, and for the urban speed limit (checking properly for road adoption, which we have learned is the key factor). That means adding two more rows to the table or learning how to conditionally expand the table.
+
+# Release Candidate 1
+
+## Tests
+* SHOW_BBOX is still enabled
+* A superfluous space (empty component/table?) and warning triangle are displayed when the if-chain is all false.
+* Splitting the blocked slope message over two lines doesn't work (see screenshot): the second line just fails to show.
+
+In 2025Map save:
+
+1. (936,730) is a Narrowboat Canal lock. The correct warning text is displayed under the superfluous warning triangle.
+
+2. (811,966) has Upstream Small River rapids. The correct warning text is displayed under the superfluous warning triangle.
+
+3. Built-up roads can't be tested on this map.
+
+4. (776,729) is an the urban Barge Canal lock. The correct warning text is displayed under the superfluous warning triangle. There is no built-up area warning, which is correct.
+
+5. (697,943) is a ford. The untranslated text literal "(speed restricted by a crossing)" remains.
+
+6. n/a
+
+7. Railway tunnels continue to show the correct message about speed being restricted by the tunnel.
+
+In rapid-test-hilly save:
+
+4. On adopted urban roads, the correct warning text is displayed under the superfluous warning triangle.
+
+8. (25,99) is an Upstream Medium River on a double-height slope. It displays the correct warning text about a blockage, but with the second half cut off due to the \n issue, under the superfluous warning triangle..
+
+9. (22,100,7) is a Large Ship Canal lock in a Narrowboat Tunnel (which should presumably be impossible, but that's a separate bug). It displays the correct warning about the slope speed restriction, under the superfluous warning triangle. It is also says the speed is restricted by the tunnel, which is incorrect.
+
+10. (31,161,0) is a Barge Canal lock in a Barge Canal Tunnel. It does not display any speed restriction warning because no speed restriction is in place.
+
+### Issues
+
+I have resolved all four issues exposed by the 'Debugging Fix' tests above.
+
+The new issues are:
+
+1. SHOW_BBOX is on.
+
+2. A superfluous space (empty component/table?) and warning triangle are displayed when the if-chain is all false.
+
+3. Splitting the blocked slope message over two lines doesn't work (see screenshot): the second line just fails to show.
+
+4. The (speed_restricted_by_crossing) text in en.tab is incomplete.
+
+5. Test 10 shows that underground locks do not always show speed restriction warnings, because the speed restrictions are not always applied. That is beyond the scope of this bug.
+
+6. Test 9 shows that if a slope speed restriction does apply in a tunnel, then the tunnel warning message shows even though the tunnel is not the limiting factor. Part of the difficulty here is that I don't know what ways are permissible in which tunnels. I think fixing this may also be beyond the scope of this bug until that is clarified. But it's also a fundamental flaw of the approach that I have taken.
