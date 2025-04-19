@@ -3,7 +3,7 @@
 * Seems to be `simworld.cc:L325 karte_t::recalc_season_snowline(bool set_pending)`
 * The key interpolation algorithm is line 333
 * It's called in `simworld.cc:init():L1429` with `false` parameter
-* And `simworld.cc:step():L5438` with `true`
+* And `simworld.cc:step():L5438` with `true` ←←← this is the model to follow
 * And `simworld.cc:load():L9235` with `false`
 
 ### 2. Find autosaving setting
