@@ -5,6 +5,7 @@
   * [[Pseudo-code draft for code path 3 (slope restricts speed without blocking)|Notes-on-rapids-warning-text-bug#pseudo-code draft-for-code-path-3-slope-restricts-speed-without-blocking]]
 * [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
   * [[Analysis of built-up areas check|Notes-on-rapids-warning-text-bug#analysis-of-built-up-areas-check]]
+* [[Release Candidate 1|Notes-on-rapids-warning-text-bug#release-candidate-1]]
 
 # Bug Diagnosis
 
