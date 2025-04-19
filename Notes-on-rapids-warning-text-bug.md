@@ -442,7 +442,8 @@ brueckenboden.h: `slope_t::type get_weg_hang() const OVERRIDE { return weg_hang;
 pier_deck.h: `slope_t::type get_weg_hang() const override {return way_slope; }`
 tunnelboden.h: `slope_t::type get_weg_hang() const OVERRIDE { return ist_karten_boden() ? (slope_t::type)slope_t::flat : get_grund_hang(); }`
 
-These are for bridges, piers, and tunnels, which makes perfect sense, because these are cases where the slope of the way might (usually *will*) be different from the slope of the ground. If you called `gr->get_weg_hang` fron a codepath handling one of these then you'd at best get the wrong information (for our use case, the Way Info Window). This is a complication I hadn't considered and I need to check that the urban roads codepath handles this correctly. But the main point here is that on-the-ground ways like locks and rapids don't have subclasses and they should be using the base virtual function.
+These are for bridges, piers, and tunnels, which makes perfect sense, because these are cases where the slope of the way might (usually *will*) be different from the slope of the ground. If you called `gr->get_weg_hang` fron a codepath handling one of these then you'd at best get the wrong information (for our use case, the Way Info Window). This is a complication I hadn't considered and I need to check that the urban roads codepath handles this correctly. But one main point here is that on-the-ground ways like locks and rapids don't have subclasses and they should be using the base virtual function. [EDIT 19/4: The other main point is that the tunnel version of `get_weg_hang` are also returning ``slope_t::type`` bitfields, not simple integers reporting the height of the slope, as the current `weg_info.h` assumes. The bridge version is returning a `uint8 weg_hang` that might be doing its own thing. This starts to get complicated depending on which version of the function is being called. Standard DOES have a `slope_t::type weg_hang` for bridges, so this is starting to look like it might be a merge error in Extended.... Standard made the change in ceeac's [Commit a9f9cff
+](https://github.com/simutrans/simutrans/commit/a9f9cff7dc65eeff6e82b164dfa8ac426c74b19f), which is SVN revision 10399, which is **not** listed in cherry-picked-commits.]
 
 Let's follow the white rabbit to `get_grund_hang()` at `boden\grund.h:L432`:
 
@@ -460,7 +461,7 @@ We then follow that to
 	slope_t::type slope;
 ```
 
-Let's stop and consider this. `gr->get_weg_hang()` is ultimately going to return us this variable `slope`, which of the type `slope_t::type`, which is really a sint8, but which always seems to be manipulated using the various enum values and is probably a bitfield or something very similar to one. I am more and more convinced that the `hang == 1` method used in ~L89 of `weginfo.cc` is based on the assumption that `get_weg_hang()` returns an integer value for the slope height, when actually it's returning a bitfield value.
+Let's stop and consider this. `gr->get_weg_hang()` is ultimately going to return us this variable `slope`, which of the type `slope_t::type`, which is really a sint8, but which always seems to be manipulated using the various enum values and is probably a bitfield or something very similar to one. I am more and more convinced that the `hang == 1` method used in ~L89 of `weginfo.cc` is based on the assumption that `get_weg_hang()` returns an integer value for the slope height, when actually it's returning a bitfield value. [EDIT 19/4: It certainly returns a bitfield for the case of `gr` that I need here, but
 
 ##### Something we can use?
 
@@ -748,3 +749,5 @@ The new issues are:
 5. Test 10 shows that underground locks do not always show speed restriction warnings, because the speed restrictions are not always applied. That is beyond the scope of this bug.
 
 6. Test 9 shows that if a slope speed restriction does apply in a tunnel, then the tunnel warning message shows even though the tunnel is not the limiting factor. Part of the difficulty here is that I don't know what ways are permissible in which tunnels. I think fixing this may also be beyond the scope of this bug until that is clarified. But it's also a fundamental flaw of the approach that I have taken.
+
+7. `weg_info.cc:LL91,101` are still using `hang == 1` etc. Is that a factor?
