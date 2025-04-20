@@ -6,6 +6,7 @@
 * [[Debugging fix|Notes-on-rapids-warning-text-bug#debugging-fix]]
   * [[Analysis of built-up areas check|Notes-on-rapids-warning-text-bug#analysis-of-built-up-areas-check]]
 * [[Release Candidate 1|Notes-on-rapids-warning-text-bug#release-candidate-1]]
+* [[Release Candidate 2|Notes-on-rapids-warning-text-bug#release-candidate-2]]
 
 # Bug Diagnosis
 
@@ -751,3 +752,50 @@ The new issues are: [ticks indicate fix written]
 6. Test 9 shows that if a slope speed restriction does apply in a tunnel, then the tunnel warning message shows even though the tunnel is not the limiting factor. Part of the difficulty here is that I don't know what ways are permissible in which tunnels. I think fixing this may also be beyond the scope of this bug until that is clarified. But it's also a fundamental flaw of the approach that I have taken.
 
 7. `weg_info.cc:LL91,101` are still using `hang == 1` etc. Is that a factor?
+
+# Release Candidate 2
+
+## Tests
+* SHOW_BBOX no longer enabled
+
+In 2025Map save:
+
+1. (936,730) is a Narrowboat Canal lock. The correct warning text is displayed.
+
+2. (811,966) has Upstream Small River rapids. The correct warning text is displayed.
+
+3. Built-up roads can't be tested on this map.
+
+4. (776,729) is an urban Barge Canal lock. The correct warning text is displayed. There is no built-up area warning, which is correct.
+
+5. (697,943) is a ford over a brook. The correct warning text appears in the road tab. (There are two road tabs, probably because the brook is not a navigable way, but that is outside the scope of this bug).
+
+6. n/a
+
+7. Railway tunnels continue to show the correct message about speed being restricted by the tunnel.
+
+In rapid-test-hilly save:
+
+4. On adopted urban roads, the correct warning text is displayed.
+
+8. (25,99) is an Upstream Medium River on a double-height slope. It displays the correct warning text about a blockage.
+
+9. (22,100,7) is a Large Ship Canal lock in a Barge Tunnel (which should presumably be impossible, but that's a separate bug), going down to the south. Initially it displayed a warning about the slope speed restriction, but at a later point that disappeared. It is also says the speed is restricted by the tunnel, which is incorrect.
+
+9bis.(20,98,7) is a Large Ship Canal lock in a Barge Tunnel(which should presumably be impossible, but that's a separate bug), going down to the west. It does not display any slope warnings.
+
+Surely ONE of 9 and 9bis is incorrect?
+
+10. (31,161,0) is a Barge Canal lock in a Barge Canal Tunnel. It does not display any speed restriction warning because no speed restriction is in place.
+
+### Issues from RC1
+
+1. SHOW_BBOX confirmed fixed.
+
+2. Superfluous warning triangle confirmed fixed.
+
+3. Blocked slope message overflow confirmed fixed.
+
+4. (speed_restricted_by_crossing) message confirmed fixed.
+
+5-7. Speed restrictions in tunnels are confirmed to have significant issues beyond the scope of this bug.
