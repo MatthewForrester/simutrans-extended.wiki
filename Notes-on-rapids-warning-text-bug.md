@@ -736,15 +736,15 @@ In rapid-test-hilly save:
 
 I have resolved all four issues exposed by the 'Debugging Fix' tests above.
 
-The new issues are:
+The new issues are: [ticks indicate fix written]
 
-1. SHOW_BBOX is on.
+1. SHOW_BBOX is on. :white_check_mark:
 
-2. A superfluous space (empty component/table?) and warning triangle are displayed when the if-chain is all false.
+2. A superfluous space (empty component/table?) and warning triangle are displayed when the if-chain is all false. :white_check_mark:
 
-3. Splitting the blocked slope message over two lines doesn't work (see screenshot): the second line just fails to show.
+3. Splitting the blocked slope message over two lines doesn't work (see screenshot): the second line just fails to show. :white_check_mark:
 
-4. The (speed_restricted_by_crossing) text in en.tab is incomplete.
+4. The (speed_restricted_by_crossing) text in en.tab is incomplete. :white_check_mark:
 
 5. Test 10 shows that underground locks do not always show speed restriction warnings, because the speed restrictions are not always applied. That is beyond the scope of this bug.
 
