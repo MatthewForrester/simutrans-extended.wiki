@@ -16,7 +16,10 @@
 * Basically let's follow the model of the existing autosave call as closely as possible.
 * But keep monthly and submonthly autosaves separate using separate names, as the latter are highly likely to be buggy.
 
-### 4. Find all the things that are tidied up before autosaving
+### 4. Find all the things that are tidied up before auto?/manually? saving
+* Actually, we can save manually at any time (though presumably *between* ticks, not in them???).
+* So whatever tidying up is done for manual saves could also be replicated for this.
+* Start by looking at everything that calls `save()`
 
 ### 5. Add new (negative?) values to autosaving setting and store them
 * Need to learn how to save settings in `settings.xml`, savegames, etc.
