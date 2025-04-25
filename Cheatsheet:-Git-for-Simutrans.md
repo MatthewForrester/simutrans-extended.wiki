@@ -32,6 +32,15 @@ git fetch --all
 git checkout --track <THEIR-REPO>/<THEIR-BRANCH>
 ```
 
+#### Follow a new remote pull request as a local branch
+```bash
+git fetch --all
+git fetch <REMOTE> pull/<PR-NUMBER>/head:<MY-NEW-BRANCH>
+git checkout <MY-NEW-BRANCH>
+```
+
+In my set-up, pull requests to jamespetts/simutrans-extended will need <REMOTE> set as `upstream`.
+
 #### Push a local branch for the first time
 ```bash
 git push -u origin <MY-BRANCH>
