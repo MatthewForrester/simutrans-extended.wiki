@@ -301,8 +301,11 @@ Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name
 * Remove PPAs (see above), especially any Mesa PPA on Desktop
 * Repeat steps above to reconfigure packages after removing PPAs
 * Have you backed up everything?
+* In Kubuntu, check with `dpkg -l` that `ubuntu-release-upgrader-qt` is installed.
+* Check in `/etc/update-manager/release-upgrades` that `Prompt=lts` for LTS upgrade path
 * If SSHing into a server, open the firewall for port 1022 using `ufw`
 * `sudo do-release-upgrade`
+  - On Kubuntu, recommended to use `-m desktop` to ensure upgrade to Desktop
   - If that fails because the package is missing, `sudo apt install update-manager-core`
   - If that fails because this version isn't available yet (e.g. LTS has not yet reached .1), then `sudo do-release-upgrade -d`
 * Answer questions and resolve conflicts (allow at least half an hour)
