@@ -185,11 +185,18 @@ Currently accurate for list.extended.simutrans.org and Simutrans default port, b
 
 `echo "I'm about to restart" |wall`
 
-#### Check whether a package is installed
+#### Check whether a package is installed (repositories/PPAs)
 
 `apt list <PACKAGENAME> --installed`
 
  The response `Listing... done` means that it is NOT installed. Any installations will be listed below that.
+
+#### Check whether a package is installed and by what (repositories, PPAs, Flatpaks, Snaps)
+
+Replace <app-name> is the following line the with package name(s):
+`( echo -e "\033[1m\033[4m\033[34mSnap packages:\033[0m"; snap list | grep -v Name | awk '{print "  "$1}'; echo ""; echo -e "\033[1m\033[4m\033[34mFlatpak packages:\033[0m"; flatpak list | grep -v Application | awk '{print "  "$1}'; echo ""; echo -e "\033[1m\033[4m\033[34mNative packages:\033[0m"; dpkg -l | grep -v "^ii" | grep -v "^rc" | awk '{print "  "$2}' ) | grep -i --color=always <app-name> || echo -e "\033[1m\033[31mNo results found.\033[0m"`
+
+[Source](https://askubuntu.com/a/1459493/1007001)
 
 #### List all installed packages
 
