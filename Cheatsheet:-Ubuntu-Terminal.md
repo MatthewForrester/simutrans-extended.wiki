@@ -175,6 +175,12 @@ Currently accurate for list.extended.simutrans.org and Simutrans default port, b
 
 ### Packages, PPAs, and Repositories
 
+#### Add a PPA
+
+`sudo add-apt-repository ppa:<owner>/<package>`
+
+Remember that ***anything uploaded by the PPA owner has root access to the system***.
+
 #### Check the status of Unattended Upgrades
 
 `sudo systemctl status unattended-upgrades.service`
