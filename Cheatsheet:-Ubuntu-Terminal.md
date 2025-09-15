@@ -238,6 +238,10 @@ In a hurry, `apt-cache policy` without parameters will produce a badly-formatted
 
 `apt-rdepends -p <PACKAGENAME>`
 
+#### List other packages which are dependent on this one ("reverse dependencies")
+
+`apt-rdepends -p -r <PACKAGENAME>`
+
 #### List the repos/PPAs from which packages were installed
 
 [Use this script](Script-for-finding-package-origins)
