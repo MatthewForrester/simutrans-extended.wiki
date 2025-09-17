@@ -299,7 +299,9 @@ This only works for PPAs (and repos?) that are still listed in the system. If yo
 * `sudo apt install ppa-purge`
 * `sudo ppa-purge ppa:kisak/kisak-mesa`
 
-Note: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name> to work safely. For example, Linux Mint 20 is based on Ubuntu Focal, so that would make it: `sudo ppa-purge -d focal ppa:kisak/kisak-mesa`. But I don't think this would apply to Kubuntu.
+Note 1: Using ppa-purge with Ubuntu derivatives needs to include -d <based_on_name> to work safely. For example, Linux Mint 20 is based on Ubuntu Focal, so that would make it: `sudo ppa-purge -d focal ppa:kisak/kisak-mesa`. But I don't think this would apply to Kubuntu.
+
+Note 2: Ubuntu has moved to a new format for registering APT repositories from 24.04 LTS Noble Numbat. It uses `.sources` files instead of `.list` files. There are suggestions that this will mean `ppa-purge` will stop working on ~24.04 onwards. BTW external repos (e.g. Syncthing) still seem to use `.list` and of course `ppa-purge` can't remove them anyway.
 
 #### Upgrading to a new Ubuntu version
 * Back up all my data and configs!!!
