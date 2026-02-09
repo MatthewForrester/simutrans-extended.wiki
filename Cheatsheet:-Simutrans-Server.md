@@ -1,3 +1,7 @@
+### Compile makeobject
+
+```make makeobj-extended -j4```
+
 ### *make* has a fatal error because it lacks dependencies
 
 See step 4 of [my compilation guide](https://forum.simutrans.com/index.php/topic,19477.0.html)
