@@ -36,6 +36,13 @@ NB: This is single-threaded.
 
 ```find ./ -type f -name  "*.txt" -exec grep 'example' {} \;```
 
+
+#### Find the 5 most recently modified files in the current directory, recursively 
+
+```find . -type f -printf '%T@ %p\n' | sort -k1,1nr | head -5```
+
+([source](https://askubuntu.com/a/684241)
+
 ****
 ### ImageMagick
 
