@@ -5,7 +5,9 @@
 void stadt_t::bewerte_res_com_ind(const koord pos, int &ind_score, int &com_score, int &res_score)
 ```
 
-This function is called by both `build_city_building()` and `renovate_city_building()`. In the late case, the score parameters are calculated from the city's homeless & unemployed based on the bev/arb/won system.
+This function is called by both `build_city_building()` and `renovate_city_building()`.
+
+It will adjust variables which are passed to it by reference (I think that's the right jargon). So ind_score isn't a number which is passed in here, it's a variable in the calling function that will be updated by the results of these calculations.
 
 ```c++
 {
@@ -94,3 +96,4 @@ At this point, we have had a look around the neighbourhood and decided whether i
 ```c++
 }
 ```
+When we return to the calling function, the variables whose references it passed in will be updated accordingly.
