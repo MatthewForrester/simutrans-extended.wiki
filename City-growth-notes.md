@@ -41,7 +41,14 @@ The check will presumably pass if it's a building and fail otherwise.
 ```c++
 					t = gb->get_tile()->get_desc()->get_type();
 ```
-Having this building, we get its tile, and then the description of the building, and then the "type" of building. This is not a programmatic type, but something else. The declaration unhelpfully notes "see gebaeude_t and hausbauer for the different types". 
+Having this building, we get its tile, and then the description of the building, and then the "type" of building from `get_type()`. This is not a programmatic type, but something else. The declaration unhelpfully notes "see gebaeude_t and hausbauer for the different types".
+* All we know it returns a `building_desc_t::btype`. * `btype` is an enum declared at `descriptor/building_desc.h:L121` and only has buildings. city_res = 37, city_com = 38, and city_ind = 39 look promising.
+* `gebaeude.h:L155` overloads the constructor of `type`. 
+** Sometimes the constructor only knows `obj_t::typ`, which covers things from clouds to depots to schedule markers, and this seems wrong here.
+** Sometimes the constructor knows also the player, co-ords, and a pointer to the `building_tile_desc_t`.
+** TBH I think the comment is a red herring and ``building_tile_desc_t::btype`` is what we're dealing with.
+
+So `t` is the `btype` which is residential/commercial/industrial.
 ```c++
 				}
 			}
@@ -54,11 +61,26 @@ Having this building, we get its tile, and then the description of the building,
 				default: ;
 			}
 ```
+And that's confirmed here. This switch assigns a score to `i` depending on the type of the building on the candidate tile.
 ```c++
 			if (i >= 0) {
 				ind_score += ind_neighbour_score[i];
 				com_score += com_neighbour_score[i];
 				res_score += res_neighbour_score[i];
+```
+This is complicated!
+The RCI_neighbour_score variables must be arrays. They are in simcity.cc at ~L364 as follows:
+```c++
+static sint16 ind_neighbour_score[] = { -8, 0,  8 };
+static sint16 com_neighbour_score[] = {  1, 8,  1 };
+static sint16 res_neighbour_score[] = {  8, 0, -8 };
+```
+
+If the candidate tile is not an RCI citybuilding, then the if-checks fails, and all the RCI_score values are unchanged.
+If the candidate tile is residential, we pass the check, and take the leftmost 'column' of the arrays, so `ind_score` 'increases' by -8, `com_score` increases by 1, and `res_score` increases by 8.
+If the candidate tile is commercial, we pass the check, and take the middle 'column' of the arrays, so `ind_score` is unchanged, `com_score` increases by 8, and `res_score` increases by 1.
+If the candidate tile is industrial, we pass the check, and take the rightmost 'column' of the arrays, so `ind_score` increases by 8, `com_score` is unchanged, and `res_score` 'increases' by -8.
+```c++
 			}
 		}
 	}
