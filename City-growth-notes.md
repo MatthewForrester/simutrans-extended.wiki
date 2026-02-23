@@ -17,7 +17,7 @@ That is the co-ordinates of the tile where we are thinking of building (let's ca
 	com_score = com_start_score;
 	res_score = res_start_score;
 ```
-The scores are initialized using the RCI_start_score variables. By default these are set in simcity.cc as 0 for ind, -10 for com, and 0 for res. However, they are stored in savegames, and apparently also in simuconf.tab files (as "ind_start_score" etc.).
+The scores are initialized using the RCI_start_score variables. By default these are set in simcity.cc as 0 for ind, -10 for com, and 0 for res. However, they are stored in savegames, and apparently also in simuconf.tab files (as "ind_start_score" etc.). Neither the official Extended config nor pak128.ex-Britain change them.
 
 ```c++
 	for (k.y = pos.y - 2; k.y <= pos.y + 2; k.y++) {
@@ -79,7 +79,7 @@ static sint16 com_neighbour_score[] = {  1, 8,  1 };
 static sint16 res_neighbour_score[] = {  8, 0, -8 };
 ```
 
-But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames.
+But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames. Neither the official Extended config nor pak128.ex-Britain change them, so we can expect the default value to be used.
 
 If the candidate tile is not an RCI citybuilding, then the if-checks fails, and all the RCI_score values are unchanged.
 If the candidate tile is residential, we pass the check, and take the leftmost 'column' of the matrix, so `ind_score` 'increases' by -8, `com_score` increases by 1, and `res_score` increases by 8.
@@ -89,5 +89,8 @@ If the candidate tile is industrial, we pass the check, and take the rightmost '
 			}
 		}
 	}
+```
+At this point, we have had a look around the neighbourhood and decided whether it's mostly R, C or I and the appropriate score will be highest.
+```c++
 }
 ```
