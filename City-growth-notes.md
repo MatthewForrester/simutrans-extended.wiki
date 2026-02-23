@@ -16,7 +16,10 @@ That is the co-ordinates of the tile where we are thinking of building (let's ca
 	ind_score = ind_start_score;
 	com_score = com_start_score;
 	res_score = res_start_score;
+```
+The scores are initialized using the RCI_start_score variables. By default these are set in simcity.cc as 0 for ind, -10 for com, and 0 for res. However, they are stored in savegames, and apparently also in simuconf.tab files (as "ind_start_score" etc.).
 
+```c++
 	for (k.y = pos.y - 2; k.y <= pos.y + 2; k.y++) {
 		for (k.x = pos.x - 2; k.x <= pos.x + 2; k.x++) {
 ```
@@ -69,17 +72,19 @@ And that's confirmed here. This switch assigns a score to `i` depending on the t
 				res_score += res_neighbour_score[i];
 ```
 This is complicated!
-The RCI_neighbour_score variables must be arrays. They are in simcity.cc at ~L364 as follows:
+The RCI_neighbour_score variables must be arrays. The default values are in simcity.cc at ~L364 as follows:
 ```c++
 static sint16 ind_neighbour_score[] = { -8, 0,  8 };
 static sint16 com_neighbour_score[] = {  1, 8,  1 };
 static sint16 res_neighbour_score[] = {  8, 0, -8 };
 ```
 
+But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames.
+
 If the candidate tile is not an RCI citybuilding, then the if-checks fails, and all the RCI_score values are unchanged.
-If the candidate tile is residential, we pass the check, and take the leftmost 'column' of the arrays, so `ind_score` 'increases' by -8, `com_score` increases by 1, and `res_score` increases by 8.
-If the candidate tile is commercial, we pass the check, and take the middle 'column' of the arrays, so `ind_score` is unchanged, `com_score` increases by 8, and `res_score` increases by 1.
-If the candidate tile is industrial, we pass the check, and take the rightmost 'column' of the arrays, so `ind_score` increases by 8, `com_score` is unchanged, and `res_score` 'increases' by -8.
+If the candidate tile is residential, we pass the check, and take the leftmost 'column' of the matrix, so `ind_score` 'increases' by -8, `com_score` increases by 1, and `res_score` increases by 8.
+If the candidate tile is commercial, we pass the check, and take the middle 'column' of the matrix, so `ind_score` is unchanged, `com_score` increases by 8, and `res_score` increases by 1.
+If the candidate tile is industrial, we pass the check, and take the rightmost 'column' of the matrix, so `ind_score` increases by 8, `com_score` is unchanged, and `res_score` 'increases' by -8.
 ```c++
 			}
 		}
