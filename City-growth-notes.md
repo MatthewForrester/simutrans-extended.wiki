@@ -84,15 +84,20 @@ static sint16 res_neighbour_score[] = {  8, 0, -8 };
 But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames. Neither the official Extended config nor pak128.ex-Britain change them, so we can expect the default value to be used.
 
 If the candidate tile is not an RCI citybuilding, then the if-checks fails, and all the RCI_score values are unchanged.
+
 If the candidate tile is residential, we pass the check, and take the leftmost 'column' of the matrix, so `ind_score` 'increases' by -8, `com_score` increases by 1, and `res_score` increases by 8.
+
 If the candidate tile is commercial, we pass the check, and take the middle 'column' of the matrix, so `ind_score` is unchanged, `com_score` increases by 8, and `res_score` increases by 1.
+
 If the candidate tile is industrial, we pass the check, and take the rightmost 'column' of the matrix, so `ind_score` increases by 8, `com_score` is unchanged, and `res_score` 'increases' by -8.
+
 ```c++
 			}
 		}
 	}
 ```
-At this point, we have had a look around the neighbourhood and decided whether it's mostly R, C or I and the appropriate score will be highest.
+At this point, we have had a look around the neighbourhood and decided whether it's mostly R, C or I and the appropriate score will be highest. E.g. at default values if all 25 tiles were residential, we'd have `ind_score` -200, `com_score` 15 (because of the starting score), and `res_score` 200. So the limit of these numbers is ±200. If 25 tiles were commercial, we'd have `ind_score` 0, `com_score` 190, and `res_score` 25.
+
 ```c++
 }
 ```
