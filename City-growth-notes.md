@@ -103,3 +103,34 @@ At this point, we have had a look around the neighbourhood and decided whether i
 }
 ```
 When we return to the calling function, the variables whose references it passed in will be updated accordingly.
+
+-----
+
+## stadt_t::build_city_building()
+
+We are interested in the parts just before, and after, `bewerte_res_com_ind()` has returned.
+
+```c++
+	int employment_wanted  = get_unemployed() / 4;
+	int housing_wanted = get_homeless();
+```
+These values are freshly generated from the bev/won/arb system. According to `gui_city_stats_t::update_table():L215ff.`, the debug UI shows the values returned by those two functions. In my test game's city of Redington, the UI showed about -1500 (checked: -1633) from `get_homeless()` and about 700 (checked: 727) from `get_unemployed()`, so `employment_wanted` will be about 175. 
+
+```c++
+	const int sum_industrial   = industrial_suitability  + ( relocation ? relocated_adjusted_jobs : employment_wanted );
+	const int sum_commercial = commercial_suitability  + ( relocation ? relocated_adjusted_jobs : employment_wanted );
+	const int sum_residential   = residential_suitability + ( relocation ? relocated_adjusted_population : housing_wanted);
+```
+* The existing code marries the results from `bewerte...` and bev/won/arb. 
+* In the code before my patch:
+  * Values for an empty neighbourhood would be R (0 + -1500) = -1500, C (0 + 175) = 175, I (0 + 175) = 175. 
+  * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles would be R (120 + -1500) = -1380, C (15 + 175) = 190, I (-120 + 175) = 55.
+* In the code after my patch, when I tested pruning Redlington by removing an industrial building, `relocated_adjusted_population` started at 0 and spiralled rapidly downwards to -372 as housebuilding boomed, while `relocated_adjusted_jobs` was doggedly stuck at 6. So
+  * Values for an empty neighbourhood should have started at R (0 + 0) = 0, C (0 + 6) = 6, I (0 + 6) = 6. 
+  * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles should be R (120 + 0) = 120, C (15 + 6) = 22, I (-120 + 6) = -114.
+* But the results from my logging of Redlington are typically as follows:
+  * In Redington, at (241,85), the desirability sums are R 1300, C -119, I -113
+  * In Redington, at (239,82), the desirability sums are R 1187, C -119, I -101
+  * In Redington, at (229,83), the desirability sums are R 926, C -119, I -89
+
+Those numbers look like the existing code with the signs reversed, not at all the numbers I'd expect to see from my code... But it seems more likely that I've somehow misunderstood the numbers coming out of `bewerte....`.
