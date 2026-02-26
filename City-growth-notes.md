@@ -82,7 +82,7 @@ static sint16 com_neighbour_score[] = {  1, 8,  1 };
 static sint16 res_neighbour_score[] = {  8, 0, -8 };
 ```
 
-But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames. Neither the official Extended config nor pak128.ex-Britain change them, so we can expect the default value to be used.
+But they can be altered in simuconf.tab as "ind_near_res" (for the top-left cell in the matrix above), etc., and might be saved in savegames. Neither the official Extended config nor pak128.Britain-Ex change them, so we can expect the default value to be used.
 
 If the candidate tile is not an RCI citybuilding, then the if-checks fails, and all the RCI_score values are unchanged.
 
