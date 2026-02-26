@@ -47,7 +47,8 @@ The check will presumably pass if it's a building and fail otherwise.
 					t = gb->get_tile()->get_desc()->get_type();
 ```
 Having this building, we get its tile, and then the description of the building, and then the "type" of building from `get_type()`. This is not a programmatic type, but something else. The declaration unhelpfully notes "see gebaeude_t and hausbauer for the different types".
-* All we know it returns a `building_desc_t::btype`. * `btype` is an enum declared at `descriptor/building_desc.h:L121` and only has buildings. city_res = 37, city_com = 38, and city_ind = 39 look promising.
+* All we know it returns a `building_desc_t::btype`. 
+* `btype` is an enum declared at `descriptor/building_desc.h:L121` and only has buildings. city_res = 37, city_com = 38, and city_ind = 39 look promising.
 * `gebaeude.h:L155` overloads the constructor of `type`. 
 ** Sometimes the constructor only knows `obj_t::typ`, which covers things from clouds to depots to schedule markers, and this seems wrong here.
 ** Sometimes the constructor knows also the player, co-ords, and a pointer to the `building_tile_desc_t`.
