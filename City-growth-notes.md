@@ -193,14 +193,20 @@ See the analysis below. This is based on world pop, commuting chance and an adju
 	const sint64 res_needs_factor = (world_jobs * 100l) - (monthly_job_demand_global * 110l);
 ```
 So on the test map, `res_needs_factor` = (33,294 * 100 = 3,329,400) - (153 * 110 = 16830) = 3,312,570. That's safely positive.
-But why this is a measure of residential needs is as clear as mud to me. 
+But why this is a measure of residential needs is as clear as mud to me, but this is all UI code so it may be that the explanation is in comments to the actual calculations or that this is a mathematical transformation of those calculations.
 ```c++
 	lb_worker_shortage.buf().append(res_needs_factor,0);
 	lb_worker_shortage.set_color(res_needs_factor<0? COL_DANGER:SYSCOL_TEXT);
 	lb_worker_shortage.set_tooltip("This should not be a negative!");
 	lb_worker_shortage.update();
-
+```
+Confirmation that this is what's displayed in the City List label.
+```c++
 	const sint64 job_needs_factor = (monthly_job_demand_global * 100l) - (world_jobs * 110l);
+```
+This is roughly but not quite the reverse of the above.
+So on our test map, `job_needs_factor` = (153 * 100 = 15,300) - (33,294 * 110 = 3662340) = -3,647,040. Just as the previous number was safely positive, this one is safely negative.
+```c++
 	lb_job_shortage.buf().append(job_needs_factor,0);
 	lb_job_shortage.update();
 
@@ -208,6 +214,7 @@ But why this is a measure of residential needs is as clear as mud to me.
 
 }
 ```
+And confirmation that this is what the label shows.
 
 ## sint64 karte_t::calc_monthly_job_demand() const
 ```c++
