@@ -194,6 +194,7 @@ See the analysis below. This is based on world pop, commuting chance and an adju
 ```
 So on the test map, `res_needs_factor` = (33,294 * 100 = 3,329,400) - (153 * 110 = 16830) = 3,312,570. That's safely positive.
 But why this is a measure of residential needs is as clear as mud to me, but this is all UI code so it may be that the explanation is in comments to the actual calculations or that this is a mathematical transformation of those calculations.
+But in the test map UI, I actually see 1,650,250. Even allowing for a slight variation since the map is running. There's a mistake in my maths somewhere. The UI figure is quite close to half of what I calculated, but that might be chance..
 ```c++
 	lb_worker_shortage.buf().append(res_needs_factor,0);
 	lb_worker_shortage.set_color(res_needs_factor<0? COL_DANGER:SYSCOL_TEXT);
@@ -206,6 +207,7 @@ Confirmation that this is what's displayed in the City List label.
 ```
 This is roughly but not quite the reverse of the above.
 So on our test map, `job_needs_factor` = (153 * 100 = 15,300) - (33,294 * 110 = 3662340) = -3,647,040. Just as the previous number was safely positive, this one is safely negative.
+o on our test map, `job_needs_factor` = (153 * 100 = 15,300) - (33,294 * 110 = 3662340) = -3,647,040. Just as the previous number was safely positive, this one is safely negative. And again I see a different number (-2,135,840) on the test map UI. 
 ```c++
 	lb_job_shortage.buf().append(job_needs_factor,0);
 	lb_job_shortage.update();
@@ -225,3 +227,5 @@ And confirmation that this is what the label shows.
 ```
 So this is ( total world pop * commuting percentage ) / passenger_trips_per_month_hundredths
 So this is  (test map's 119,000 * pakset's 20% ) = 23.800 / pakset's 156 = 153.
+
+My initial calculations don't match the UI and it's probably because I've got the wrong order of magnitude for one of these.
