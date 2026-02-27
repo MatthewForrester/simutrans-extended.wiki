@@ -125,6 +125,9 @@ These values are freshly generated from the bev/won/arb system. According to `gu
 * In the code before my patch:
   * Values for an empty neighbourhood would be R (0 + -1500) = -1500, C (0 + 175) = 175, I (0 + 175) = 175. 
   * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles would be R (120 + -1500) = -1380, C (15 + 175) = 190, I (-120 + 175) = 55.
+  * Here are desirability sums from various cities in the test map:
+    * 
+    * 
 * In the code after my patch, when I tested pruning Redington by removing an industrial building, `relocated_adjusted_population` started at 0 and spiralled rapidly downwards to -372 as housebuilding boomed, while `relocated_adjusted_jobs` was doggedly stuck at 6. So
   * Values for an empty neighbourhood should have started at R (0 + 0) = 0, C (0 + 6) = 6, I (0 + 6) = 6. 
   * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles should be R (120 + 0) = 120, C (15 + 6) = 22, I (-120 + 6) = -114.
@@ -132,6 +135,7 @@ These values are freshly generated from the bev/won/arb system. According to `gu
   * In Redington, at (241,85), the desirability sums are R 1300, C -119, I -113
   * In Redington, at (239,82), the desirability sums are R 1187, C -119, I -101
   * In Redington, at (229,83), the desirability sums are R 926, C -119, I -89
+*
 
 Those numbers look like the existing code with the signs reversed, not at all the numbers I'd expect to see from my code... But it seems more likely that I've somehow misunderstood the numbers coming out of `bewerte....`.
 
@@ -155,6 +159,43 @@ Those numbers look like the existing code with the signs reversed, not at all th
 	}
 ```
 I lost the calculations along with my Internet connection, but the outcome, confirmed by debug logging, is that on the test map `worker_shortage` is TRUE and `job_shortage` is FALSE, and by significant margins.
+
+We can skip some code about piers which is irrelevant to our purpose and resume with this:
+
+```c++
+if (!worker_shortage && (sum_commercial > sum_industrial  &&  sum_commercial > sum_residential)) {
+```
+This path is taken if there's not a worker shortage. 
+
+```c++
+		h = hausbauer_t::get_commercial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
+		if (h != NULL) {
+			want_to_have = building_desc_t::city_com;
+		}
+	}
+
+	if (!worker_shortage && (h == NULL  &&  sum_industrial > sum_residential  &&  sum_industrial > sum_commercial)) {
+		h = hausbauer_t::get_industrial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
+		if (h != NULL) {
+			want_to_have = building_desc_t::city_ind;
+		}
+	}
+
+	if (h == NULL  &&  ((sum_residential > sum_industrial  &&  sum_residential > sum_commercial) || worker_shortage)) {
+		if (!job_shortage || worker_shortage)
+		{
+			h = hausbauer_t::get_residential(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
+		}
+		if (h != NULL) {
+			want_to_have = building_desc_t::city_res;
+		}
+	}
+
+	if (h == NULL) {
+		// Found no suitable building.  Return!
+		return;
+	}
+```
 
 ---
 ## citylist_frame_t::citylist_frame_t()
