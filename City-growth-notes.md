@@ -182,15 +182,19 @@ Those numbers look like the existing code with the signs reversed, not at all th
 #ifdef DEBUG
 	const sint64 world_jobs = world()->get_finance_history_month(0, karte_t::WORLD_JOBS);
 ```
-`WORLD_JOBS` is the total jobs, calculated from cities' `HIST_JOBS`. 
+`WORLD_JOBS` is the total jobs, calculated from cities' `HIST_JOBS`. Annoyingly it isn't displayed anywhere in the UI, but the test map is small enough that we can manually calculate it as 33,294.
 ```c++
 	const sint64 monthly_job_demand_global = world()->calc_monthly_job_demand();
 ```
-
+See the analysis below. This is based on world pop, commuting chance and an adjustment factor. On the test map it's 153.
 ```c++
 	// If this is negative, the new city will not be able to build a single house to begin with,
 	// so citybuilding will not build anything and the process will be aborted.
 	const sint64 res_needs_factor = (world_jobs * 100l) - (monthly_job_demand_global * 110l);
+```
+So on the test map, `res_needs_factor` = (33,294 * 100 = 3,329,400) - (153 * 110 = 16830) = 3,312,570. That's safely positive.
+But why this is a measure of residential needs is as clear as mud to me. 
+```c++
 	lb_worker_shortage.buf().append(res_needs_factor,0);
 	lb_worker_shortage.set_color(res_needs_factor<0? COL_DANGER:SYSCOL_TEXT);
 	lb_worker_shortage.set_tooltip("This should not be a negative!");
