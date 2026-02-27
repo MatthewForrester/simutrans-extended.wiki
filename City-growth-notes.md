@@ -172,7 +172,7 @@ This path is taken if there's NOT a worker shortage AND `sum_commercial` is high
 ```c++
 		h = hausbauer_t::get_commercial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 ```
-This code sets `h` as a commercial building as long as there's a valid one in the pakset. 
+This code sets `h` as a one-tile commercial building as long as there's a valid one in the pakset. 
 
 (BTW the underlying function `hausbauer_t::get_city_building_from_list()` has an `allow_earlier` parameter, which in this line is set by this function's `new_town` parameter. This would be one trail to follow to understand why Extended no longer has historical buildings on new maps, though it's also possible that they're all getting renovated away.)
 ```c+++
@@ -181,7 +181,7 @@ This code sets `h` as a commercial building as long as there's a valid one in th
 		}
 	}
 ```
-So at this `h` is set as a commercial building, but we've not committed to building it yet.
+So at this `h` is set as a one-tile commercial building (that is, a particular type of COM citybuilding from this pakset, not a `gebaude_t` building object yet), but we've not committed to building it yet.
 
 ```c++
 	if (!worker_shortage && (h == NULL  &&  sum_industrial > sum_residential  &&  sum_industrial > sum_commercial)) {
@@ -195,13 +195,13 @@ This path is taken if there's NOT a worker shortage, we have NOT picked a commer
 		}
 	}
 ```
-So again `h` is provisionally set as an industrial building.
+So again `h` is provisionally set as a one-tile industrial building.
 
 ```c++
 	if (h == NULL  &&  ((sum_residential > sum_industrial  &&  sum_residential > sum_commercial) || worker_shortage)) {
 ```
 
-This path is taken if we have NOT picked a commercial or industrial building already, AND ( EITHER `sum_industrial` is higher than both other sums OR there's a `worker_shortage`). This path was taken in every recent example on the test map, because of the worker shortage.
+This path is taken if we have NOT picked a commercial or industrial building already, AND ( EITHER `sum_industrial` is higher than both other sums OR there's a `worker_shortage`). This path was taken in every recent example on the test map, because the worker shortage prevented either path above being taken.
 
 ```c++
 		if (!job_shortage || worker_shortage)
@@ -209,20 +209,21 @@ This path is taken if we have NOT picked a commercial or industrial building alr
 			h = hausbauer_t::get_residential(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 		}
 ```
-And now we a sub-pat
+And now we a sub-path that's only taken if there's there is a worker shortage or there is NOT a job shortage. There's rather odd coding as I don't see how we can have a job and worker shortage at the same time. If we take this sub=path, then we set `h` as a one-tile  residential building, overriding any previous picks. This path was taken in every recent example on the test map, because of the worker shortage.
 ```c++
 		if (h != NULL) {
 			want_to_have = building_desc_t::city_res;
 		}
 	}
 ```
-And now we
+If we didn't taken the sub-path, and we still don't have a preferred building, then we set `h` as a residential building anyway.
 
 	if (h == NULL) {
 		// Found no suitable building.  Return!
 		return;
 	}
 ```
+Pretty obvious handling of the failure case.
 
 ---
 ## citylist_frame_t::citylist_frame_t()
