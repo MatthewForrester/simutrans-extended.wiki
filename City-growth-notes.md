@@ -154,6 +154,8 @@ Those numbers look like the existing code with the signs reversed, not at all th
 		job_shortage = true;
 	}
 ```
+I lost the calculations along with my Internet connection, but the outcome, confirmed by debug logging, is that on the test map `worker_shortage` is TRUE and `job_shortage` is FALSE, and by significant margins.
+
 ---
 ## citylist_frame_t::citylist_frame_t()
 
