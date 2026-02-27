@@ -125,12 +125,92 @@ These values are freshly generated from the bev/won/arb system. According to `gu
 * In the code before my patch:
   * Values for an empty neighbourhood would be R (0 + -1500) = -1500, C (0 + 175) = 175, I (0 + 175) = 175. 
   * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles would be R (120 + -1500) = -1380, C (15 + 175) = 190, I (-120 + 175) = 55.
-* In the code after my patch, when I tested pruning Redlington by removing an industrial building, `relocated_adjusted_population` started at 0 and spiralled rapidly downwards to -372 as housebuilding boomed, while `relocated_adjusted_jobs` was doggedly stuck at 6. So
+* In the code after my patch, when I tested pruning Redington by removing an industrial building, `relocated_adjusted_population` started at 0 and spiralled rapidly downwards to -372 as housebuilding boomed, while `relocated_adjusted_jobs` was doggedly stuck at 6. So
   * Values for an empty neighbourhood should have started at R (0 + 0) = 0, C (0 + 6) = 6, I (0 + 6) = 6. 
   * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles should be R (120 + 0) = 120, C (15 + 6) = 22, I (-120 + 6) = -114.
-* But the results from my logging of Redlington are typically as follows:
+* But the results from my logging of Redington are typically as follows:
   * In Redington, at (241,85), the desirability sums are R 1300, C -119, I -113
   * In Redington, at (239,82), the desirability sums are R 1187, C -119, I -101
   * In Redington, at (229,83), the desirability sums are R 926, C -119, I -89
 
 Those numbers look like the existing code with the signs reversed, not at all the numbers I'd expect to see from my code... But it seems more likely that I've somehow misunderstood the numbers coming out of `bewerte....`.
+
+```c++
+	// This is a temporary system intended to prevent an imbalance between jobs and population
+	// arising until the completely new town growth algorithm is implemented.
+	const sint64 world_jobs = welt->get_finance_history_month(0, karte_t::WORLD_JOBS);
+```
+
+
+
+```c++
+	const sint64 monthly_job_demand_global = welt->calc_monthly_job_demand();
+	if ((world_jobs * 100l) > (monthly_job_demand_global * 110l))
+	{
+		worker_shortage = true;
+	}
+	else if ((monthly_job_demand_global  * 100l) > (world_jobs * 110l))
+	{
+		job_shortage = true;
+	}
+```
+---
+## citylist_frame_t::citylist_frame_t()
+
+```c++
+#ifdef DEBUG
+	add_table(4,1);
+	{
+		new_component<gui_label_t>("(DBG)wolrd's worker needs factor:");
+		add_component(&lb_worker_shortage);
+		new_component<gui_label_t>("(DBG)job_shortage:");
+		add_component(&lb_job_shortage);
+	}
+	end_table();
+#endif
+```
+
+## citylist_frame_t::update_label()
+{
+	citizens.buf().append(translator::translate("Total inhabitants:"));
+	citizens.buf().append(world()->get_finance_history_month()[0], 0);
+	citizens.update();
+
+	fluctuation_world.set_value(world()->get_finance_history_month(1, karte_t::WORLD_GROWTH));
+	resize(scr_size(0, 0));
+
+#ifdef DEBUG
+	const sint64 world_jobs = world()->get_finance_history_month(0, karte_t::WORLD_JOBS);
+```
+`WORLD_JOBS` is the total jobs, calculated from cities' `HIST_JOBS`. 
+```c++
+	const sint64 monthly_job_demand_global = world()->calc_monthly_job_demand();
+```
+
+```c++
+	// If this is negative, the new city will not be able to build a single house to begin with,
+	// so citybuilding will not build anything and the process will be aborted.
+	const sint64 res_needs_factor = (world_jobs * 100l) - (monthly_job_demand_global * 110l);
+	lb_worker_shortage.buf().append(res_needs_factor,0);
+	lb_worker_shortage.set_color(res_needs_factor<0? COL_DANGER:SYSCOL_TEXT);
+	lb_worker_shortage.set_tooltip("This should not be a negative!");
+	lb_worker_shortage.update();
+
+	const sint64 job_needs_factor = (monthly_job_demand_global * 100l) - (world_jobs * 110l);
+	lb_job_shortage.buf().append(job_needs_factor,0);
+	lb_job_shortage.update();
+
+#endif
+
+}
+```
+
+## sint64 karte_t::calc_monthly_job_demand() const
+```c++
+{
+	sint64 value = (get_finance_history_month(0, karte_t::WORLD_CITIZENS) * get_settings().get_commuting_trip_chance_percent()) / get_settings().get_passenger_trips_per_month_hundredths();
+	return value;
+}
+```
+So this is ( total world pop * commuting percentage ) / passenger_trips_per_month_hundredths
+So this is  (test map's 119,000 * pakset's 20% ) = 23.800 / pakset's 156 = 153.
