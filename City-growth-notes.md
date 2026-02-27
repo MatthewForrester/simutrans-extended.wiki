@@ -218,6 +218,7 @@ And now we a sub-path that's only taken if there's there is a worker shortage or
 ```
 If we didn't taken the sub-path, and we still don't have a preferred building, then we set `h` as a residential building anyway.
 
+```c++
 	if (h == NULL) {
 		// Found no suitable building.  Return!
 		return;
