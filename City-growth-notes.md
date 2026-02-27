@@ -171,6 +171,8 @@ Those numbers look like the existing code with the signs reversed, not at all th
 ```
 
 ## citylist_frame_t::update_label()
+
+```c++
 {
 	citizens.buf().append(translator::translate("Total inhabitants:"));
 	citizens.buf().append(world()->get_finance_history_month()[0], 0);
