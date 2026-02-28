@@ -172,8 +172,9 @@ This path is taken if there's NOT a worker shortage AND `sum_commercial` is high
 ```c++
 		h = hausbauer_t::get_commercial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 ```
-This code sets `h` as a one-tile, level 0 commercial building  (that is, a particular type of COM citybuilding from this pakset, not a `gebaude_t` building object yet), as long as there's a valid one in the pakset, but we've not committed to building it yet.. 
+This code sets `h` as a commercial building  (that is, a particular type of COM citybuilding from this pakset, not a `gebaude_t` building object yet), as long as there's a valid one in the pakset, but we've not committed to building it yet.. 
 
+(The first parameter here, here set at 0, is `level`. Looking at `hausbauer_t::get_city_building_from_list()::L1180ff.`, it seems that the `level` parameter here is a minimum level, so the function will start looking at 0 and then increase the level over loops until it finds one that matches, given the other requirements. I haven't checked, but it raises the possibility that the `size` parameter [set here at `size_single` might work the same way.)
 (BTW the underlying function `hausbauer_t::get_city_building_from_list()` has an `allow_earlier` parameter, which in this line is set by this function's `new_town` parameter. This would be one trail to follow to understand why Extended no longer has historical buildings on new maps, though it's also possible that they're all getting renovated away.)
 ```c+++
 		if (h != NULL) {
@@ -191,7 +192,7 @@ This path is taken if there's NOT a worker shortage, we have NOT picked a commer
 ```c++
 		h = hausbauer_t::get_industrial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 ```
-So again `h` is provisionally set as a one-tile level 0 industrial building if there's one in the pakset...
+So again `h` is provisionally set as an industrial building if there's one in the pakset...
 
 ```c++
 		if (h != NULL) {
@@ -213,7 +214,7 @@ This path is taken if we have NOT picked a commercial or industrial building alr
 			h = hausbauer_t::get_residential(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 		}
 ```
-And now we a sub-path that's only taken if there's there is a worker shortage or there is NOT a job shortage. There's rather odd coding as I don't see how we can have a job and worker shortage at the same time. If we take this sub=path, then we set `h` as a one-tile level 0 residential building, overriding any previous picks. This path was taken in every recent example on the test map, because of the worker shortage.
+And now we a sub-path that's only taken if there's there is a worker shortage or there is NOT a job shortage. There's rather odd coding as I don't see how we can have a job and worker shortage at the same time. If we take this sub=path, then we set `h` as a residential building, overriding any previous picks. This path was taken in every recent example on the test map, because of the worker shortage.
 
 ```c++
 		if (h != NULL) {
