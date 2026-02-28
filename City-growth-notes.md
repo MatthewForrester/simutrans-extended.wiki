@@ -116,6 +116,8 @@ We are interested in the parts just before, and after, `bewerte_res_com_ind()` h
 ```
 These values are freshly generated from the bev/won/arb system. According to `gui_city_stats_t::update_table():L215ff.`, the debug UI shows the values returned by those two functions. In my test game's city of Redington, the UI showed about -1500 (checked: -1633) from `get_homeless()` and about 700 (checked: 727) from `get_unemployed()`, so `employment_wanted` will be about 175. 
 
+### RCI sums
+
 ```c++
 	const int sum_industrial   = industrial_suitability  + ( relocation ? relocated_adjusted_jobs : employment_wanted );
 	const int sum_commercial = commercial_suitability  + ( relocation ? relocated_adjusted_jobs : employment_wanted );
@@ -140,6 +142,8 @@ These values are freshly generated from the bev/won/arb system. According to `gu
 *
 
 Those numbers look like the existing code with the signs reversed, not at all the numbers I'd expect to see from my code... But it seems more likely that I've somehow misunderstood the numbers coming out of `bewerte....`.
+
+### "Temporary" global jobs/pops system
 
 ```c++
 	// This is a temporary system intended to prevent an imbalance between jobs and population
@@ -234,10 +238,44 @@ If we didn't taken the sub-path, and we still don't have a preferred building, t
 
 Pretty obvious handling of the failure case.
 
-### RCI decision flowchart 
-This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential code, but I've already spent a couple of hours on this so let's move on.
+### "Temporary" jobs/pops system flowchart 
+This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential paths, but I've already spent a couple of hours on this so let's move on.
+
+Nope, this is wrong. I've completely misunderstood the `want_to_have` code.
 
 <img max-width="2743" max-height="1455" alt="RCI flowchart 260228" src="https://github.com/user-attachments/assets/cf8f5c8d-3b75-4c52-93a4-6161bf782e5e" />
+
+### Grounds and booking
+
+```c++
+	if (h != NULL) {
+```
+
+If a target building type has been identified, then the function now does some housekeeping to check that the target tile has an access road and foundations, sorting those out if needed, and choosing the best orientation (in terms of cardinal directions).
+
+### `want_to_have`
+
+As the flowchart shows, `want_to_have` (WTH) defaults to ??` building_desc_t::unknown` is only set if a particular type (R/C/I) of building was desirable but a suitable one could not be found in the pakset. 
+
+
+```c++
+		switch(want_to_have) {
+			case building_desc_t::city_res:   won += h->get_level() * 10; break;
+```
+If `want_to_have` is `res`, then we increase `won` (the population "with a residence (wohnung)", as per `simcity.h::stadt_t::L196) by 10 times the level of the new residential building. But as far as I can see, this can never happen. Compare the two lines
+		if (h != NULL) { want_to_have = building_desc_t::city_res; } 
+
+```c++
+			case building_desc_t::city_com:   arb +=  h->get_level() * 20; break;
+			case building_desc_t::city_ind: arb +=  h->get_level() * 20; break;
+			default: break;
+```
+
+
+```c++
+		}
+```
+NB Closing brace is significant
 
 ---
 ## citylist_frame_t::citylist_frame_t()
