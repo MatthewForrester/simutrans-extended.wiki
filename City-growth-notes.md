@@ -179,7 +179,7 @@ This path is taken if there's NOT a worker shortage AND `sum_commercial` is high
 This code sets `h` as a commercial building  (that is, a particular type of COM citybuilding from this pakset, not a `gebaude_t` building object yet), as long as there's a valid one in the pakset, but we've not committed to building it yet.. 
 
 (The first parameter here, here set at 0, is `level`. Looking at `hausbauer_t::get_city_building_from_list()::L1180ff.`, it seems that the `level` parameter here is a minimum level, so the function will start looking at 0 and then increase the level over loops until it finds one that matches, given the other requirements. I haven't checked, but it raises the possibility that the `size` parameter [set here at `size_single` might work the same way.)
-(BTW the underlying function `hausbauer_t::get_city_building_from_list()` has an `allow_earlier` parameter, which in this line is set by this function's `new_town` parameter. This would be one trail to follow to understand why Extended no longer has historical buildings on new maps, though it's also possible that they're all getting renovated away.)
+(BTW the underlying function `hausbauer_t::get_city_building_from_list()` has an `allow_earlier` parameter, which in this line is set by this function's `new_town` parameter. This would be one trail to follow to understand why Extended no longer has historical buildings on new maps, though it's also possible that they're all getting renovated away. Another possibility is in `hausbauer_t::build()::L739`; the current code `gb->add_alter(10000ll);` (where `alter` is German for "older") is related to this, this line seems essentially identical to Standard but might have been moved to a different part of the function).
 ```c+++
 		if (h != NULL) {
 			want_to_have = building_desc_t::city_com;
@@ -235,13 +235,26 @@ This flowchart attempts to summarize the code above. I'm not sure I've covered e
 
 <img max-width="1158" max-height="4017" alt="Jobs-pops flowchart 260228a" src="https://github.com/user-attachments/assets/98a35a3e-959c-4387-b0e0-a3cd32f2e483" />
 
-### Grounds and booking
+### Housekeeping and updating won/arb
 
 ```c++
 	if (h != NULL) {
 ```
 
 If a target building type has been identified, then the function now does some housekeeping to check that the target tile has an access road and foundations, sorting those out if needed, and choosing the best orientation (in terms of cardinal directions).
+
+The next few lines are easy to overlook, but this is where the new building is actually built.
+
+```c++
+		gebaeude_t* gb = hausbauer_t::build(NULL, pos, layout, h);
+```
+
+See below for a full analysis of this function.
+
+```
+		add_gebaeude_to_stadt(gb, false, map_generation, map_generation);
+		reset_city_borders();
+```
 
 ### `want_to_have`
 
@@ -342,6 +355,27 @@ And confirmation that this is what the label shows.
 So this is ( total world pop * commuting percentage ) / passenger_trips_per_month_hundredths
 
 So this is  (test map's 119,086 * pakset's 20 ) = 2381720 / pakset's 156 = 15267.4358974, confirmed by debug logging as 15267.
+
+---
+
+## hausbauer_t::build()
+
+Comment at declaration:
+
+```
+Main function to build all non-traffic buildings, including factories.
+	 * Building size can be larger than 1x1.
+	 * Also the underlying ground will be changed to foundation.
+	 * @param param if building a factory, pointer to the factory,
+	 *              if building a stop, pointer to the halt handle.
+	 *
+	 * @return The first built part of the building. Usually at @p pos, if this
+	 *         building tile is not empty.
+```
+
+The parameters passed from `stadt_t::build_city_building()` in the 'housekeeping' code are `(NULL, pos, layout, h)`. The internal versions are `(player_t* player, koord3d pos, int org_layout, const building_desc_t* desc, void* param)`. My understanding is that "layout" here is about the compass orientation of the building. 
+
+Actually, having scanned the whole function, there's nothing here that's really relevant to city growth. It just does the dirty shovel-work of clearing the tile(s), adjusting the landscape and putting the building on the map.
 
 ---
 
