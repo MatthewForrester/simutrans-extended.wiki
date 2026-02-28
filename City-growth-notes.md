@@ -233,9 +233,7 @@ Pretty obvious handling of the failure case.
 ### "Temporary" jobs/pops system flowchart 
 This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential paths, but I've already spent a couple of hours on this so let's move on.
 
-Nope, this is wrong. I've completely misunderstood the `want_to_have` code.
-
-<img max-width="2743" max-height="1455" alt="RCI flowchart 260228" src="https://github.com/user-attachments/assets/cf8f5c8d-3b75-4c52-93a4-6161bf782e5e" />
+<img max-width="1158" max-height="4017" alt="Jobs-pops flowchart 260228a" src="https://github.com/user-attachments/assets/98a35a3e-959c-4387-b0e0-a3cd32f2e483" />
 
 ### Grounds and booking
 
@@ -247,7 +245,7 @@ If a target building type has been identified, then the function now does some h
 
 ### `want_to_have`
 
-As the flowchart shows, `want_to_have` (WTH) defaults to ??` building_desc_t::unknown` is only set if a particular type (R/C/I) of building was desirable but a suitable one could not be found in the pakset. 
+As the flowchart shows, `want_to_have` (WTH) defaults to ??` building_desc_t::unknown`, and is only set if suitable building of the right  (R/C/I) type was found in the pakset. 
 
 
 ```c++
