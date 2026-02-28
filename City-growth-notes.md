@@ -237,7 +237,7 @@ Pretty obvious handling of the failure case.
 ### RCI decision flowchart 
 This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential code, but I've already spent a couple of hours on this so let's move on.
 
-<img width="686" height="364" alt="RCI flowchart 260228" src="https://github.com/user-attachments/assets/cf8f5c8d-3b75-4c52-93a4-6161bf782e5e" />
+<img max-width="2743" max-height="1455" alt="RCI flowchart 260228" src="https://github.com/user-attachments/assets/cf8f5c8d-3b75-4c52-93a4-6161bf782e5e" />
 
 ---
 ## citylist_frame_t::citylist_frame_t()
