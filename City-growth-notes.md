@@ -311,3 +311,35 @@ So this is ( total world pop * commuting percentage ) / passenger_trips_per_mont
 
 So this is  (test map's 119,086 * pakset's 20 ) = 2381720 / pakset's 156 = 15267.4358974, confirmed by debug logging as 15267.
 
+---
+
+## Draft flowchart of RCI decision
+
+For use on https://www.flowchart.fun/
+
+Is there a worker shortage?
+  NO: Is sum_commercial higher than the other sums?
+    YES: Is there a suitable commercial building in the pakset?
+      YES: h = Level 0 commercial building .color_green
+        PROVISIONAL PICK: (Is sum_industrial higher than the other sums?)
+      NO: want_to_have = city_com .color_blue
+        KEEP LOOKING: (Is sum_industrial higher than the other sums?)
+  NO: Is sum_industrial higher than the other sums?
+    YES: Is there a suitable industrial building in the pakset?
+      YES: h = Level 0 industrial building .color_green
+        PROVISIONAL PICK: (Is sum_residential higher than the other sums?)
+      NO: want_to_have = city_ind .color_blue
+        KEEP LOOKING: (Is sum_residential higher than the other sums?)
+  YES: Is sum_residential higher than the other sums?
+    YES: Is there still a worker shortage?
+      YES: (Is there a suitable residential building in the pakset?)
+      NO: (Is there a job shortage?)
+    YES: Is there a job shortage?
+      NO: Is there a suitable residential building in the pakset?
+        YES: h = Level 0 residential building .color_green
+          FINISHED: Continue with build_city_building() .color_black
+        NO: want_to_have = city_res .color_blue
+      YES: Have we picked \(h\) a building yet?
+        NO: (want_to_have = city_res)
+          FAILED: (Searched failed, function returns)
+    NO: Searched failed, function returns .color_red
