@@ -234,6 +234,10 @@ If we didn't taken the sub-path, and we still don't have a preferred building, t
 
 Pretty obvious handling of the failure case.
 
+This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential code, but I've already spent a couple of hours on this so let's move on.
+
+<img width="2743" height="1455" alt="RCI flowchart 260228" src="https://github.com/user-attachments/assets/cf8f5c8d-3b75-4c52-93a4-6161bf782e5e" />
+
 ---
 ## citylist_frame_t::citylist_frame_t()
 
@@ -241,6 +245,7 @@ Pretty obvious handling of the failure case.
 #ifdef DEBUG
 	add_table(4,1);
 	{
+
 		new_component<gui_label_t>("(DBG)wolrd's worker needs factor:");
 		add_component(&lb_worker_shortage);
 		new_component<gui_label_t>("(DBG)job_shortage:");
