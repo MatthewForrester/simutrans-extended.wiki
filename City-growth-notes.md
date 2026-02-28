@@ -252,20 +252,19 @@ As the flowchart shows, `want_to_have` (WTH) defaults to ??` building_desc_t::un
 		switch(want_to_have) {
 			case building_desc_t::city_res:   won += h->get_level() * 10; break;
 ```
-If `want_to_have` is `res`, then we increase `won` (the population "with a residence (wohnung)", as per `simcity.h::stadt_t::L196) by 10 times the level of the new residential building. But as far as I can see, this can never happen. Compare the two lines
-		if (h != NULL) { want_to_have = building_desc_t::city_res; } 
+If `want_to_have` is `res`, then we increase `won` (the population "with a residence (wohnung)", as per `simcity.h::stadt_t::L196) by 10 times the level of the new residential building.
 
 ```c++
 			case building_desc_t::city_com:   arb +=  h->get_level() * 20; break;
 			case building_desc_t::city_ind: arb +=  h->get_level() * 20; break;
 			default: break;
-```
-
-
-```c++
 		}
 ```
-NB Closing brace is significant
+If `want_to_have` is `com` or `ind`, then we increase `arb (the population "with a job (arbeit)", as per `simcity.h::stadt_t::L195) by 20 times the level of the new commercial or industrial building. If `want_to_have` is still `unknown`, we exit the switch.
+
+```c++
+
+```
 
 ---
 ## citylist_frame_t::citylist_frame_t()
@@ -308,9 +307,8 @@ See the analysis below. This is based on world pop, commuting chance and an adju
 	// so citybuilding will not build anything and the process will be aborted.
 	const sint64 res_needs_factor = (world_jobs * 100l) - (monthly_job_demand_global * 110l);
 ```
-So on the test map, `res_needs_factor` = (33,294 * 100 = 3,329,400) - (15267 * 110 = 1,679,370) = 1,650,030. That's safely positive. And the UI confirms my calculations.
+So on the test map, `res_needs_factor` = (33,294 * 100 = 3,329,400) - (15267 * 110 = 1,679,370) = 1,650,030. That's safely positive. And the UI confirms my calculations. This is the same as the calculations carried out in the "temporary" global jobs/pops system.
 
-But why this is a measure of residential needs is as clear as mud to me, but this is all UI code so it may be that the explanation is in comments to the actual calculations or that this is a mathematical transformation of those calculations.
 ```c++
 	lb_worker_shortage.buf().append(res_needs_factor,0);
 	lb_worker_shortage.set_color(res_needs_factor<0? COL_DANGER:SYSCOL_TEXT);
@@ -354,25 +352,23 @@ For use on https://www.flowchart.fun/
 Is there a worker shortage?
   NO: Is sum_commercial higher than the other sums?
     YES: Is there a suitable commercial building in the pakset?
-      YES: h = Level 0 commercial building .color_green
+      YES: h = Level 0 commercial building want_to_have = city_com .color_green
         PROVISIONAL PICK: (Is sum_industrial higher than the other sums?)
-      NO: want_to_have = city_com .color_blue
-        KEEP LOOKING: (Is sum_industrial higher than the other sums?)
+      NO: (Is sum_industrial higher than the other sums?)
   NO: Is sum_industrial higher than the other sums?
     YES: Is there a suitable industrial building in the pakset?
-      YES: h = Level 0 industrial building .color_green
+      YES: h = Level 0 industrial building  want_to_have = city_ind .color_green
         PROVISIONAL PICK: (Is sum_residential higher than the other sums?)
-      NO: want_to_have = city_ind .color_blue
-        KEEP LOOKING: (Is sum_residential higher than the other sums?)
+      NO: (Is sum_residential higher than the other sums?)
   YES: Is sum_residential higher than the other sums?
     YES: Is there still a worker shortage?
       YES: (Is there a suitable residential building in the pakset?)
       NO: (Is there a job shortage?)
     YES: Is there a job shortage?
       NO: Is there a suitable residential building in the pakset?
-        YES: h = Level 0 residential building .color_green
+        YES: h = Level 0 residential building want_to_have = city_res .color_green
           FINISHED: Continue with build_city_building() .color_black
-        NO: want_to_have = city_res .color_blue
+        NO: (Searched failed, function returns)
       YES: Have we picked \(h\) a building yet?
         NO: (want_to_have = city_res)
           FAILED: (Searched failed, function returns)
