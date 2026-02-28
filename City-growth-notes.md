@@ -186,7 +186,7 @@ This code sets `h` as a commercial building  (that is, a particular type of COM 
 		}
 	}
 ```
-If this sub-path is taken if we couldn't find a suitable commercial building in the pakset, and sets `want_to_have` accordingly. I don't know how this variable is used.
+If we could a suitable commercial building in the pakset, we set `want_to_have` accordingly.
 
 ```c++
 	if (!worker_shortage && (h == NULL  &&  sum_industrial > sum_residential  &&  sum_industrial > sum_commercial)) {
@@ -195,16 +195,12 @@ This path is taken if there's NOT a worker shortage, we have NOT picked a commer
 
 ```c++
 		h = hausbauer_t::get_industrial(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
-```
-So again `h` is provisionally set as an industrial building if there's one in the pakset...
-
-```c++
 		if (h != NULL) {
 			want_to_have = building_desc_t::city_ind;
 		}
 	}
 ```
-...and if not, we `want_to_have` an industrial citybuilding.
+So again `h` is provisionally set as an industrial citybuilding if there's one in the pakset, paired with `want_to_have` being set (or re-set) to industrial.
 
 ```c++
 	if (h == NULL  &&  ((sum_residential > sum_industrial  &&  sum_residential > sum_commercial) || worker_shortage)) {
@@ -217,17 +213,13 @@ This path is taken if we have NOT picked a commercial or industrial building alr
 		{
 			h = hausbauer_t::get_residential(0, size_single, current_month, cl, region, new_town, neighbor_building_clusters,pier_sub_1_mask,pier_sub_2_mask);
 		}
-```
-And now we a sub-path that's only taken if there's there is a worker shortage or there is NOT a job shortage. There's rather odd coding as I don't see how we can have a job and worker shortage at the same time. If we take this sub=path, then we set `h` as a residential building, overriding any previous picks. This path was taken in every recent example on the test map, because of the worker shortage.
-
-```c++
 		if (h != NULL) {
 			want_to_have = building_desc_t::city_res;
 		}
 	}
-```
 
-If we didn't taken the sub-path, and we still don't have a preferred building, then we `want_to_have` a residential building.
+```
+And now we a sub-path that's only taken if there's there is a worker shortage or there is NOT a job shortage. There's rather odd coding as I don't see how we can have a job and worker shortage at the same time. If we take this sub=path, then we set `h` as a residential building and (re)set `want_to_have` as a residential building, overriding any previous picks. This path was taken in every recent example on the test map, because of the worker shortage.
 
 ```c++
 	if (h == NULL) {
