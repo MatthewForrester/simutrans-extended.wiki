@@ -127,7 +127,7 @@ ind_near_ind = 8
 ind_near_com = 0
 ind_near_res = -12
 ```
--
+
 So in this pakset if all 25 tiles were residential (which is of course impossible), we'd have `ind_score` -395, `com_score` -125 (entirely due to the starting score), and `res_score` 1875. If all 25 tiles were commercial, we'd have `ind_score` -95, `com_score` 25 (barely positive), and `res_score` 1250. This helps to explain why pak128.Britain-Ex always has a large map-wide surplus of workers and why in the testing of the relocation branch I only see residential buildings being built. 
 
 
