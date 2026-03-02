@@ -99,7 +99,37 @@ If the candidate tile is industrial, we pass the check, and take the rightmost '
 ```
 At this point, we have had a look around the neighbourhood and decided whether it's mostly R, C or I and the appropriate score will be highest. E.g. at default values if all 25 tiles were residential, we'd have `ind_score` -200, `com_score` 15 (because of the starting score), and `res_score` 200. So the limit of these numbers is ±200. If 25 tiles were commercial, we'd have `ind_score` 0, `com_score` 190, and `res_score` 25.
 
-However, debug logging shows that RES scores in my observation game, running on the relocate-dev branch, are consistently around 1300. The highest score is 1417, and the lowest is 1275, even when the 5x5 is blank tiles without any citybuildings. A suspiciously large number are at exactly multiples of 25 (e.g. 1275, 1300). This might be due to changes in my code or because there's `res_start_score` is being set somewhere and I've missed it. Ah, it's set in cityrules.tab. I wasn't expecting that.
+However, debug logging shows that RES scores in my observation game, running on the relocate-dev branch, are consistently around 1300. The highest score is 1417, and the lowest is 1275, even when the 5x5 is blank tiles without any citybuildings. A suspiciously large number are at exactly multiples of 25 (e.g. 1275, 1300). This might be due to changes in my code or because there's `res_start_score` is being set somewhere and I've missed it. Ah, it's set in cityrules.tab. I wasn't expecting that. 
+
+There's a very interesting [pak128.Britain-Ex commit](https://github.com/jamespetts/simutrans-pak128.britain/commit/eeb5184cd924c32caf369a4747fa448866e5cdb7) explaining that the balance is based on 10-40 industries per city! The settings in that pakset [are currently](https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/config/cityrules.tab#L74C1-L78C67):
+
+```
+#
+# relative affinities for certain building types which can lead to clustering of certain building types
+#
+
+# Note that the below scores are stored as signed 16 bit integers.
+# avoid building next to industry
+res_start_score = 1250
+res_near_ind = -8
+res_near_com = 0
+res_near_res = 25
+
+# everywhere is good, next to com best
+com_start_score = -125
+com_near_ind = 1
+com_near_com = 6
+com_near_res = 0
+
+# next to res means expensive filters and no truck after 10 pm => avoid this ...
+ind_start_score = -95
+ind_near_ind = 8
+ind_near_com = 0
+ind_near_res = -12
+```
+-
+So in this pakset if all 25 tiles were residential (which is of course impossible), we'd have `ind_score` -395, `com_score` -125 (entirely due to the starting score), and `res_score` 1875. If all 25 tiles were commercial, we'd have `ind_score` -95, `com_score` 25 (barely positive), and `res_score` 1250. This helps to explain why pak128.Britain-Ex always has a large map-wide surplus of workers and why in the testing of the relocation branch I only see residential buildings being built. 
+
 
 ```c++
 }
@@ -127,8 +157,10 @@ These values are freshly generated from the bev/won/arb system. According to `gu
 ```
 * The existing code marries the results from `bewerte...` and bev/won/arb. 
 * In the code before my patch:
-  * Values for an empty neighbourhood would be R (0 + -1500) = -1500, C (0 + 175) = 175, I (0 + 175) = 175. 
-  * Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles would be R (120 + -1500) = -1380, C (15 + 175) = 190, I (-120 + 175) = 55.
+  * (Ignore this, I was using default values before I discovered `start_score`s were set in `cityrules.tab`)
+  * ~~Values for an empty neighbourhood would be R (0 + -1500) = -1500, C (0 + 175) = 175, I (0 + 175) = 175.~~
+  * ~~Results from a typical neighbourhood with 3 rows of residential tiles and 2 rows of road tiles would be R (120 + -1500) = -1380, C (15 + 175) = 190, I (-120 + 175) = 55.~~
+  
   * Here are desirability sums from various cities in the test map:
     * R 105, C 179, I 258 (this was on the fourth city growth attempt)
     * R 32, C 202, I 253 (second attempt)
@@ -143,7 +175,7 @@ These values are freshly generated from the bev/won/arb system. According to `gu
   * In Redington, at (229,83), the desirability sums are R 926, C -119, I -89
 *
 
-Those numbers look like the existing code with the signs reversed, not at all the numbers I'd expect to see from my code... But it seems more likely that I've somehow misunderstood the numbers coming out of `bewerte....`.
+
 
 ### "Temporary" global jobs/pops system
 
