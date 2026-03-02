@@ -99,6 +99,8 @@ If the candidate tile is industrial, we pass the check, and take the rightmost '
 ```
 At this point, we have had a look around the neighbourhood and decided whether it's mostly R, C or I and the appropriate score will be highest. E.g. at default values if all 25 tiles were residential, we'd have `ind_score` -200, `com_score` 15 (because of the starting score), and `res_score` 200. So the limit of these numbers is ±200. If 25 tiles were commercial, we'd have `ind_score` 0, `com_score` 190, and `res_score` 25.
 
+However, debug logging shows that RES scores in my observation game, running on the relocate-dev branch, are consistently around 1300. The highest score is 1417, and the lowest is 1275, even when the 5x5 is blank tiles without any citybuildings. A suspiciously large number are at exactly multiples of 25 (e.g. 1275, 1300). This might be due to changes in my code or because there's `res_start_score` is being set somewhere and I've missed it.
+
 ```c++
 }
 ```
