@@ -49,6 +49,18 @@ b. in my branch only, as long as either
   * `relocation` is not set or
   * the city has a positive value for `relocated_adjusted_population`/`_jobs`.
 
+We "try to find a non-player owned building" by initializing a `gebaude_t* building pointer `gb` to one of the city's existing buildings. `pick_any` is used, so I don't think there's any weighting. Let's call this the old building.
+
+Then we "Check if the building is actually one eligible for renovation". 
+* As a preliminary, we initialize `gb_type` as the `btype` (building type) of the old building.
+* We check that it's a RES/COM/IND (RCI) building and if not, `continue` to the next iteration *without increasing the tries count`, so this iteration doesn't count towards the number of times the loop is run.
+* We then "Apply per-type percentage modifiers to renovation_range, larger values for commercial and especially industrial buildings to fall into the radius in which renovation is possible" if the `split_renovation_ranges` setting is enabled. This adjusts `maxdist` by a percentage based on the `cityrules.tab` values. For our pakset these are 
+  * renovation_range_res = 160
+  * renovation_range_com = 100
+  * renovation_range_ind = 200
+  * This means, for example, that any Village industry is eligible for renovation.
+* We then get the building's Manhattan distance from the city's central co-ordinate (`c`) and if it's further than `max_dist`, the we continue *and again this iteration does not count*.
+
 #### Main renovations loop clean-up
 
 
