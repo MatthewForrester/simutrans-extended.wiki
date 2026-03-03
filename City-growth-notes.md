@@ -43,6 +43,11 @@ chance for renovation versus new building (bigger number => less sprawling)
 If we fail this check, then `build()` continues (oddly) with the main renovations loop clean-up section. 
 
 #### Main renovations loop
+The loop will run until 
+a. we have `renovations_count` (1-5) buildings and we have tried less than `renovations_try` (25) times
+b. in my branch only, as long as either
+  * `relocation` is not set or
+  * the city has a positive value for `relocated_adjusted_population`/`_jobs`.
 
 #### Main renovations loop clean-up
 
