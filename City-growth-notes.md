@@ -9,21 +9,7 @@ First it gets Settings (as `s`), to see whether to take a path for the `quick_ci
 ### Renovation 
 After this we begin the renovation section.
 
-We initialize a large number of variables, several of which are based on settings in `city_rules.tab` and `simuconf.tab`:
-* `c` as the `koord` for the centre of the city
-* `maxdist` is the Manhattan distance between the centre of the city and one of the corners of the city limits (the circumradius).
-  * If the optional setting `proportional_renovation_radius` is off, and `maxdist` is larger than the static `renovation_range`, then `maxdist` is reduced to the latter. 
-  * If `proportional_renovation_radius` is turned on, and then `maxdist` is reset as a percentage of the circumradius; the exact percentage varies by whether it's a Village, City or Capital. In pak128.Britain-Ex [the values are 70, 50, 33](https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/config/cityrules.tab#L52).
-* `pop` is the city population. NB this is obtained from `get_city_population()`, which uses `city_history_month[0][HIST_CITIZENS]`, which is calculated using `get_adjusted_population`, not the `bev` measure of population inherited from Standard. 
-* `renovations_count` controls "how many buildings will be renovated in one step". It can be iniitalized in two different ways, depending on `renovation_influence_type`:
-  * Type 1 uses a value set by `renovation_city_size_count` depending on whether this is a Village, City or Capital.
-  * Type 2 can itself be set in two ways depending on whether the `pop` is less than `renovation_count_increase_every` setting. This is used in pak128.Britain-Ex with a value of 3333.
-    * If the `pop` is less than 3333 , then `renovation_count` is 1.
-    * If the `pop` is more than 3333, then there are two paths:
-      * If `renovation count` is (`pop` / 3333) 
-
-### Renovation 
-After this we begin the renovation section.
+### Initialization
 
 We initialize a large number of variables, several of which are based on settings in `city_rules.tab` and `simuconf.tab`:
 * `c` as the `koord` for the centre of the city
@@ -31,12 +17,15 @@ We initialize a large number of variables, several of which are based on setting
   * If the optional setting `proportional_renovation_radius` is off, and `maxdist` is larger than the static `renovation_range`, then `maxdist` is reduced to the latter. 
   * If `proportional_renovation_radius` is turned on, and then `maxdist` is reset as a percentage of the circumradius; the exact percentage varies by whether it's a Village, City or Capital. In pak128.Britain-Ex [the values are 70, 50, 33](https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/config/cityrules.tab#L52).
 * `pop` is the city population. NB this is obtained from `get_city_population()`, which uses `city_history_month[0][HIST_CITIZENS]`, which is calculated using `get_adjusted_population`, not the `bev` measure of population inherited from Standard. 
-* `renovations_count` controls "how many buildings will be renovated in one step". It can be iniitalized in two different ways, depending on `renovation_influence_type`:
+* `renovations_count` controls "how many buildings will be renovated in one step". It can be initialized in two different ways, depending on `renovation_influence_type`:
   * Type 1 uses a value set by `renovation_city_size_count` depending on whether this is a Village, City or Capital.
-  * Type 2 can itself be set in two ways depending on whether the `pop` is less than `renovation_count_increase_every` setting. This is used in pak128.Britain-Ex with a value of 3333.
+  * Type 2 can itself be set in two ways depending on whether the `pop` is less than `renovation_count_increase_every` setting. This is used in pak128.Britain-Ex with a value of 3333, so let's substitute that number.
     * If the `pop` is less than 3333 , then `renovation_count` is 1.
     * If the `pop` is more than 3333, then there are two paths:
-      * If `renovation count` is (`pop` / 3333) 
+      * If (`pop` / 3333) is greater than the magic number 5 (`renovation_count_maximum`), then we use 5. So this applies for cities of 16,666 and higher, which is not a lot in Extended.
+      * If (`pop` / 3333) < 5, then use `renovation_count` is (`pop` / 3333).
+
+## Loop control
 
 ##  stadt_t::bewerte_res_com_ind()
 
