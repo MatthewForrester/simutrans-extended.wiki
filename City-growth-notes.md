@@ -44,7 +44,7 @@ If we fail this check, then `build()` continues (oddly) with the main renovation
 
 #### Main renovations loop
 The loop will run until 
-a. we have `renovations_count` (1-5) buildings and we have tried less than `renovations_try` (25) times
+a. we have `renovations_count` (1-5) buildings and we have tried less than `renovations_try` (25) times. The code uses the postfix increment operator `try_nr++` so a loop is counted at the start, without explicitly incrementing `try_nr` in the body of the loop.
 b. in my branch only, as long as either
   * `relocation` is not set or
   * the city has a positive value for `relocated_adjusted_population`/`_jobs`.
@@ -53,17 +53,15 @@ We "try to find a non-player owned building" by initializing a `gebaude_t* build
 
 Then we "Check if the building is actually one eligible for renovation". 
 * As a preliminary, we initialize `gb_type` as the `btype` (building type) of the old building.
-* We check that it's a RES/COM/IND (RCI) building and if not, `continue` to the next iteration *without increasing the tries count*, so this iteration doesn't count towards the number of times the loop is run.
+* We check that it's a RES/COM/IND (RCI) building and if not, `continue` to the next iteration. This counts as an iteration because of the postfix increment operator in the `while`-condition.
 * We then "Apply per-type percentage modifiers to renovation_range, larger values for commercial and especially industrial buildings to fall into the radius in which renovation is possible" if the `split_renovation_ranges` setting is enabled. This adjusts `maxdist` by a percentage based on the `cityrules.tab` values. For our pakset these are 
   * renovation_range_res = 160
   * renovation_range_com = 100
   * renovation_range_ind = 200
   * This means, for example, that any Village industry is eligible for renovation.
-* We then get the building's Manhattan distance from the city's central co-ordinate (`c`) and if it's further than `max_dist`, then we `continue` *so again this iteration does not count as a 'try'*.
+* We then get the building's Manhattan distance from the city's central co-ordinate (`c`) and if it's further than `max_dist`, then we `continue` (thereby using up an iteration).
 * Next we "Check how far the building is from the city centre, if renovation_distance_chance is 1 [which it is in our pakset] the further from the centre the smaller the chance of successful renovation". I haven't studied this `distance_rate` mechanic as it's maths and my interests are elsewhere.
 * If the building isn't owned by a player, and it's close enough to the city centre to pass a random check based on `distance_rate`, then we call `renovate_city_building() to process the actual renovation and increment the count of renovated buildings (`was_renovated`). 
-
-We don't increment the try count in each loop. It's only incremented in the condition. Is this a C++ feature I don't know about or a bug?
 
 #### Main renovations loop clean-up
 
