@@ -1,3 +1,13 @@
+## stadt_t::build()
+
+This is the key function controlling city growth. It's called by `step_grow_city()` if city growth conditions are met (those are out of scope for this analysis) and in my relocation branch it's directly called by `step()` if the city has workers or jobs needing to be relocated.
+
+The signature is `void stadt_t::build(bool new_town, bool map_generation)` joined in my branch by `bool relocation`.
+
+First it gets Settings, to see whether to take a path for the `quick_city_growth` algorithm inherited from Standard. We'll skip that as we aren't changing it.
+
+
+
 ##  stadt_t::bewerte_res_com_ind()
 
 ```c++
