@@ -9,7 +9,7 @@ First it gets Settings (as `s`), to see whether to take a path for the `quick_ci
 ### Renovation 
 After this we begin the renovation section.
 
-### Initialization
+#### Initialization
 
 We initialize a large number of variables, several of which are based on settings in `city_rules.tab` and `simuconf.tab`:
 * `c` as the `koord` for the centre of the city
@@ -25,7 +25,27 @@ We initialize a large number of variables, several of which are based on setting
       * If (`pop` / 3333) is greater than the magic number 5 (`renovation_count_maximum`), then we use 5. So this applies for cities of 16,666 and higher, which is not a lot in Extended.
       * If (`pop` / 3333) < 5, then use `renovation_count` is (`pop` / 3333).
 
-## Loop control
+#### Irrelevant iterations
+
+There some code to "Ensure that enough iterations are performed". `renovations_try` is "how many iterations do we want to perform before giving up attempting to renovate buildings". It's 25 in our pakset. If `renovations_count` is higher than `renovations_try`, we then `renovations_try` is increased, but this will never happen in pak128.Britain-Ex, because 5 can never exceed 25. 
+
+#### Main renovations loop prep
+
+Zero-initialize `was_renovated` and `try_nr` and check that the city does have at least one building.
+
+Then perform a very important random check using `renovation_percentage`, which is our pakset is 20. Our `cityrules.tab` explains this is the :
+```
+chance for renovation versus new building (bigger number => less sprawling)
+# Note: the rougher the desired landscape, the lower that this number should be.
+#
+# With low minimum_building_density, must raise renovation_percentage to avoid sprawl
+```
+If we fail this check, then `build()` continues (oddly) with the main renovations loop clean-up section. 
+
+#### Main renovations loop
+
+#### Main renovations loop clean-up
+
 
 ##  stadt_t::bewerte_res_com_ind()
 
