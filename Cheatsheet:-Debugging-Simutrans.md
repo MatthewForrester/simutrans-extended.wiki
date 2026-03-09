@@ -13,6 +13,30 @@ where \<PID\> is the Simutrans process
 gdb -ex=r --args ./simutrans-extended-debug -nomidi -log -debug 5
 ```
 
+#### Jump to a frame, including parameters
+
+e.g. for frame 5
+
+```
+(gdb) f 5
+```
+
+#### Get a frame's variables
+
+```
+(gdb) local variables
+```
+
+#### Print a particular variable
+
+(Not really tested), but if the the frame has variable `count`
+
+```
+(gdb) p count
+```
+
+Do not run `info variables`; it will spend minutes fetching useless variables from system libraries.
+
 # Terminal output
 
 #### Send terminal output to a file
