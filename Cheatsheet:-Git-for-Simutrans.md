@@ -68,7 +68,7 @@ To change the order of commits, switch the command lines in the editor.
 
 To remove a commit (the actual changes, not just the entry in the git log!) from the history, just delete the whole command line, or use the command `drop`.
 
-To squash commits, `pick` the oldest one and then `squash` the more recent ones immediately next to it.
+To squash commits, `reword` the one at the top (in the text editor) and then `fixup` the more recent ones immediately below it.
 
 To cancel the whole operation as though you never started interactively rebasing, run `git rebase --abort`.
 
