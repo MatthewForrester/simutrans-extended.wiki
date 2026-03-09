@@ -51,6 +51,29 @@ git push -u origin <MY-BRANCH>
 git merge <OTHER-BRANCH>
 ```
 
+#### Merge changes from another local branch into this local branch, squashing the commits
+
+
+#### Apply changes to a variety of commits (interactive rebase)
+
+If you want to squash or remove several commits from recent history, then you can do this in a process using a text editor. Start by identifying the <BASE-COMMIT>, i.e. the last commit that are happy with before the sequence that you want to alter, and run.
+
+```bash
+git rebase -i <BASE-COMMIT>
+```
+
+The commits will appear in the in the editor with the oldest at the top (the opposite of the way they appear on the command line). Change the word (let's call it a command) in front of each commit to decide what do to do with it. If you want to write a new commit message for a group of commits, use the command `edit` (I think on the most recent, but the official tutorial has conflicting examples). Exit the editor and Git will process those commits. Run `git commit --amend` to edit the commit message in the text editor, and then use `git rebase --continue` to process any later commits.
+
+To change the order of commits, switch the command lines in the editor. 
+
+To remove a commit (the actual changes, not just the entry in the git log!) from the history, just delete the whole command line, or use the command `drop`.
+
+To squash commits, `pick` the oldest one and then `squash` the more recent ones immediately next to it.
+
+To cancel the whole operation as though you never started interactively rebasing, run `git rebase --abort`.
+
+If something goes very wrong, `git reflog` is a way to recover but beyond the scope of this cheat.
+
 #### Revert last commit
 
 If you want to retain changes in the present working directory, as though you had edited but not committed them:
