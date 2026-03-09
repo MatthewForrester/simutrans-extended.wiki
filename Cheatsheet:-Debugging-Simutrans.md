@@ -24,8 +24,10 @@ e.g. for frame 5
 #### Get a frame's variables
 
 ```
-(gdb) local variables
+(gdb) info local
 ```
+
+Do not run `info variables`; it will spend minutes fetching useless variables from system libraries.
 
 #### Print a particular variable
 
@@ -34,8 +36,6 @@ e.g. for frame 5
 ```
 (gdb) p count
 ```
-
-Do not run `info variables`; it will spend minutes fetching useless variables from system libraries.
 
 # Terminal output
 
