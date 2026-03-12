@@ -77,7 +77,11 @@ This is a `do...while...` loop.
 
 #### Candidates
 
-"Firstly, determine all potential candidate coordinates" by creating a vector, `candidates`, big enough to contain all the city's tiles. Then fill it by `for` loops through all tiles(Y is outer, X is inner), starting at the top left. We exclude any tiles on the map border, either because X is 0, Y, is 0, or because the tile 1 to the southeast fails `is_within_limits()`. (Quick testing suggests that any tile adjacent to the map edge might be excluded?). Since "checks only make sense on empty ground", we get a pointer to the map floor ground via `welt->lookupkartenboden()` and if there's no such pointer or the ground fails `ist_natur()`, we exclude this tile too.
+"Firstly, determine all potential candidate coordinates" by creating a vector, `candidates`, big enough to contain all the city's tiles. Then fill it by `for` loops through all tiles(Y is outer, X is inner), starting at the top left. 
+
+Let's check the maths of this. Let's say out city has `lo`=(10,10) and `ur`=(20,20). Then the number of candidates = (20-10+1=11)*(20-10+1=11)=121. So yes, it's really all tiles, not the just the ones on the edge of the city.
+
+We exclude any tiles on the map border, either because X is 0, Y, is 0, or because the tile 1 to the southeast fails `is_within_limits()`. (Quick testing suggests that any tile adjacent to the map edge might be excluded?). Since "checks only make sense on empty ground", we get a pointer to the map floor ground via `welt->lookupkartenboden()` and if there's no such pointer or the ground fails `ist_natur()`, we exclude this tile too.
 
 #### Inner construction loop
 
@@ -97,9 +101,23 @@ There is then a comment "not good for road => test for house". I think this is m
 
 *Handle failure*
 
-If we couldn't build a road or a citybuilding, then we remove this tile from the list of candidates.
+If we couldn't build a road or a citybuilding, then we remove this tile from the list of candidates and proceed to the next iteration of the inner `while` loop.
 
+#### Enlarge city limits
 
+Neroden then explains: "Oooh.  We tried every candidate location and we couldn't build. Admittedly, this may be because percentage-distribution_weight rules told us not to.) Anyway, if this happened, enlarge the city limits and try again."
+
+We call enlarge_city_borders(). 
+
+If that failed (!could_enlarge), we set `num_enlarge_tries = 0". Neroden explains in his imitable style "Oh boy.  It's not possible to enlarge.  Seriously? I guess we'd better try merging this city into a neighbor (not implemented yet)." I still don't understand this line.
+
+If we succeeded in enlarging the city borders, then we decrement `num_enlarge_tries`.
+
+The outer `do` loop then proceeds to the next iteration, i.e. starting with a new set of `candidates`. 
+
+#### Do...while... condition
+
+The outer do... loop continues `while` `number_enlarge_tries`. So the magic number 4 doesn't seem related to the 4 cardinal directions; it's totally arbitrary.
 
 ### Appendix to build(): Co-ordinates
 
