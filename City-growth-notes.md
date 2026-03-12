@@ -1,3 +1,7 @@
+# stadt_t::enlarge_city_borders()
+
+This is a private function returning a Boolean. Comments ?by Neroden explain "Enlarges city borders (after being unable to build a building, before trying again)" and "Returns false if there are other cities on all four sides".
+
 # stadt_t::build()
 
 This is the key function controlling city growth. It's called by `step_grow_city()` if city growth conditions are met (those are out of scope for this analysis) and in my relocation branch it's directly called by `step()` if the city has workers or jobs needing to be relocated.
