@@ -65,6 +65,35 @@ Then we "Check if the building is actually one eligible for renovation".
 
 #### Main renovations loop clean-up
 
+If a building `was_renovated`, or the Quick City Growth system was used, then we exit the function here.
+
+### Enlargement
+
+We begin by setting `num_enlarge_tries` at the magic number of 4,
+
+#### Main enlargement loop
+
+This is a `do...while...` loop.
+
+#### Candidates
+
+"Firstly, determine all potential candidate coordinates" by creating a vector, `candidates`, big enough to contain all the city's tiles. Then fill it by `for` loops through all tiles(Y is outer, X is inner), starting at the top left. We exclude any tiles on the map border, either because X is 0, Y, is 0, or because the tile 1 to the southeast fails `is_within_limits()`. (Quick testing suggests that any tile adjacent to the map edge might be excluded?). Since "checks only make sense on empty ground", we get a pointer to the map floor ground via `welt->lookupkartenboden()` and if there's no such pointer or the ground fails `ist_natur()`, we exclude this tile too.
+
+#### Inner building loop
+
+Confusingly, this is a `while` loop inside the outer `do...while...` loop.
+
+This inner loop proceeds "until all candidates are exhausted or until we find a suitable location to build road or city building".
+
+We randomly choose one of the tiles from `candidates` using `simrand()`.
+
+Then we all maybe_build_road() to decide whether to build the road.
+
+Then we loop though every tile in the city. 
+
+#### Appendix to build(): Co-ordinates
+
+The corners of cities on the map are unhelpfully called `ur` and `lo`. To get the size, we deduct lo from ur in both dimensions. In Simutrans, the origin is oddly in the northwest of the map, so `ur` must be the southeast corner ("unten rechts"?) and `lo` must be the northwest corner ("Links oben"). Added an explanatory comment to the code.
 
 ##  stadt_t::bewerte_res_com_ind()
 
