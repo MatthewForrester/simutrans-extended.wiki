@@ -27,13 +27,23 @@ Then we call welt->is_within_limits() for the top left and bottom right corners,
 
 ### Test for other cities
 
-We  
-
 And adds: "Now check a row along that side to see if it's safe to expand"
 
+There's a `for` loop which starts by setting the `test` co-ordinate as `test_first`,and continues until `test` == `test_stop`, by adding `test_increment` to `test`, which in the Northwards example moves us through the tiles that we'd expand into.
 
+The pointer `found_city` is created by calling `welt->access(test)->get_city()`.
 
+`planquadrat_t::access()` isn't documented at all, but apparently returns a pointer to a tile (`planquadrat_t`) when passed its co-ordinates. Note that that this is an abstract tile, regardless of Z-height, whether it's land or sea, etc.
 
+`planquadrat_t::get_city()` returns a pointer to the city of a tile, if the tile belong to a city. There is no NULL handling here, so presumably this member variable is set NULL at initialization of appropriate.
+
+If the pointer `found_city` is TRUE AND `found_city` is not the same as this city (which should be impossible anyway?),then we return `false` from this function.
+
+So the cause of overlapping cities shouldn't be here. Testing shows that you can found new cities in existing cities; perhaps that's the problem??
+
+### Move corners and mark tiles
+
+"OK, it's safe to expand in this direction.  Do so." by changing the corners and marking "the tiles as owned by this city" using a for loop that proceeds just like the previous test.
 
 # stadt_t::enlarge_city_borders()
 
