@@ -1,4 +1,4 @@
-## stadt_t::build()
+# stadt_t::build()
 
 This is the key function controlling city growth. It's called by `step_grow_city()` if city growth conditions are met (those are out of scope for this analysis) and in my relocation branch it's directly called by `step()` if the city has workers or jobs needing to be relocated.
 
@@ -75,11 +75,11 @@ We begin by setting `num_enlarge_tries` at the magic number of 4,
 
 This is a `do...while...` loop.
 
-#### Candidates
+##### Candidates
 
 "Firstly, determine all potential candidate coordinates" by creating a vector, `candidates`, big enough to contain all the city's tiles. Then fill it by `for` loops through all tiles(Y is outer, X is inner), starting at the top left. We exclude any tiles on the map border, either because X is 0, Y, is 0, or because the tile 1 to the southeast fails `is_within_limits()`. (Quick testing suggests that any tile adjacent to the map edge might be excluded?). Since "checks only make sense on empty ground", we get a pointer to the map floor ground via `welt->lookupkartenboden()` and if there's no such pointer or the ground fails `ist_natur()`, we exclude this tile too.
 
-#### Inner building loop
+##### Inner construction loop
 
 Confusingly, this is a `while` loop inside the outer `do...while...` loop.
 
@@ -87,9 +87,19 @@ This inner loop proceeds "until all candidates are exhausted or until we find a 
 
 We randomly choose one of the tiles from `candidates` using `simrand()`.
 
-Then we all maybe_build_road() to decide whether to build the road.
+**Build a road if the conditions are right**
 
-Then we loop though every tile in the city. 
+Then we use an if-check call `stadt_t::maybe_build_road()` to decide whether to build the road. Without doing a full analysis, them seems to `check_nearby_runways` to avoid these, and then randomly picks one of the road rules (from `cityrules.tab`?). It then calls `build_road()` and if that succeeds, returns `true`, otherwise `false`. If the road was built, we exit not just the loops but the whole function.
+
+**Build a house if the conditions are right**
+
+There is then a comment "not good for road => test for house". I think this is misleading, and we are actually considering any citybuilding here. So we `check_nearby_runways()` and if that fails, we remove this tile as a candidate. Otherwise we compare this tile to the requirements of the `house_rules` taken from cityrules.tab using `bewerte_hause()` ("evaluate house" i.e. citybuilding) and if we find something suitable, call `build_city_building` and build a citybuilding here. If we succeed, then we exit not just the loops but the whole `build()` function.
+
+**Handle failure**
+
+If we couldn't build a road or a citybuilding, then we remove this tile from the list of candidates.
+
+
 
 #### Appendix to build(): Co-ordinates
 
