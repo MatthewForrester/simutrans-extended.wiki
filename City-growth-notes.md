@@ -39,7 +39,9 @@ The pointer `found_city` is created by calling `welt->access(test)->get_city()`.
 
 If the pointer `found_city` is TRUE AND `found_city` is not the same as this city (which should be impossible anyway?),then we return `false` from this function.
 
-So the cause of overlapping cities shouldn't be here. Testing shows that you can found new cities in existing cities; perhaps that's the problem??
+So the cause of overlapping cities shouldn't be here. Except that testing shows unambiguously that you __can__ expand cities into tiles occupied by existing cities with the public player. Something is not right here.
+
+Testing also shows that you can found new cities in existing cities, which might exacerbate the problem?
 
 ### Move corners and mark tiles
 
