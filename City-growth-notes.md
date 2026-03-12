@@ -8,6 +8,20 @@ I then expanded Winenington and it expanded westwards, not wholly into Tansyth, 
 
 But after many such checks, there's suddenly a change. Looking at the map, I see that Winengington has expanded into meridian 119 and Tansyth has inexplicably expanded south into 115. I wasn't even increasing Tansyth but maybe it did so of its own accord. Somebody checks (118,59), then (119,58). Why are we no longer checking (119,59), which the UI reports as Tansyth? W'ton has expanded into 119. That should be impossible. (118,59) is reported as Tansyth too by both logging and UI. And when W'ton expanded into 119, it didn't test the full range of 119 tiles, i.e. (119, (60, 70, 80....)). Why one earth not??
 
+I wonder if it's in these lines:
+
+```c++
+		if (found_city && found_city != this) {
+			// We'd be expanding into another city.  Don't!
+			return false;
+		}
+```
+
+When we find Tansyth, `found_city` is a pointer, so the first part evaluates TRUE. The `found_city` isn't a pointer to Winenington, so shouldn't be the pointer to it, so this evalates TRUE. TRUE AND TRUE = TRUE so we return FALSE.
+
+I think I'm going to have to check the maths of the switch.....
+
+
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
 Neroden explains:
