@@ -6,10 +6,10 @@ The signature is `void stadt_t::build(bool new_town, bool map_generation)` joine
 
 First it gets Settings (as `s`), to see whether to take a path for the `quick_city_growth` algorithm inherited from Standard. We'll skip that as we aren't changing it.
 
-### Renovation 
+## Renovation 
 After this we begin the renovation section.
 
-#### Initialization
+### Initialization
 
 We initialize a large number of variables, several of which are based on settings in `city_rules.tab` and `simuconf.tab`:
 * `c` as the `koord` for the centre of the city
@@ -25,11 +25,11 @@ We initialize a large number of variables, several of which are based on setting
       * If (`pop` / 3333) is greater than the magic number 5 (`renovation_count_maximum`), then we use 5. So this applies for cities of 16,666 and higher, which is not a lot in Extended.
       * If (`pop` / 3333) < 5, then use `renovation_count` is (`pop` / 3333).
 
-#### Irrelevant iterations
+### Irrelevant iterations
 
 There some code to "Ensure that enough iterations are performed". `renovations_try` is "how many iterations do we want to perform before giving up attempting to renovate buildings". It's 25 in our pakset. If `renovations_count` is higher than `renovations_try`, we then `renovations_try` is increased, but this will never happen in pak128.Britain-Ex, because 5 can never exceed 25. 
 
-#### Main renovations loop prep
+### Main renovations loop prep
 
 Zero-initialize `was_renovated` and `try_nr` and check that the city does have at least one building.
 
@@ -42,7 +42,7 @@ chance for renovation versus new building (bigger number => less sprawling)
 ```
 If we fail this check, then `build()` continues (oddly) with the main renovations loop clean-up section. 
 
-#### Main renovations loop
+### Main renovations loop
 The loop will run until 
 a. we have `renovations_count` (1-5) buildings and we have tried less than `renovations_try` (25) times. The code uses the postfix increment operator `try_nr++` so a loop is counted at the start, without explicitly incrementing `try_nr` in the body of the loop.
 b. in my branch only, as long as either
@@ -63,23 +63,23 @@ Then we "Check if the building is actually one eligible for renovation".
 * Next we "Check how far the building is from the city centre, if renovation_distance_chance is 1 [which it is in our pakset] the further from the centre the smaller the chance of successful renovation". I haven't studied this `distance_rate` mechanic as it's maths and my interests are elsewhere.
 * If the building isn't owned by a player, and it's close enough to the city centre to pass a random check based on `distance_rate`, then we call `renovate_city_building()` to process the actual renovation and increment the count of renovated buildings (`was_renovated`). 
 
-#### Main renovations loop clean-up
+### Main renovations loop clean-up
 
 If a building `was_renovated`, or the Quick City Growth system was used, then we exit the function here.
 
-### Enlargement
+## Enlargement
 
 We begin by setting `num_enlarge_tries` at the magic number of 4,
 
-#### Main enlargement loop
+### Main enlargement loop
 
 This is a `do...while...` loop.
 
-##### Candidates
+#### Candidates
 
 "Firstly, determine all potential candidate coordinates" by creating a vector, `candidates`, big enough to contain all the city's tiles. Then fill it by `for` loops through all tiles(Y is outer, X is inner), starting at the top left. We exclude any tiles on the map border, either because X is 0, Y, is 0, or because the tile 1 to the southeast fails `is_within_limits()`. (Quick testing suggests that any tile adjacent to the map edge might be excluded?). Since "checks only make sense on empty ground", we get a pointer to the map floor ground via `welt->lookupkartenboden()` and if there's no such pointer or the ground fails `ist_natur()`, we exclude this tile too.
 
-##### Inner construction loop
+#### Inner construction loop
 
 Confusingly, this is a `while` loop inside the outer `do...while...` loop.
 
@@ -87,25 +87,25 @@ This inner loop proceeds "until all candidates are exhausted or until we find a 
 
 We randomly choose one of the tiles from `candidates` using `simrand()`.
 
-**Build a road if the conditions are right**
+*Build a road if the conditions are right*
 
 Then we use an if-check call `stadt_t::maybe_build_road()` to decide whether to build the road. Without doing a full analysis, them seems to `check_nearby_runways` to avoid these, and then randomly picks one of the road rules (from `cityrules.tab`?). It then calls `build_road()` and if that succeeds, returns `true`, otherwise `false`. If the road was built, we exit not just the loops but the whole function.
 
-**Build a house if the conditions are right**
+*Build a house if the conditions are right*
 
 There is then a comment "not good for road => test for house". I think this is misleading, and we are actually considering any citybuilding here. So we `check_nearby_runways()` and if that fails, we remove this tile as a candidate. Otherwise we compare this tile to the requirements of the `house_rules` taken from cityrules.tab using `bewerte_hause()` ("evaluate house" i.e. citybuilding) and if we find something suitable, call `build_city_building` and build a citybuilding here. If we succeed, then we exit not just the loops but the whole `build()` function.
 
-**Handle failure**
+*Handle failure*
 
 If we couldn't build a road or a citybuilding, then we remove this tile from the list of candidates.
 
 
 
-#### Appendix to build(): Co-ordinates
+### Appendix to build(): Co-ordinates
 
 The corners of cities on the map are unhelpfully called `ur` and `lo`. To get the size, we deduct lo from ur in both dimensions. In Simutrans, the origin is oddly in the northwest of the map, so `ur` must be the southeast corner ("unten rechts"?) and `lo` must be the northwest corner ("Links oben"). Added an explanatory comment to the code.
 
-##  stadt_t::bewerte_res_com_ind()
+#  stadt_t::bewerte_res_com_ind()
 
 ```c++
 // find out, what building matches best
@@ -245,7 +245,7 @@ When we return to the calling function, the variables whose references it passed
 
 -----
 
-## stadt_t::build_city_building()
+# stadt_t::build_city_building()
 
 We are interested in the parts just before, and after, `bewerte_res_com_ind()` has returned.
 
@@ -255,7 +255,7 @@ We are interested in the parts just before, and after, `bewerte_res_com_ind()` h
 ```
 These values are freshly generated from the bev/won/arb system. According to `gui_city_stats_t::update_table():L215ff.`, the debug UI shows the values returned by those two functions. In my test game's city of Redington, the UI showed about -1500 (checked: -1633) from `get_homeless()` and about 700 (checked: 727) from `get_unemployed()`, so `employment_wanted` will be about 175. 
 
-### RCI sums
+## RCI sums
 
 ```c++
 	const int sum_industrial   = industrial_suitability  + ( relocation ? relocated_adjusted_jobs : employment_wanted );
@@ -284,7 +284,7 @@ These values are freshly generated from the bev/won/arb system. According to `gu
 
 
 
-### "Temporary" global jobs/pops system
+## "Temporary" global jobs/pops system
 
 ```c++
 	// This is a temporary system intended to prevent an imbalance between jobs and population
@@ -371,12 +371,12 @@ And now we a sub-path that's only taken if there's there is a worker shortage or
 
 Pretty obvious handling of the failure case.
 
-### "Temporary" jobs/pops system flowchart 
+## "Temporary" jobs/pops system flowchart 
 This flowchart attempts to summarize the code above. I'm not sure I've covered every possible permutation of the residential paths, but I've already spent a couple of hours on this so let's move on.
 
 <img max-width="1158" max-height="4017" alt="Jobs-pops flowchart 260228a" src="https://github.com/user-attachments/assets/98a35a3e-959c-4387-b0e0-a3cd32f2e483" />
 
-### Housekeeping and updating won/arb
+## Housekeeping and updating won/arb
 
 ```c++
 	if (h != NULL) {
@@ -397,7 +397,7 @@ See below for a full analysis of this function.
 		reset_city_borders();
 ```
 
-### `want_to_have`
+## `want_to_have`
 
 As the flowchart shows, `want_to_have` (WTH) defaults to ??` building_desc_t::unknown`, and is only set if suitable building of the right  (R/C/I) type was found in the pakset. 
 
@@ -421,7 +421,7 @@ If `want_to_have` is `com` or `ind`, then we increase `arb (the population "with
 ```
 
 ---
-## citylist_frame_t::citylist_frame_t()
+# citylist_frame_t::citylist_frame_t()
 
 ```c++
 #ifdef DEBUG
@@ -437,7 +437,7 @@ If `want_to_have` is `com` or `ind`, then we increase `arb (the population "with
 #endif
 ```
 
-## citylist_frame_t::update_label()
+# citylist_frame_t::update_label()
 
 ```c++
 {
@@ -499,7 +499,7 @@ So this is  (test map's 119,086 * pakset's 20 ) = 2381720 / pakset's 156 = 15267
 
 ---
 
-## hausbauer_t::build()
+# hausbauer_t::build()
 
 Comment at declaration:
 
@@ -520,7 +520,7 @@ Actually, having scanned the whole function, there's nothing here that's really 
 
 ---
 
-## Draft flowchart of RCI decision
+# Draft flowchart of RCI decision
 
 For use on https://www.flowchart.fun/
 
