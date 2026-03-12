@@ -1,5 +1,38 @@
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
+Neroden explains:
+ * Expand the city in a particular direction
+ * North, south, east, and west are the only choices
+Return true if it is OK for the city to expand to these borders,
+ * and false if it is not OK
+ * It is not OK if it would overlap another city
+
+Testing shows the intention of that last line is not respected at present.
+
+We declare `koord` variables `new_lo, new_ur, test_first, test_stop, test_increment`. Remember, `lo` is the top left of the city limits and `ur` is the bottom right.
+
+Then a `switch` performs the same set of calculations with the necessary permutations of x and y for each cardinal direction. Let's use `ribi_t::north` as the example.
+
+### E.g. prepare to test northwards
+* The `new_lo` is one Y co-ordinate lower than than the old one.
+* The `new_ur` is unchanged.
+* `test_first` is the actual tile that's `new_lo`.
+* `test_stop` is one tile east of the X co-ordinate of `new_ur`, i.e. the tile one northeast of the previous top *right* corner of the city limits.
+* `test_increment` is one X tile.
+
+If no direction is picked, then we return `false` from the function because "This is not allowed".
+
+### Test for map edge
+Then we call welt->is_within_limits() for the top left and bottom right corners, and if that fails, we return `false`. Neroden helpfully explains: "Expansion would take us outside the map. Note that due to the square nature of the limits, we only need to test opposite corners".
+
+### Test for other cities
+
+We  
+
+And adds: "Now check a row along that side to see if it's safe to expand"
+
+
+
 
 
 # stadt_t::enlarge_city_borders()
