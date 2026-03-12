@@ -61,7 +61,7 @@ Then we "Check if the building is actually one eligible for renovation".
   * This means, for example, that any Village industry is eligible for renovation.
 * We then get the building's Manhattan distance from the city's central co-ordinate (`c`) and if it's further than `max_dist`, then we `continue` (thereby using up an iteration).
 * Next we "Check how far the building is from the city centre, if renovation_distance_chance is 1 [which it is in our pakset] the further from the centre the smaller the chance of successful renovation". I haven't studied this `distance_rate` mechanic as it's maths and my interests are elsewhere.
-* If the building isn't owned by a player, and it's close enough to the city centre to pass a random check based on `distance_rate`, then we call `renovate_city_building() to process the actual renovation and increment the count of renovated buildings (`was_renovated`). 
+* If the building isn't owned by a player, and it's close enough to the city centre to pass a random check based on `distance_rate`, then we call `renovate_city_building()` to process the actual renovation and increment the count of renovated buildings (`was_renovated`). 
 
 #### Main renovations loop clean-up
 
