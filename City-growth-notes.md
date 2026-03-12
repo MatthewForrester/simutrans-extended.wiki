@@ -1,6 +1,22 @@
+# stadt_t::enlarge_city_borders(ribi_t::ribi direction)
+
+
+
 # stadt_t::enlarge_city_borders()
 
-This is a private function returning a Boolean. Comments ?by Neroden explain "Enlarges city borders (after being unable to build a building, before trying again)" and "Returns false if there are other cities on all four sides".
+This is a private function returning a Boolean. Comments by Neroden explain: 
+
+* "Enlarges city borders (after being unable to build a building, before trying again)"
+* "Returns false if there are other cities on all four sides".
+* "Attempts to expand by one tile on one (random) side."
+* "Refuses to expand off the map or into another city."
+* "Returns false in the case of failure to expand."
+
+"First, pick a direction, randomly", by randomly choosing `offset_i` (I think this is between 0 and 4? seems odd) and then using a `for` loop to cycle through them and pick one using modular arithmetic.
+
+Then we call the overloaded function stadt_t::enlarge_city_borders(direction), which has a different signature because it takes a cardinal direction as a parameter.
+
+If that functions succeeds we return `true`, otherwise `false`.
 
 # stadt_t::build()
 
