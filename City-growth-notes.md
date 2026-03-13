@@ -21,6 +21,7 @@ When we find Tansyth, `found_city` is a pointer, so the first part evaluates TRU
 
 I think I'm going to have to check the maths of the switch.....
 
+**Alternatively, is it because this code is never called when a city expands by means of bridges?**
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
