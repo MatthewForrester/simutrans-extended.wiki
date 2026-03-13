@@ -41,9 +41,9 @@ Do not run `info variables`; it will spend minutes fetching useless variables fr
 
 (Use Ctrl+C in the gdb terminal to stop Simutrans after loading pakset, savegame etc.)
 
-`(gdb) break <FUNCTION-NAME>` or `b <FUNCTION-NAME` or `break <FILENAME>:<FUNCTION-NAME>`
+`(gdb) break <FUNCTION-SIGNATURE>` or `b <FUNCTION-SIGNATURE` or `break <FILENAME>:<FUNCTION-NAME>`
 
-NB: If there are multiple functions with the same name but different signatures, use the parameter types (not the parameter names) to distinguish them, e.g. `b enlarge_city()` and then `b enlarge_city(ribi_t::ribi)`.
+NB: In <FUNCTION-SIGNATURE>, use the parameter types (not the parameter names) to distinguish them, e.g. `b enlarge_city(ribi_t::ribi)`. If the type is a pointer, include the *.
 
 #### Set a breakpoint by filenumber and line
 
