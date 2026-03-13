@@ -1,5 +1,6 @@
 # City limits test
 
+## Logging test 26-03-12
 I tested the city limits check using the `CityGrowthObs 22-05` map and logging. I used the public player +100 tool to grow Tansyth and it expanded southwards into Y meridian 61, which was already occupied by Winenington which is entirely to Tansyth's south. The logging showed variations on "Warning: stadt_t::enlarge_city_borders(direction):      Enlarge borders check at (83,0) did not find a city" all the way up to "Warning: stadt_t::enlarge_city_borders(direction):      Enlarge borders check at (193,0) did not find a city". So 83 to 193 are the correct X-co-ordinates, but the Y co-ordinate is 0, which is totally wrong; I don't know whether it comes from NULL or if it's it's because it's (lo.x-1), i.e. Tansyth's northern border happens by chance to be at (x,1).
 
 At this point, Winengington's LO top left corner included tile (120,59), top right was (160,59) on a football field, bottom left was (120,108) and therefore UR bottom right was (160,108).
@@ -22,6 +23,10 @@ When we find Tansyth, `found_city` is a pointer, so the first part evaluates TRU
 I think I'm going to have to check the maths of the switch.....
 
 **Alternatively, is it because this code is never called when a city expands by means of bridges?**
+
+## Debugger test 26-03-13-1700
+
+I have just run a test in gdb with breakpoints set on both versions of enlarge_city_borders() and build_bridge(). They caught a correctly failed northwards expansion by Tansyth. But the UI shows a Tansyth southwards expansion that wasn't caught by the breakpoints!!! Either I somehow botched the test (reset the breakpoints??) or there is another code path that I've not found at all.
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
