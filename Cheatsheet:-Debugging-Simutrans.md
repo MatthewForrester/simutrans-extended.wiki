@@ -39,27 +39,33 @@ Do not run `info variables`; it will spend minutes fetching useless variables fr
 
 #### Set a breakpoint at function entry
 
-`break <FUNCTION-NAME>` or `b <FUNCTION-NAME` or `break <FILENAME>:<FUNCTION-NAME>`
+(Use Ctrl+C in the gdb terminal to stop Simutrans after loading pakset, savegame etc.)
+
+`(gdb) break <FUNCTION-NAME>` or `b <FUNCTION-NAME` or `break <FILENAME>:<FUNCTION-NAME>`
 
 NB: If there are multiple functions with the same name but different signatures, use the parameter types (not the parameter names) to distinguish them, e.g. `b enlarge_city()` and then `b enlarge_city(ribi_t::ribi)`.
 
 #### Set a breakpoint by filenumber and line
 
-`break <FILENAME>:<LINENUMBER>` or `b <FILENAME>:<LINENUMBER>` 
+`(gdb) break <FILENAME>:<LINENUMBER>` or `b <FILENAME>:<LINENUMBER>` 
 
 #### List breakpoints
 
-`info break` or `info breakpoints`
+`(gdb) info break` or `info breakpoints`
 
 #### Continue execution after breakpoint
 
-`continue` or `c`
+`(gdb) continue` or `c`
 
 #### Continue execution line by line after breakpoint
 
-`step` or `s`
+`(gdb) step` or `s`
 
 (Strange things may happen in non-debug versions)
+
+#### Stop gdb printing static variable garbage
+
+`(gdb) set print static-members off` and/or `(gdb) (gdb) set print static off`
 
 # Terminal output
 
