@@ -37,6 +37,18 @@ Do not run `info variables`; it will spend minutes fetching useless variables fr
 (gdb) p count
 ```
 
+#### Set a breakpoint at function entry
+
+`break <FUNCTION-NAME>` or `b <FUNCTION-NAME` or `break <FILENAME>:<FUNCTION-NAME>`
+
+#### Set a breakpoint by filenumber and line
+
+`break <FILENAME>:<LINENUMBER>` or `b <FILENAME>:<LINENUMBER>` 
+
+#### List breakpoints
+
+`info break` or `info breakpoints`
+
 # Terminal output
 
 #### Send terminal output to a file
