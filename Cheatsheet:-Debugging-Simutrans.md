@@ -66,6 +66,13 @@ NB: If there are multiple functions with the same name but different signatures,
 #### Stop gdb printing static variable garbage
 
 `(gdb) set print static-members off` and/or `(gdb) (gdb) set print static off`
+#### Delete individual breakpoint
+
+`(gdb) clear <FUNCTION-NAME` and the other location variations as above
+
+#### Delete or disable all breakpoints
+
+`(gdb) delete` or `disable`
 
 # Terminal output
 
