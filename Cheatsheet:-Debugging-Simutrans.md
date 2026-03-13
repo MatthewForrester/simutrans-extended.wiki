@@ -49,6 +49,16 @@ Do not run `info variables`; it will spend minutes fetching useless variables fr
 
 `info break` or `info breakpoints`
 
+#### Continue execution after breakpoint
+
+`continue` or `c`
+
+#### Continue execution line by line after breakpoint
+
+`step` or `s`
+
+(Strange things may happen in non-debug versions)
+
 # Terminal output
 
 #### Send terminal output to a file
