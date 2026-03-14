@@ -13,6 +13,20 @@ where \<PID\> is the Simutrans process
 gdb -ex=r --args ./simutrans-extended-debug -nomidi -log -debug 5
 ```
 
+#### Load a program into gdb without running it
+
+```
+(gdb) file <FILENAME>
+```
+
+Useful for setting breakpoints before the program runs (with `r`).
+
+If you want to run the program with parameters, you must first use
+
+`(gdb) set args <PARAMETERS>`
+
+The format of <PARAMETERS> (my terminology) is not specified in the GDB manual
+
 #### Jump to a frame, including parameters
 
 e.g. for frame 5
