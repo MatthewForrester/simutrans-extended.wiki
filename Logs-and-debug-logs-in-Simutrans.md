@@ -54,8 +54,8 @@ dbg->warning("example_t::use_example()", "Location 1 is %s and location 2 is %s"
 You are likely to get the same value for both parameters, even if your debugger shows `location2` is different from `location1`. I think this is because the order of evaluation of parameters isn't guaranteed in C++. The workaround is to create variables holding the values. For many strings in Simutrans, that's actually a pointer to the first character in the string. E.g. in the example above:
 
 ```c++
-const char* location1_string = location1.get_fullstr()
-const char* location2_string = location2.get_fullstr()
+const char* location1_string = location1.get_fullstr();
+const char* location2_string = location2.get_fullstr();
 dbg->warning("example_t::use_example()", "Location 1 is %s and location 2 is %s", location1_string, location2_string);
 ```
 
