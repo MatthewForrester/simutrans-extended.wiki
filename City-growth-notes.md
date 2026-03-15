@@ -123,6 +123,13 @@ new_ur = {x = 193, y = 60}
 
 We then reset back down to 193. It's like the previous expansions did nothing. So now I wonder what called `enlarge_city_borders()` for those previous expansions and why.... Anyway this reset was triggered by building at (83,7,1).
 
+There's then a *second* call to reset_city_borders() while apparently building the same tile, also from line 4537. Nigh-identical backtrace. Ah, reset_city_borders() set `ur` to its existing value.
+
+Then the `lo` breakpoint is triggered by a westwards expansion to (82,1), which is fine and dandy. I just wish the game was run long enough for me to see the map....
+
+#### Conclusions 
+We repeatedly get borders expansions, but when a citybuilding is built, the reset_city_buildings pulls the border back in again to the existing boundaries. This seems like a design flaw. We'll never get any expansions to survive because of the resets. Why are we resetting?
+
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
 Neroden explains:
