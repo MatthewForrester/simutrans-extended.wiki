@@ -58,7 +58,7 @@ Adding a borders check to line 5502 would probably be sufficient to see what the
 
 We are still looking for changes to city limits (`((lo != new_lo) || (ur != new_ur))`)  that aren't from enlarge_city_borders(), by manually enlarging `CityGrowthObs <DATE>.sve`'s Tansyth with the public player.
 
-####Backtrace
+#### Backtrace showing mystery growth in ur
 ```c++
 #0  stadt_t::reset_city_borders (this=0x55557e70cfb0) at simcity.cc:1621
 #1  0x0000555555b5cade in stadt_t::build_city_building (this=0x55557e70cfb0, k=..., new_town=false, map_generation=false) at simcity.cc:4537
@@ -73,7 +73,35 @@ We are still looking for changes to city limits (`((lo != new_lo) || (ur != new_
 #10 0x0000555555d0b407 in main (argc=4, argv=0x7fffffffd988) at sys/simsys_s2.cc:1112
 ```
 
-`lo` is unchanged, but `new_ur` is (193,60) as opposed to (194,60) for `ur`. It's definitely Tansyth, which means `ur` is moving in the wrong direction, westwards, getting smaller?!?
+`lo` is unchanged, but `new_ur` is (193,60) as opposed to (194,60) for `ur`. It's definitely Tansyth, which means `ur` is moving in the wrong direction, westwards, getting smaller. Looking at the log shows that (193,60) was the original value, so something seems to have accidentally bumped up `ur`. Moving up a frame get us the tile `pos`, which is  (87,12,3), i.e. nowhere near the border that's resetting. Very odd. Going up another frame to `build()` shows that the `candidates` `count` is 846, which is vastly more than I expected. `try_nr = 0` and `num_enlarge_tries = 3`. 
+
+Looking at the UI, the bottom right corner is (193,60) as expected. I am absolutely baffled what has set `ur` up to (194,60). There are no citybuildings in this part of the map on the 194 meridian. 
+
+We will try to watch `ur` using a watchpoint. The memory location for a city `ur` is reported to be `0x55557e70d038`, but initially we can't watch this because it reports as a constant. Seems that we have to the watchpoint as a pointer, `*0x55557e70d038`.
+
+#### Backtrace: 
+
+```c++
+#0  stadt_t::reset_city_borders (this=0x55557e70cfb0) at simcity.cc:1621
+#1  0x0000555555b5cade in stadt_t::build_city_building (this=0x55557e70cfb0, k=..., new_town=false, map_generation=false) at simcity.cc:4537
+#2  0x0000555555b61fe0 in stadt_t::build_road (this=0x55557e70cfb0, k=..., player_=0x0, forced=false, map_generation=false) at simcity.cc:5503
+#3  0x0000555555b4e411 in stadt_t::maybe_build_road (this=0x55557e70cfb0, k=..., map_generation=false) at simcity.cc:771
+#4  0x0000555555b62bc1 in stadt_t::build (this=0x55557e70cfb0, new_town=false, map_generation=false) at simcity.cc:5656
+#5  0x0000555555b570af in stadt_t::step_grow_city (this=0x55557e70cfb0, new_town=false, map_generation=false) at simcity.cc:3151
+#6  0x0000555555b55933 in stadt_t::change_size (this=0x55557e70cfb0, delta_citizen=100, new_town=false, map_generation=false) at simcity.cc:2660
+#7  0x0000555555c12ca1 in tool_change_city_size_t::work (this=0x55558382f2c0, pos=...) at simtool.cc:2261
+#8  0x0000555555995134 in nwc_tool_t::do_command (this=0x555556ec3d20, welt=0x55557b9785f0) at network/network_cmd_ingame.cc:1391
+#9  0x0000555555c6ef46 in karte_t::interactive (this=0x55557b9785f0, quit_month=2147483647) at simworld.cc:10933
+#10 0x0000555555bee652 in simu_main (argc=4, argv=0x7fffffffd988) at simmain.cc:1597
+#11 0x0000555555c7ce2a in sysmain (argc=4, argv=0x7fffffffd988) at sys/simsys.cc:1094
+#12 0x0000555555d0b407 in main (argc=4, argv=0x7fffffffd988) at sys/simsys_s2.cc:1112
+(gdb) info local
+new_lo = {x = 83, y = 1}
+new_ur = {x = 193, y = 60}
+```
+
+The new building is at (83,56,1). Seems to be triggered by a bridge end at (83,55,1). Candidates count is again huge at 564 despite much building since the last backtrace. The change that's triggered the backtrace is another change putting `lo` at (83,0) when it should be (83,1). Again it's been inexplicably changed in the wrong direction, making the city smaller. Let's set a watchpoint on `lo` too, it's `*0x55557e70d034`.
+
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
