@@ -1,3 +1,5 @@
+*Read this page in sections from bottom to top*
+
 # City limits testing
 
 ## Logging test 26-03-12
@@ -134,6 +136,16 @@ These changes were introduced by Neroden in c1f77a1, which removed the has_low_d
 
 > // NOTE: This parameter is disused at present following Neroden's change in the building code as of July 2013.
 > // This has the result that cities are all square on flat terrain, which is unfortunate.
+
+#### Next steps
+
+We need to temporarily stop the yo-yoing of the city limits where they are expanded by the enlarge_city_borders() but then shrunk by reset_city_limits() every time there's a new citybuilding. The issue isn't the waste of CPU cycles, but the facts that (a) we get square cities as a result and (b) I can't use watchpoints to find the code that's causing cities to overlap because the yo-yoing spams `lo` and `ur` with changes.
+
+So either comment out the simcity.cc:???4537 call to reset_city_limits(), or out of an abundance of safety, run a check to make sure that the new building's `get_city() == this`.
+
+But we can't lose reset_city_limits() completely as it's vital for loading games.
+
+I still need to study and probably analyse there the bridge-end code that's likely causing overlaps, as in *Another mysterious change* above.
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
