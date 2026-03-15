@@ -100,7 +100,7 @@ new_lo = {x = 83, y = 1}
 new_ur = {x = 193, y = 60}
 ```
 
-The new building is at (83,56,1). Seems to be triggered by a bridge end at (83,55,1). Candidates count is again huge at 564 despite much building since the last backtrace. The change that's triggered the backtrace is another change putting `lo` at (83,0) when it should be (83,1). Again it's been inexplicably changed in the wrong direction, making the city smaller. Let's set a watchpoint on `lo` too, it's `*0x55557e70d034`.
+The new building is at (83,56,1). Seems to be triggered by a bridge end at (83,55,1). [EDIT: Now I can see the map, I can see that (83,56) would not have triggered an expansion, but there's indeed a bridge end at (83,55) and it also creates a road at (82,55). That road probably triggers the expansion, but now shows in the UI as Open Countryside because it's not in the vector of citybuildings used by recalc_city_size() to redefine the borders.] Candidates count is again huge at 564 despite much building since the last backtrace. The change that's triggered the backtrace is another change putting `lo` at (83,0) when it should be (83,1). Again it's been inexplicably changed in the wrong direction, making the city smaller. Let's set a watchpoint on `lo` too, it's `*0x55557e70d034`.
 
 #### The east is read
 
@@ -129,6 +129,13 @@ Then the `lo` breakpoint is triggered by a westwards expansion to (82,1), which 
 
 #### Conclusions 
 We repeatedly get borders expansions, but when a citybuilding is built, the reset_city_buildings pulls the border back in again to the existing boundaries. This seems like a design flaw. We'll never get any expansions to survive because of the resets. Why are we resetting?
+
+These changes were introduced by Neroden in c1f77a1, which removed the has_low_density code path for cities which had limits well beyond their urban area. This orphaned the `min_building_density` setting, and looking at it in simcity.cc:cityrules_init():L860, I find these pertinent comments:
+
+> // NOTE: This parameter is disused at present following Neroden's change in the building code as of July 2013. [James] 
+> // This has the result that cities are all square on flat terrain, which is unfortunate. [akimuhirai]
+
+I wonder if akimuhirai has studied all this before me...
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
