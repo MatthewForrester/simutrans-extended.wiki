@@ -1,4 +1,4 @@
-# City limits test
+# City limits testing
 
 ## Logging test 26-03-12
 I tested the city limits check using the `CityGrowthObs 22-05` map and logging. I used the public player +100 tool to grow Tansyth and it expanded southwards into Y meridian 61, which was already occupied by Winenington which is entirely to Tansyth's south. The logging showed variations on "Warning: stadt_t::enlarge_city_borders(direction):      Enlarge borders check at (83,0) did not find a city" all the way up to "Warning: stadt_t::enlarge_city_borders(direction):      Enlarge borders check at (193,0) did not find a city". So 83 to 193 are the correct X-co-ordinates, but the Y co-ordinate is 0, which is totally wrong; I don't know whether it comes from NULL or if it's it's because it's (lo.x-1), i.e. Tansyth's northern border happens by chance to be at (x,1).
@@ -28,7 +28,7 @@ I think I'm going to have to check the maths of the switch.....
 
 I have just run a test in gdb with breakpoints set on both versions of enlarge_city_borders() and build_bridge(). They caught a correctly failed northwards expansion by Tansyth. But the UI shows a Tansyth southwards expansion that wasn't caught by the breakpoints!!! Either I somehow botched the test (reset the breakpoints??) or there is another code path that I've not found at all.
 
-## Debugger test 26-03-15
+## Debugger test 26-03-15 1500
 
 We are looking for a backtrace that isn't from `enlarge_city_borders()`.
 
@@ -53,6 +53,27 @@ The building that caused this is at (81,54). It seems likely that this might be 
 And that's confirmed by the trace to simcity.cc:5503, which is in a section of code headed "// try to build a house near the bridge end". The bridge itself it on the old border meridian; it's the road tile beyond it that breaches the border and forces the recalc. But probably the bridge shouldn't have been built at all. I am guessing that this special code is because the house_rules don't cope well with bridges, but there are no explanatory comments.
 
 Adding a borders check to line 5502 would probably be sufficient to see what the effects are.
+
+## Debugger test 26-03-05 1900
+
+We are still looking for changes to city limits (`((lo != new_lo) || (ur != new_ur))`)  that aren't from enlarge_city_borders(), by manually enlarging `CityGrowthObs <DATE>.sve`'s Tansyth with the public player.
+
+####Backtrace
+```c++
+#0  stadt_t::reset_city_borders (this=0x55557e70cfb0) at simcity.cc:1621
+#1  0x0000555555b5cade in stadt_t::build_city_building (this=0x55557e70cfb0, k=..., new_town=false, map_generation=false) at simcity.cc:4537
+#2  0x0000555555b62d91 in stadt_t::build (this=0x55557e70cfb0, new_town=false, map_generation=false) at simcity.cc:5680
+#3  0x0000555555b570af in stadt_t::step_grow_city (this=0x55557e70cfb0, new_town=false, map_generation=false) at simcity.cc:3151
+#4  0x0000555555b55933 in stadt_t::change_size (this=0x55557e70cfb0, delta_citizen=100, new_town=false, map_generation=false) at simcity.cc:2660
+#5  0x0000555555c12ca1 in tool_change_city_size_t::work (this=0x7ffef0051910, pos=...) at simtool.cc:2261
+#6  0x0000555555995134 in nwc_tool_t::do_command (this=0x5555564d2290, welt=0x55557b9785f0) at network/network_cmd_ingame.cc:1391
+#7  0x0000555555c6ef46 in karte_t::interactive (this=0x55557b9785f0, quit_month=2147483647) at simworld.cc:10933
+#8  0x0000555555bee652 in simu_main (argc=4, argv=0x7fffffffd988) at simmain.cc:1597
+#9  0x0000555555c7ce2a in sysmain (argc=4, argv=0x7fffffffd988) at sys/simsys.cc:1094
+#10 0x0000555555d0b407 in main (argc=4, argv=0x7fffffffd988) at sys/simsys_s2.cc:1112
+```
+
+`lo` is unchanged, but `new_ur` is (193,60) as opposed to (194,60) for `ur`. It's definitely Tansyth, which means `ur` is moving in the wrong direction, westwards, getting smaller?!?
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
