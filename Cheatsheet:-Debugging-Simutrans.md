@@ -80,6 +80,15 @@ NB: In <FUNCTION-SIGNATURE>, use the parameter types (not the parameter names) t
 #### Stop gdb printing static variable garbage
 
 `(gdb) set print static-members off` and/or `(gdb) (gdb) set print static off`
+
+#### Set a conditional breakpoint
+
+```
+(gdb) condition <BREAKPOINT-NUMBER> <EXPRESSION-IN-C++>
+```
+
+To cancel it, use `(gdb) condition <BREAKPOINT-NUMBER>`
+
 #### Delete individual breakpoint
 
 `(gdb) clear <FUNCTION-NAME` and the other location variations as above
