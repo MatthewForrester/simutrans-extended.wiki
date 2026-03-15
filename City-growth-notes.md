@@ -28,6 +28,32 @@ I think I'm going to have to check the maths of the switch.....
 
 I have just run a test in gdb with breakpoints set on both versions of enlarge_city_borders() and build_bridge(). They caught a correctly failed northwards expansion by Tansyth. But the UI shows a Tansyth southwards expansion that wasn't caught by the breakpoints!!! Either I somehow botched the test (reset the breakpoints??) or there is another code path that I've not found at all.
 
+## Debugger test 26-03-15
+
+We are looking for a backtrace that isn't from `enlarge_city_borders()`.
+
+This appears to be one, that I already spotted last week.
+```c++
+#0  stadt_t::reset_city_borders (this=0x55557e709c60) at simcity.cc:1621
+#1  0x0000555555b5cade in stadt_t::build_city_building (this=0x55557e709c60, k=..., new_town=false, map_generation=false) at simcity.cc:4537
+#2  0x0000555555b61fa5 in stadt_t::build_road (this=0x55557e709c60, k=..., player_=0x0, forced=false, map_generation=false) at simcity.cc:5503
+#3  0x0000555555b4e411 in stadt_t::maybe_build_road (this=0x55557e709c60, k=..., map_generation=false) at simcity.cc:771
+#4  0x0000555555b62b85 in stadt_t::build (this=0x55557e709c60, new_town=false, map_generation=false) at simcity.cc:5656
+#5  0x0000555555b570af in stadt_t::step_grow_city (this=0x55557e709c60, new_town=false, map_generation=false) at simcity.cc:3151
+#6  0x0000555555b55933 in stadt_t::change_size (this=0x55557e709c60, delta_citizen=100, new_town=false, map_generation=false) at simcity.cc:2660
+#7  0x0000555555c12c65 in tool_change_city_size_t::work (this=0x555581f572b0, pos=...) at simtool.cc:2261
+#8  0x0000555555995134 in nwc_tool_t::do_command (this=0x555556dcc690, welt=0x55557b97ef60) at network/network_cmd_ingame.cc:1391
+#9  0x0000555555c6ef0a in karte_t::interactive (this=0x55557b97ef60, quit_month=2147483647) at simworld.cc:10933
+#10 0x0000555555bee616 in simu_main (argc=4, argv=0x7fffffffd998) at simmain.cc:1597
+#11 0x0000555555c7cdee in sysmain (argc=4, argv=0x7fffffffd998) at sys/simsys.cc:1094
+#12 0x0000555555d0b3cb in main (argc=4, argv=0x7fffffffd998) at sys/simsys_s2.cc:1112
+```
+The building that caused this is at (81,54). It seems likely that this might be bridge-related: 
+<img width="796" height="709" alt="image" src="https://github.com/user-attachments/assets/c37d994f-1200-493c-9ce0-c319da8ca3b3" />
+And that's confirmed by the trace to simcity.cc:5503, which is in a section of code headed "// try to build a house near the bridge end". The bridge itself it on the old border meridian; it's the road tile beyond it that breaches the border and forces the recalc. But probably the bridge shouldn't have been built at all. I am guessing that this special code is because the house_rules don't cope well with bridges, but there are no explanatory comments.
+
+Adding a borders check to line 5502 would probably be sufficient to see what the effects are.
+
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
 Neroden explains:
