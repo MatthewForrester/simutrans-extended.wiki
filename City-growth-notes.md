@@ -79,7 +79,7 @@ Looking at the UI, the bottom right corner is (193,60) as expected. I am absolut
 
 We will try to watch `ur` using a watchpoint. The memory location for a city `ur` is reported to be `0x55557e70d038`, but initially we can't watch this because it reports as a constant. Seems that we have to the watchpoint as a pointer, `*0x55557e70d038`.
 
-#### Backtrace: 
+#### Backtrace: Another mysterious change
 
 ```c++
 #0  stadt_t::reset_city_borders (this=0x55557e70cfb0) at simcity.cc:1621
@@ -102,6 +102,26 @@ new_ur = {x = 193, y = 60}
 
 The new building is at (83,56,1). Seems to be triggered by a bridge end at (83,55,1). Candidates count is again huge at 564 despite much building since the last backtrace. The change that's triggered the backtrace is another change putting `lo` at (83,0) when it should be (83,1). Again it's been inexplicably changed in the wrong direction, making the city smaller. Let's set a watchpoint on `lo` too, it's `*0x55557e70d034`.
 
+#### The east is read
+
+`ur` was altered by an eastwards expansion to (194,60), which is all fine and dandy: it's an expected result of growing the city and there's no overlapping. 
+
+Then there was an attempted southwards expansion, which correctly failed at (120,61) when it found Winenington. Another eastwards expansion into 195 was then fine and dandy.
+
+#### Backtrace
+
+```c++
+#0  stadt_t::reset_city_borders (this=0x55557e70cfb0) at simcity.cc:1621
+#1  0x0000555555b5cade in stadt_t::build_city_building (this=0x55557e70cfb0, k=..., new_town=false, 
+    map_generation=false) at simcity.cc:4537
+#2  0x0000555555b62d91 in stadt_t::build (this=0x55557e70cfb0, new_town=false, map_generation=false)
+    at simcity.cc:5680
+<snip>
+new_lo = {x = 83, y = 1}
+new_ur = {x = 193, y = 60}
+```
+
+We then reset back down to 193. It's like the previous expansions did nothing. So now I wonder what called `enlarge_city_borders()` for those previous expansions and why.... Anyway this reset was triggered by building at (83,7,1).
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
