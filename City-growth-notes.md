@@ -130,12 +130,10 @@ Then the `lo` breakpoint is triggered by a westwards expansion to (82,1), which 
 #### Conclusions 
 We repeatedly get borders expansions, but when a citybuilding is built, the reset_city_buildings pulls the border back in again to the existing boundaries. This seems like a design flaw. We'll never get any expansions to survive because of the resets. Why are we resetting?
 
-These changes were introduced by Neroden in c1f77a1, which removed the has_low_density code path for cities which had limits well beyond their urban area. This orphaned the `min_building_density` setting, and looking at it in simcity.cc:cityrules_init():L860, I find these pertinent comments:
+These changes were introduced by Neroden in c1f77a1, which removed the has_low_density code path for cities which had limits well beyond their urban area. This orphaned the `min_building_density` setting, and looking at it in simcity.cc:cityrules_init():L860, I find these pertinent comments by James Petts:
 
-> // NOTE: This parameter is disused at present following Neroden's change in the building code as of July 2013. [James] 
-> // This has the result that cities are all square on flat terrain, which is unfortunate. [akimuhirai]
-
-I wonder if akimuhirai has studied all this before me...
+> // NOTE: This parameter is disused at present following Neroden's change in the building code as of July 2013.
+> // This has the result that cities are all square on flat terrain, which is unfortunate.
 
 # stadt_t::enlarge_city_borders(ribi_t::ribi direction)
 
