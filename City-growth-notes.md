@@ -1,5 +1,7 @@
 *Read this page in sections from bottom to top*
 
+Quick link: [Neroden's city limits thread](https://forum.simutrans.com/index.php/topic,12171.msg120080.html#msg120080)
+
 # City limits testing
 
 ## Logging test 26-03-12
