@@ -2,6 +2,14 @@
 
 Quick link: [Neroden's city limits thread](https://forum.simutrans.com/index.php/topic,12171.msg120080.html#msg120080)
 
+# TODO: Replacing reset_city_borders()
+
+I have replaced it for newcitybuildings. It works for city generation, but I still need to assess and if appropriate replace
+* bau_spezial thingy
+* bridges and roads built by build()
+In both cases it's probably best to check for overlapping before anything is built.
+
+
 # City limits testing
 
 ## Logging test 26-03-12
