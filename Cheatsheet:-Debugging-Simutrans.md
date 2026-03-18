@@ -105,6 +105,15 @@ Class specifiers are often needed; failing that try a backtrace and frame switch
 
 GDB will very often refuse to watch because it thinks a variable is a constant. In this case, get the memory address by `(gdb) p &<VARIABLE>` and then watch the memory address with `(gdb) watch *0x123456`; note that the pointer asterisk is obligatory.
 
+I can have up to four hardware watchpoints of 1 byte each. Software watchpoints are ~1/5000 of the speed and ?presumably unusable for Simutrans. GDB watches (non-static?) member variables by watching the whole project, which uses up at least 2 of the 4 watchpoint bytes, so try deleting unnecessary watchpoints or running with the `-l` parameter.
+
+Watchpoints can't be usefully set between loading the file and running the program.
+
+#### Delete a watchpoint
+
+`(gdb) delete <NUMBER>` e.g. `(gdb) delete 1`
+
+
 # Terminal output
 
 #### Send terminal output to a file
