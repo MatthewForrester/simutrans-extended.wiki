@@ -97,6 +97,14 @@ To cancel it, use `(gdb) condition <BREAKPOINT-NUMBER>`
 
 `(gdb) delete` or `disable`
 
+#### Watch a variable for changes
+
+`(gdb) watch <VARIABLE>`
+
+Class specifiers are often needed; failing that try a backtrace and frame switch (`f`). 
+
+GDB will very often refuse to watch because it thinks a variable is a constant. In this case, get the memory address by `(gdb) p &<VARIABLE>` and then watch the memory address with `(gdb) watch *0x123456`; note that the pointer asterisk is obligatory.
+
 # Terminal output
 
 #### Send terminal output to a file
