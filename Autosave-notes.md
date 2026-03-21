@@ -1,3 +1,7 @@
+# TODO
+
+Run a watchpoint check on where the autosave_every_X_minutes from personal simuconf.tab is being read (or not) and overwritten.
+
 # Simuconf loading observations
 
 In GDB, I set a breakpoint at settings.cc:2387, which is where `parse_simuconf()` begins to read Autosave settings.
