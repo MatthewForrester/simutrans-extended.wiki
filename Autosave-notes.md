@@ -10,8 +10,9 @@ It didn't seem to read my personal simuconf.tab at all.
 
 Running `p env_t::objfilename` returned `$8 = "pak128.britain-ex/"`, the correct pakset directory.
 
-Running `p env_t::user_dir` returned `$9 = 0x555555fb8360 <dr_query_homedir()::buffer> "/home/matthew/simutrans/". This isn't the user directory I was expecting. My simuconf.tab is a /config/ subdirectory. So that's the issue.
+Running `p env_t::user_dir` returned `$9 = 0x555555fb8360 <dr_query_homedir()::buffer> "/home/matthew/simutrans/". This isn't the user directory I was expecting. My `simuconf.tab` is a /config/ subdirectory. So that's the issue.
 
+Moving my personal `simuconf.tab` to the right place means that the game now reads `show_month` correctly to give me 64-second months and `show_station_statistics = 1` seems to work too. But `autosave_every_X_minutes = 2`, `warn_X_seconds_before_autosave = 30`, and `station_label_style = 1` aren't doing anything. The latter is a separate issue but it's worth bearing in mind in case it's somehow messing up parse_simuconf() in general.
 
 # Autosave and silent parameters in save() wrapper
 
