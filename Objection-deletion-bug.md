@@ -1,3 +1,13 @@
+(Read the main sections from bottom to top and subsections within them from top to bottom)
+
+# Backtraces
+
+### Breakpoints
+
+For `ERROR: vehicle_base_t::leave_tile()...`: `/vehicle/vehicle.cc:242`
+
+For division by zero: `/utils/float32e8_t.cc:506`
+
 # Explorations
 
 ### obj_t::~obj_t()
@@ -229,4 +239,7 @@ Repeated thousands of times. This is the access tile for the 48,000 employee car
 
 I am also starting to get division by zero errors for the first time today....
 
+```c++
+ERROR: float32e8_t::operator / (const float32e8_t & x) const:   Division by zero in: 85265.625 / 0
+```
 
