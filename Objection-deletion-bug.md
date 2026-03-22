@@ -4,9 +4,13 @@
 
 ### Breakpoints
 
-For `ERROR: vehicle_base_t::leave_tile()...`: `/vehicle/vehicle.cc:242`
+In `hp-sauce-2603-dev` branch (remember to use debug executable):
 
-For division by zero: `/utils/float32e8_t.cc:506`
+1. For division by zero: `/utils/float32e8_t.cc:506`
+2. For `obj_t::~obj_t(): couldn't remove...`: /obj/simobj.cc:93
+3. For `ERROR: vehicle_base_t::leave_tile()...`: `/vehicle/vehicle.cc:242`
+
+
 
 # Explorations
 
