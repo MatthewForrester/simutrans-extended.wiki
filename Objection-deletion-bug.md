@@ -140,7 +140,8 @@ This line follows:
 That's NOT our old friend `objlist.remove()`, but the `sync` list of sync-steppable objects (whatever that means). `sync` seems to be an object of type `sync_list_t` so there's no possibility of running out of space here. It ultimately seems to be `vector_tpl` vector.
 
 ```c++
-#5  0x0000555555c5a220 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=100) at simworld.cc:4251```
+#5  0x0000555555c5a220 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=100) at simworld.cc:4251
+```
 
 The first bit of interesting logic I see in that call stack is `simworld.cc:4251`, which is as follows:
 
