@@ -14,6 +14,7 @@ The tile of interest is (2106,1967).
 
 ### Backtrace 3(a)
 
+```c++
 #0  vehicle_base_t::leave_tile (this=0x7fff34010900) at vehicle/vehicle.cc:242
 #1  0x0000555555cb49f6 in private_car_t::hop (this=0x7fff34010900, to=0x5555a1e9e3a8) at vehicle/simroadtraffic.cc:1343
 #2  0x0000555555cb9b3a in vehicle_base_t::do_drive (this=0x7fff34010900, distance=7104) at vehicle/vehicle.cc:334
@@ -30,6 +31,7 @@ The tile of interest is (2106,1967).
 pl = 0x55555570980a <weg_t::wear_way(unsigned int)+132>
 k = {x = 2106, y = 1967}
 ok = 255
+```
 
 Let's find out why `gr->obj_remove(this)` failed by running it with `(gdb) call`. The key part is in `objlist_t::remove()`, so set breakpoint 4 there at `objlist.cc:509`.
 
