@@ -195,6 +195,46 @@ Warning: obj_t::~obj_t():       couldn't remove 0x7fff340a04a0 from 2106,1967,15
 
 `get_boden_from_obj` again returned NULL as expected. 
 
+### Backtrace 1
+
+This was unexpected! The breakpoint occurred when I clicked to open ~~a tram Schedule window to change a tram schedule~~ the Convoy Window of a stuck tram.
+
+```c++
+Thread 1 "simutrans-exten" hit Breakpoint 1, float32e8_t::operator/ (this=0x7fffffff9300, x=...) at utils/float32e8_t.cc:506
+506                             dbg->error("float32e8_t::operator / (const float32e8_t & x) const", "Division by zero in: %.9G / %.9G", this->to_double(), x.to_double());
+(gdb) bt
+#0  float32e8_t::operator/ (this=0x7fffffff9300, x=...) at utils/float32e8_t.cc:506
+#1  0x0000555555ccc040 in convoy_t::calc_max_speed (this=0x5555d2f88048, weight=...) at convoy.cc:236
+```
+
+This file is new to me. A comment explains: "convoy_t: common collection of properties of a convoi_t and a couple of vehicles which are going to become a convoy_t. While convoi_t is involved in game play, convoy_t is the entity that physically models the convoy."
+
+This line is doing some deep maths that I don't understand to correctly model convoy max speed. 
+
+```c++
+#2  0x000055555582bf31 in lazy_convoy_t::calc_max_speed (this=0x5555d2f88048, weight=...) at gui/components/../../convoy.h:533
+#3  0x0000555555837da2 in convoi_info_t::update_labels (this=0x555583bda530) at gui/convoi_info_t.cc:597
+#4  0x0000555555839356 in convoi_info_t::draw (this=0x555583bda530, pos=..., size=...) at gui/convoi_info_t.cc:872
+#5  0x0000555555944305 in display_win (win=0) at gui/simwin.cc:1189
+#6  0x0000555555944575 in display_all_win () at gui/simwin.cc:1222
+#7  0x0000555555946f10 in win_display_flush (konto=16961818.23) at gui/simwin.cc:1868
+#8  0x0000555555be4f49 in intr_refresh_display (dirty=false) at simintr.cc:82
+#9  0x0000555555c5a747 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=1600, do_sync_step=false, display=true) at simworld.cc:4371
+#10 0x0000555555be5087 in interrupt_check (caller_info=0x555555d634c4 "simworld.cc:5115") at simintr.cc:113
+#11 0x0000555555c5d9a4 in karte_t::step (this=0x55557d02dbc0) at simworld.cc:5115
+#12 0x0000555555c74bc8 in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11161
+#13 0x0000555555bf31f2 in simu_main (argc=4, argv=0x7fffffffd978) at simmain.cc:1597
+#14 0x0000555555c82938 in sysmain (argc=4, argv=0x7fffffffd978) at sys/simsys.cc:1094
+#15 0x0000555555d11765 in main (argc=4, argv=0x7fffffffd978) at sys/simsys_s2.cc:1113
+(gdb) info local
+rm = 7319061128734379976
+r = {m = 3408203427, e = 11, ms = false}
+
+```
+OK, so it's clear that the issue wasn't me opening the schedule window, but the Convoy Window beforehand.
+
+This all seems totally unrelated to the bug that's the topic of this page, so we can move on.
+
 # Explorations
 
 ### obj_t::~obj_t()
