@@ -98,6 +98,98 @@ Thread 1 "simutrans-exten" hit Breakpoint 3, vehicle_base_t::leave_tile (this=0x
 
 I think we have a pattern here. Let's remove break point 3.
 
+### Backtrace 2(a)
+
+This one took a little while longer to show up.
+
+```c++
+Thread 1 "simutrans-exten" hit Breakpoint 2, obj_t::~obj_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at obj/simobj.cc:93
+93                      dbg->warning("obj_t::~obj_t()","couldn't remove %p from %d,%d,%d",this, pos.x , pos.y, pos.z);
+(gdb) bt
+#0  obj_t::~obj_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at obj/simobj.cc:93
+```
+
+Frame 0 follows the usual failed call to `gr->obj_remove(this)`. 
+
+```c++
+#1  0x0000555555c91a56 in vehicle_base_t::~vehicle_base_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at vehicle/../vehicle/vehicle.h:62
+```
+
+This is just the line number for the vehicle class.
+
+```c++
+#2  0x0000555555caf165 in road_user_t::~road_user_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at vehicle/simroadtraffic.cc:66
+```
+
+This line number looks wrong, perhaps due to preprocessor stuff around `INLINE_OBJ_TYPE` or because of overloading.
+
+```c++
+#3  0x0000555555cb07a7 in private_car_t::~private_car_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at vehicle/simroadtraffic.cc:431
+#4  0x0000555555cb07f8 in private_car_t::~private_car_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at vehicle/simroadtraffic.cc:431
+```
+
+This line follows 	
+
+```c++
+// just to be sure we are removed from this list!
+	if(time_to_life>0) {
+		welt->sync.remove(this);
+	}
+```
+
+
+
+```c++
+#5  0x0000555555c5a220 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=100) at simworld.cc:4251```
+
+The first bit of interesting logic I see in that call stack is `simworld.cc:4251`, which is as follows:
+
+```c++
+void karte_t::sync_list_t::sync_step(uint32 delta_t)
+{
+	sync_step_running = true;
+	currently_deleting = NULL;
+
+	for(uint32 i=0; i<list.get_count();i++) {
+		sync_steppable *ss = list[i];
+		switch(ss->sync_step(delta_t)) {
+			case SYNC_OK:
+				break;
+			case SYNC_DELETE:
+				currently_deleting = ss;
+				delete ss;
+				currently_deleting = NULL;
+				/* fall-through */
+			case SYNC_REMOVE:
+				ss = list.pop_back();
+				if (i < list.get_count()) {
+					list[i] = ss;
+				}
+		}
+	}
+	sync_step_running = false;
+}
+```
+
+The line in question is `delete ss`. So it would be interesting to know how the privatecar's state machine gets to SYNC_DELETE.
+
+```c++
+#6  0x0000555555c5a454 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=100, do_sync_step=true, display=false) at simworld.cc:4319
+#7  0x0000555555c74baf in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11159
+#8  0x0000555555bf31f2 in simu_main (argc=4, argv=0x7fffffffd978) at simmain.cc:1597
+#9  0x0000555555c82938 in sysmain (argc=4, argv=0x7fffffffd978) at sys/simsys.cc:1094
+#10 0x0000555555d11765 in main (argc=4, argv=0x7fffffffd978) at sys/simsys_s2.cc:1113
+(gdb) info local
+k = {x = 32767, y = 0}
+gr = 0x5555a1e523c8
+gr = <optimised out>
+k = <optimised out>
+gr = <optimised out>```
+```
+
+
+
+
 # Explorations
 
 ### obj_t::~obj_t()
