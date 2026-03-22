@@ -12,6 +12,42 @@ In `hp-sauce-2603-dev` branch (remember to use debug executable):
 
 The tile of interest is (2106,1967).
 
+### Backtrace 3(a)
+
+#0  vehicle_base_t::leave_tile (this=0x7fff34010900) at vehicle/vehicle.cc:242
+#1  0x0000555555cb49f6 in private_car_t::hop (this=0x7fff34010900, to=0x5555a1e9e3a8) at vehicle/simroadtraffic.cc:1343
+#2  0x0000555555cb9b3a in vehicle_base_t::do_drive (this=0x7fff34010900, distance=7104) at vehicle/vehicle.cc:334
+#3  0x0000555555cb10a1 in private_car_t::sync_step (this=0x7fff34010900, delta_t=63) at vehicle/simroadtraffic.cc:543
+#4  0x0000555555c5a1e7 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=63) at simworld.cc:4246
+#5  0x0000555555c5a454 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=63, do_sync_step=true, display=true) at simworld.cc:4319
+#6  0x0000555555be5087 in interrupt_check (caller_info=0x555555d635c0 "simworld.cc:5497") at simintr.cc:113
+#7  0x0000555555c5ecce in karte_t::step (this=0x55557d02dbc0) at simworld.cc:5497
+#8  0x0000555555c752ab in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11232
+#9  0x0000555555bf31f2 in simu_main (argc=4, argv=0x7fffffffd978) at simmain.cc:1597
+#10 0x0000555555c82938 in sysmain (argc=4, argv=0x7fffffffd978) at sys/simsys.cc:1094
+#11 0x0000555555d11765 in main (argc=4, argv=0x7fffffffd978) at sys/simsys_s2.cc:1113
+
+pl = 0x55555570980a <weg_t::wear_way(unsigned int)+132>
+k = {x = 2106, y = 1967}
+ok = 255
+
+Let's find out why `gr->obj_remove(this)` failed by running it with `(gdb) call`. The key part is in `objlist_t::remove()`, so set breakpoint 4 there at `objlist.cc:509`.
+
+We skip the `capacity == 0` and `1` cases. `capacity` is 254 and `top` is 253, ominously close to 255. I am not going to iterate up to 253 times to find this vehicle. But `remove()` returned false, so didn't find anything.
+
+Stepping through, the log prints `ERROR: vehicle_base_t::leave_tile():    'typ 65' 0x7fff34010900 could not be removed from 2106 1967`.
+
+Type 65 is "road user" as per `obj/simobj.h:154`. That rules out the trams, which is helpful. But "road user" is different from "road vehicle". I wonder if it means private cars or something else? And in fact it does seem to be private cars as per `boden/grund.h:71:
+
+```c++
+template<> struct map_obj<private_car_t>  { static const obj_t::typ code = obj_t::road_user;    };
+```
+
+The `planquadrat*` for the tile of death is 0x7ffeafd947e8.
+
+Ah, interesting. Vehicle.cc:262 `pl->get_boden_von_obj(this);` returns 0x0, i.e. NULL! Drilling down through the calls, this ultimately relies on a loop through the `some` array of the `objlist`, which is the same mechanism as `objlist_t::remove()`, so it's not surprising that it still can't find the privatecar.
+
+I guess the basic problem here is that there's no check to see if `leave_tile()` is successful.
 
 # Explorations
 
