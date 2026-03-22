@@ -51,6 +51,53 @@ Ah, interesting. Vehicle.cc:262 `pl->get_boden_von_obj(this);` returns 0x0, i.e.
 
 I guess the basic problem here is that there's no check to see if `leave_tile()` is successful.
 
+### Backtrace 3(b)
+
+```c++
+Thread 1 "simutrans-exten" hit Breakpoint 3, vehicle_base_t::leave_tile (this=0x7fff38081990) at vehicle/vehicle.cc:242
+242                     dbg->error("vehicle_base_t::leave_tile()","'typ %i' %p could not be removed from %d %d", get_typ(), this, get_pos().x, get_pos().y);
+(gdb) bt
+#0  vehicle_base_t::leave_tile (this=0x7fff38081990) at vehicle/vehicle.cc:242
+#1  0x0000555555cb49f6 in private_car_t::hop (this=0x7fff38081990, to=0x5555a1e9e3a8) at vehicle/simroadtraffic.cc:1343
+#2  0x0000555555cb9b3a in vehicle_base_t::do_drive (this=0x7fff38081990, distance=62598) at vehicle/vehicle.cc:334
+#3  0x0000555555cb10a1 in private_car_t::sync_step (this=0x7fff38081990, delta_t=68) at vehicle/simroadtraffic.cc:543
+#4  0x0000555555c5a1e7 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=68) at simworld.cc:4246
+#5  0x0000555555c5a454 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=68, do_sync_step=true, display=true) at simworld.cc:4319
+#6  0x0000555555be5087 in interrupt_check (caller_info=0x555555d635c0 "simworld.cc:5497") at simintr.cc:113
+#7  0x0000555555c5ecce in karte_t::step (this=0x55557d02dbc0) at simworld.cc:5497
+#8  0x0000555555c752ab in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11232
+#9  0x0000555555bf31f2 in simu_main (argc=4, argv=0x7fffffffd978) at simmain.cc:1597
+#10 0x0000555555c82938 in sysmain (argc=4, argv=0x7fffffffd978) at sys/simsys.cc:1094
+#11 0x0000555555d11765 in main (argc=4, argv=0x7fffffffd978) at sys/simsys_s2.cc:1113
+(gdb) info local
+pl = 0x55555570980a <weg_t::wear_way(unsigned int)+132>
+k = {x = 2106, y = 1967}
+ok = 255
+```
+Seems the same
+
+### Backtrace 3(c)
+
+```c++
+Thread 1 "simutrans-exten" hit Breakpoint 3, vehicle_base_t::leave_tile (this=0x7fff30092fa0) at vehicle/vehicle.cc:242
+242                     dbg->error("vehicle_base_t::leave_tile()","'typ %i' %p could not be removed from %d %d", get_typ(), this, get_pos().x, get_pos().y);
+(gdb) bt
+#0  vehicle_base_t::leave_tile (this=0x7fff30092fa0) at vehicle/vehicle.cc:242
+#1  0x0000555555cb49f6 in private_car_t::hop (this=0x7fff30092fa0, to=0x5555a1e0c908) at vehicle/simroadtraffic.cc:1343
+#2  0x0000555555cb9b3a in vehicle_base_t::do_drive (this=0x7fff30092fa0, distance=7392) at vehicle/vehicle.cc:334
+#3  0x0000555555cb10a1 in private_car_t::sync_step (this=0x7fff30092fa0, delta_t=101) at vehicle/simroadtraffic.cc:543
+#4  0x0000555555c5a1e7 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=101) at simworld.cc:4246
+#5  0x0000555555c5a454 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=101, do_sync_step=true, display=true) at simworld.cc:4319
+#6  0x0000555555be5087 in interrupt_check (caller_info=0x555555d6357c "simworld.cc:5423") at simintr.cc:113
+#7  0x0000555555c5e9a9 in karte_t::step (this=0x55557d02dbc0) at simworld.cc:5423
+#8  0x0000555555c752ab in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11232
+#9  0x0000555555bf31f2 in simu_main (argc=4, argv=0x7fffffffd978) at simmain.cc:1597
+#10 0x0000555555c82938 in sysmain (argc=4, argv=0x7fffffffd978) at sys/simsys.cc:1094
+#11 0x0000555555d11765 in main (argc=4, argv=0x7fffffffd978) at sys/simsys_s2.cc:1113
+```
+
+I think we have a pattern here. Let's remove break point 3.
+
 # Explorations
 
 ### obj_t::~obj_t()
