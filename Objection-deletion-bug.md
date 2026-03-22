@@ -10,6 +10,7 @@ In `hp-sauce-2603-dev` branch (remember to use debug executable):
 2. For `obj_t::~obj_t(): couldn't remove...`: /obj/simobj.cc:93
 3. For `ERROR: vehicle_base_t::leave_tile()...`: `/vehicle/vehicle.cc:242`
 
+The tile of interest is (2106,1967).
 
 
 # Explorations
