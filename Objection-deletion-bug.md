@@ -128,7 +128,7 @@ This line number looks wrong, perhaps due to preprocessor stuff around `INLINE_O
 #4  0x0000555555cb07f8 in private_car_t::~private_car_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at vehicle/simroadtraffic.cc:431
 ```
 
-This line follows 	
+This line follows:	
 
 ```c++
 // just to be sure we are removed from this list!
@@ -137,7 +137,7 @@ This line follows
 	}
 ```
 
-
+That's NOT our old friend `objlist.remove()`, but the `sync` list of sync-steppable objects (whatever that means). `sync` seems to be an object of type `sync_list_t` so there's no possibility of running out of space here. It ultimately seems to be `vector_tpl` vector.
 
 ```c++
 #5  0x0000555555c5a220 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=100) at simworld.cc:4251```
