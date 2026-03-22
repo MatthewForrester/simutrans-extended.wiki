@@ -100,7 +100,7 @@ I think we have a pattern here. Let's remove break point 3.
 
 ### Backtrace 2(a)
 
-This one took a little while longer to show up.
+This one took a little while longer (22 in-game minutes of 64 seconds each) to show up.
 
 ```c++
 Thread 1 "simutrans-exten" hit Breakpoint 2, obj_t::~obj_t (this=0x7fff340a04a0, __in_chrg=<optimised out>) at obj/simobj.cc:93
@@ -187,9 +187,13 @@ gr = <optimised out>
 k = <optimised out>
 gr = <optimised out>```
 ```
+When the breakpoint line ran, the log message was (as expected):
 
+```
+Warning: obj_t::~obj_t():       couldn't remove 0x7fff340a04a0 from 2106,1967,15
+```
 
-
+`get_boden_from_obj` again returned NULL as expected. 
 
 # Explorations
 
