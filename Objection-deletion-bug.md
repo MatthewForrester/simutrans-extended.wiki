@@ -4,7 +4,7 @@
 
 # Draft post
 
-I have done more investigation into this issue and I have bad news. CarFactory1950 https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/industry/car-factory.dat#L361 is essentially unplayable and it causes errors in actual Extended program.
+I have done more investigation into this issue and I have bad news. CarFactory1950 https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/industry/car-factory.dat#L361 is essentially unplayable and it actually causes errors in the Extended program.
 
 ### Signs: unplayability
 
@@ -141,7 +141,7 @@ I do this with reluctance, because I can see why you'd want to have a very large
 
 And ultimately, a factory that can't be operated online and causes bugs when it's operated in single-player just isn't fun.
 
-So rather than spending more time trying to track down the cause of the bug, I propose to try to do some testing to try to find out if drastically shrinking the number of commuters required to operate the factory at full capacity stops the bug(s) occurring.
+So rather than spending more time trying to track down the cause of the bug, I propose to try to do some testing to try to find out if drastically shrinking the number of commuters required to operate the factory at full capacity stops the bug(s) occurring, with a view to making a Pull Request. The Extended .dat reference would also needs updating to warn against excessively high Factory commuters.
 
 ### Appendix: reproducible case
 
