@@ -4,6 +4,12 @@
 
 # Draft post
 
+I have done more investigation into this issue and I have bad news. CarFactory1950 https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/industry/car-factory.dat#L361 is essentially unplayable and it causes errors in actual Extended program.
+
+### Symptoms: unplayability
+
+I did manage to succeed where B-B failed and get the Car Factory working:
+
 
 
 # Backtraces
