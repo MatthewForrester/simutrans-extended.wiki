@@ -1,5 +1,11 @@
 (Read the main sections from bottom to top and subsections within them from top to bottom)
 
+[Existing bug report](https://forum.simutrans.com/index.php/topic,23771.msg212271.html#msg212271)
+
+# Draft post
+
+
+
 # Backtraces
 
 ### Breakpoints
