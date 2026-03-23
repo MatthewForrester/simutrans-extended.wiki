@@ -52,15 +52,32 @@ This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutran
 
 If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it. At a minimum, that must include all 636,000 tiles of public roads, which must be hurting the performance of my savegame (which is running noticeably slower, though there might be other reasons for that). Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
 
+I set watchpoints for both messages in a debugger. Here's a typical backtrace for this one:
+
+
+
 #### vehicle_base_t::leave_tile()
 
 This error message is at /vehicle/vehicle.cc:L242 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/vehicle/vehicle.cc#L242		
 
 We take this path if the vehicle does NOT have the not_on_map flag AND (it doesn't have a grund OR obj_remove(this) returned false). That last function ultimately reaches objlist_t::remove(), which we mentioned earlier. And although the code is different, the next steps are effectively the same. We look for another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see. If it fails, then we likewise search the objlist of every tile on the entire map for it, and again the absence of a success message in the log proves that the search always fails. So if we put the two messages I do see in the log together, the game is searching at least 636,000 tiles of public roads four times a minute! Ouch!
 
-### Diagnosis: private car errors
+Watching for this error in the debugger, this is the interesting part of a typical backtrace:
+```c++
+#0  vehicle_base_t::leave_tile (this=0x7fff34010900) at vehicle/vehicle.cc:242
+#1  0x0000555555cb49f6 in private_car_t::hop (this=0x7fff34010900, to=0x5555a1e9e3a8) at vehicle/simroadtraffic.cc:1343
+#2  0x0000555555cb9b3a in vehicle_base_t::do_drive (this=0x7fff34010900, distance=7104) at vehicle/vehicle.cc:334
+#3  0x0000555555cb10a1 in private_car_t::sync_step (this=0x7fff34010900, delta_t=63) at vehicle/simroadtraffic.cc:543
+#4  0x0000555555c5a1e7 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=63) at simworld.cc:4246
+#5  0x0000555555c5a454 in karte_t::sync_step (this=0x55557d02dbc0, delta_t=63, do_sync_step=true, display=true) at simworld.cc:4319
+#6  0x0000555555be5087 in interrupt_check (caller_info=0x555555d635c0 "simworld.cc:5497") at simintr.cc:113
+#7  0x0000555555c5ecce in karte_t::step (this=0x55557d02dbc0) at simworld.cc:5497
+#8  0x0000555555c752ab in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11232
+```
 
-### objlist_t::remove()
+Calling objlist_t::remove() on this object in the debugger returned FALSE.
+
+A quick glance suggests that private_car_t::hop() is called when a private car moves to another tile. The function doesn't actually check whether leave_tile() succeeds, so AFAIK this bug isn't actually stopping the cars moving to another tile.
 
 ### Diagnosis: private car errors
 
@@ -77,9 +94,8 @@ else if(capacity>=254) {
 		return false;
 	}
 
-The objlist_t is deep in the bowels of Simutrans and I have very little understanding of it. But at first sight it seems that it assumes you'd never have more than 255 objects on a tile. The access tile for the Car Factory has a tram stop (which I think means at least 4 infrastructure objects, plus the occasional tram). 
+The objlist_t is deep in the bowels of Simutrans and I have very little understanding of it. But at first sight it seems that it assumes you'd never have more than 255 objects on a tile. The access tile for the Car Factory has a tram stop (which I think means at least 4 infrastructure objects, plus the occasional tram). Now you have an unknown proportion of 13,000 commuters from the Car Factory generating private cars there too..... I can see how that might exceed the code's assumption that you'd never need more than 255 objects on a tile. And the Car Factory has the potential for 3½ times as many commuters!
 
-I ran the game in a debugger to try to understand both errors.
 
 I ran the game in a debugger to try to understand both errors.
 
