@@ -10,6 +10,38 @@ I have done more investigation into this issue and I have bad news. CarFactory19
 
 I did manage to succeed where B-B failed and get the Car Factory working:
 
+https://imgbox.com/4hXwnY59
+https://imgbox.com/OExQeSaO
+https://imgbox.com/SXjch0vl
+[URL=https://imgbox.com/4hXwnY59][IMG]https://thumbs2.imgbox.com/b5/4d/4hXwnY59_t.png[/IMG][/URL] [URL=https://imgbox.com/OExQeSaO][IMG]https://thumbs2.imgbox.com/4c/41/OExQeSaO_t.png[/IMG][/URL] [URL=https://imgbox.com/SXjch0vl][IMG]https://thumbs2.imgbox.com/9b/39/SXjch0vl_t.png[/IMG][/URL]
+
+For a decade the Jobs Available total stayed in the 47,975-48,000 range. I eventually managed to get the factory started once about 9,000 commuters were registering, and as you can see it is currently running with about 13,000 commuters, which makes the factory barely operational (5% = about a dozen cars a month). 
+
+However, this required an enormous effort. Firstly, I am running trains and buses from all these towns into the station near the Car Factory, with a tramway for the final stretch:
+
+These are large cities by Simutrans standards and the Car Factory, and they are supplemented by commuters by plane. I was fortunate that by chance there were 400,000 people living fairly close to the Car Factory. But the problem is that the more places you connect, the more irrelevant traffic you get (induced demand). I cannot be certain exactly what factor finally got the Car Factory started, but I think it was one of two things.
+
+Firstly, I manually built a load of level 36 tower blocks near the Car Factory and also built a 'New Town' of level 24/36 tower blocks around a railway station just along the mainline from the Car Factory:
+
+
+
+These large buildings never appear automatically in Extended (another bug!), but they mostly house exactly the Low class people that the Car Factory wants, which is very helpful in the 1950s when normal city growth overwhelmingly creates Medium commuters. Note that this option isn't available to Bridgewater-Brunel players, who can't place these buildings and can only create new towns with the wrong class of commuter.
+
+Secondly, the car ownership levels also naturally rise during the 1950s and this might have also played a role as more commuters could drive to the Car Factory. I used bypasses, dual carriages, roundabouts, traffic lights, and one-way systems to try and handle the private cars and buses going to and from the town with the Car Factory. However, I am not actually sure rising car ownership helped. For unrelated reasons (I was fed up of private car unstable equilibria ruining my bus routes TT), I halved the car ownership levels in privatecar.tab.... and the number of commuters arriving at the Car Factory actually *increased*. So I think private cars might have been hindering more than they were helping, which leads us to the other problem.
+
+### Symptoms: private cars errors
+
+As I have played on this map, the following warning and error have appeared more and more:
+
+```c++
+Warning: obj_t::~obj_t():	couldn't remove 0x7abf7c2d0150 from 2106,1967,15
+ERROR: vehicle_base_t::leave_tile():	'typ 65' 0x7abf98199030 could not be removed from 2106 1967
+For help with this error or to file a bug report please see the Simutrans forum:
+https://forum.simutrans.com
+```
+
+(2106,1967,15) is the access tile for the Car Factory (with Pakenham Car Factory Stop) and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these were appearing about 4 times per real-life minute. It is not entirely surprising as I cannot clear that tile of private cars despite the measures discussed above. I am not saying my road layout is perfectly optimal, far from it, but it seems likely that these messages are a result of traffic from the Car Factory swamping that tile.
+
 
 
 # Backtraces
