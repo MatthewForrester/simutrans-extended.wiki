@@ -40,9 +40,11 @@ For help with this error or to file a bug report please see the Simutrans forum:
 https://forum.simutrans.com
 ```
 
-(2106,1967,15) is the access tile for the Car Factory (with Pakenham Car Factory Stop) and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these were appearing about 4 times per real-life minute. It is not entirely surprising as I cannot clear that tile of private cars despite the measures discussed above. I am not saying my road layout is perfectly optimal, far from it, but it seems likely that these messages are a result of traffic from the Car Factory swamping that tile.
+(2106,1967,15) is the access tile for the Car Factory (with Pakenham Car Factory Stop) and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these were appearing about 4 times per real-life minute. It is not entirely surprising as I cannot clear that tile of private cars despite the measures discussed above. I am not saying my road layout is perfectly optimal, far from it, but it seemed plausible that these messages are a result of traffic from the Car Factory swamping that tile.
 
+### Diagnosis: private car errors
 
+I ran the game in a debugger to try to understand both errors.
 
 # Backtraces
 
