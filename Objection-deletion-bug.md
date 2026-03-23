@@ -19,7 +19,7 @@ For a decade the Jobs Available total stayed in the 47,975-48,000 range. I event
 
 However, this required an enormous effort. Firstly, I am running trains and buses from all these towns into the station near the Car Factory, with a tramway for the final stretch:
 
-These are large cities by Simutrans standards and the Car Factory, and they are supplemented by commuters by plane. I was fortunate that by chance there were 400,000 people living fairly close to the Car Factory. But the problem is that the more places you connect, the more irrelevant traffic you get (induced demand). I cannot be certain exactly what factor finally got the Car Factory started, but I think it was one of two things.
+These are very large cities by Simutrans standards (the largest city in B-B5 was about 150,000 in this era), and they are supplemented by commuters by plane from other areas of the map too. I was fortunate that by chance there were 400,000 people living fairly close to the Car Factory. But the problem is that the more places you connect, the more irrelevant traffic you get (induced demand). I cannot be certain exactly what factor finally got the Car Factory started, but I think it was one of two things.
 
 Firstly, I manually built a load of level 36 tower blocks near the Car Factory and also built a 'New Town' of level 24/36 tower blocks around a railway station just along the mainline from the Car Factory:
 
@@ -133,11 +133,15 @@ At the weekend, I spent an hour trying to create a reproducible case on a small 
 
 That does raise the theoretical possibility that the errors and warnings in the game are due to my modifications to the game and pakset. But I don't see how that's possible. My own code modifications were to the UI and city growth; I haven't touched factories, vehicles or passenger generation. I did use martin509's industry generation branch, but he's confirmed that it doesn't touch passenger generation. My other changes to the pakset were to namelists, regions, and unrelated factories (making sheep farms bigger to feed the Car Factory!), none of which should affect internals like the object destructor. Decreasing private car ownership rates in privatecar.tab is relevant, but should have helped the problem.
 
-### Remedies
+### Remedy?
 
 It seems more sensible to focus on the hypothesis that CarFactory1950 is just too big and see whether making it smaller helps.
 
-I do this with reluctance, because I can see why you'd want to have a very large car factory in pak128.Britain-Ex. Car factories were widely seen as the pinnacle of industrial power in 20th century Britain. But even in real life they weren't this big! The biggest I know of were Austin's gargantuan Longsight plant, which had about 25,000 workers at its peak, and Ford Dagenham, with 40,000. But bear in mind that Ford Dagenham was in a city of 8 million, the biggest in the world! 
+I do this with reluctance, because I can see why you'd want to have a very large car factory in pak128.Britain-Ex. Car factories were widely seen as the pinnacle of industrial power in 20th century Britain. The current value is a good faith attempt to represent that. But even in real life they weren't this big! The biggest I know of were Austin's gargantuan Longsight plant, which had about 25,000 workers at its peak, and Ford Dagenham, with up to 40,000. But bear in mind that Ford Dagenham was in a city of 8 million, the biggest in the world! B-B5's population peaked at about 4½ million, so expecting 1% of the population to work at a single plant is way out of scale. And while we all know the pakset balance is very much a work in progress, my Car Factory has 195 workers per car per month, which also seems excessive.
+
+And ultimately, a factory that can't be operated online and causes bugs when it's operated in single-player just isn't fun.
+
+So rather than spending more time trying to track down the cause of the bug, I propose to try to do some testing to try to find out if drastically shrinking the number of commuters required to operate the factory at full capacity stops the bug(s) occurring.
 
 ### Appendix: reproducible case
 
