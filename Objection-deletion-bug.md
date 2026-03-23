@@ -6,7 +6,7 @@
 
 I have done more investigation into this issue and I have bad news. CarFactory1950 https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/industry/car-factory.dat#L361 is essentially unplayable and it causes errors in actual Extended program.
 
-### Symptoms: unplayability
+### Signs: unplayability
 
 I did manage to succeed where B-B failed and get the Car Factory working:
 
@@ -62,7 +62,24 @@ We take this path if the vehicle does NOT have the not_on_map flag AND (it doesn
 
 ### objlist_t::remove()
 
+### Diagnosis: private car errors
 
+### objlist_t::remove()
+
+Both log messages indicate this function is failing to complete. The definition is at /dataobj/objlist.cc:L509 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/dataobj/objlist.cc#L509 . The function searches the objlist for an object if it's found, moves everything above it in the objlist down one place, effectively deleting it. The fact the function is returning false shows that these private cars are not in the objlist for the tile outside the car factory, even though the game expects them to be there (presumably based on the co-ordinate member variables of the private car objects).
+
+This function makes use of two member variables of the objlist. capacity is an uint8, the "Number of items which can be stored without expanding // zero indicates empty list!" according to the code comments. top is another uint8,which is "0-based index of the next free entry after the last element therefore also the count of number of items which are stored". 
+
+So it seems likely that objlists are limited to 255 objects. That is made more plausible by these lines https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/dataobj/objlist.cc#L265 in objlist_t::grow_capacity():
+
+else if(capacity>=254) {
+		// capacity exceeded ... (and no need for THAT many objects here ... )
+		return false;
+	}
+
+The objlist_t is deep in the bowels of Simutrans and I have very little understanding of it. But at first sight it seems that it assumes you'd never have more than 255 objects on a tile. The access tile for the Car Factory has a tram stop (which I think means at least 4 infrastructure objects, plus the occasional tram). 
+
+I ran the game in a debugger to try to understand both errors.
 
 I ran the game in a debugger to try to understand both errors.
 
