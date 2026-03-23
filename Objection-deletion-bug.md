@@ -42,7 +42,19 @@ https://forum.simutrans.com
 
 (2106,1967,15) is the access tile for the Car Factory (with Pakenham Car Factory Stop) and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these were appearing about 4 times per real-life minute. It is not entirely surprising as I cannot clear that tile of private cars despite the measures discussed above. I am not saying my road layout is perfectly optimal, far from it, but it seemed plausible that these messages are a result of traffic from the Car Factory swamping that tile.
 
+Each error occurs for a different vehicle every time; neither is ever run on the same vehicle more than once (assuming the pointers are stable). Based on a small sample, I think the warning and the error occur for completely different sets of vehicles.
+
 ### Diagnosis: private car errors
+
+#### "obj_t::~obj_t()
+
+This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/obj/simobj.cc#L93. The ~obj.t() destructor looks up the vehicle's tile and tries to remove it from the tile's objlist through a call chain that ultimate reaches objlist_t::remove(), which we'll explore later. If this fails, the destructor tries the same procedure on Z-heights for the same XY tile. If that succeeded, then it would give a warning message ("should have been...") that I never see.
+
+If the destructor hasn't found this object, it then searches every tile on the entire map for it, which is obviously bad news, and must be hurting the performance of my savegame (which is running noticeable slower, though there might be other reasons for that). Again, if the vehicle was removed, then it should show a warning message ("should have been..."), which I never see. So these vehicles are never getting removed from the objlist by this process. F
+
+#### vehicle_base_t::leave_tile()
+
+/vehicle/vehicle.cc:L242 		dbg->error("vehicle_base_t::leave_tile()","'typ %i' %p could not be removed from %d %d", get_typ(), this, get_pos().x, get_pos().y);
 
 I ran the game in a debugger to try to understand both errors.
 
