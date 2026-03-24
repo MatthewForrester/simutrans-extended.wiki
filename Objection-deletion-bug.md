@@ -25,7 +25,7 @@ Firstly, I manually built a load of level 36 tower blocks near the Car Factory a
 
 
 
-These large buildings never appear automatically in Extended (another bug!), but they mostly house exactly the Low class people that the Car Factory wants, which is very helpful in the 1950s when normal city growth overwhelmingly creates Medium commuters. Note that this option isn't available to Bridgewater-Brunel players, who can't place these buildings, can only create new towns with the wrong class of commuter, and might not be so lucky with city/factory placement.
+These large buildings approximately never§ appear automatically in Extended (another bug!), but they mostly house exactly the Low class people that the Car Factory wants, which is very helpful in the 1950s when normal city growth overwhelmingly creates Medium commuters. Note that this option isn't available to Bridgewater-Brunel players, who can't place these buildings, can only create new towns with the wrong class of commuter, and might not be so lucky with city/factory placement.
 
 Secondly, the car ownership levels also naturally rise during the 1950s and this might have also played a role as more commuters could drive to the Car Factory. However, there is also contradictory evidence. For unrelated reasons (I was fed up of private car unstable equilibria ruining my bus routes TT), I halved the car ownership levels in privatecar.tab.... and the number of commuters arriving at the Car Factory actually *increased*. So I think private cars might have been hindering more than they were helping, and they were certainly hindering me from having fun. The road next to the Car Factory was insanely congested and I cannot clear the road tile that gives access to it. I used bypasses, dual carriages, roundabouts, traffic lights, one-way systems, and manual deletion to try and handle the private cars and buses going to and from the town with the Car Factory, but they keep coming. And as private cars tend to do, they're polluting their environment, specifically the log file....
 
@@ -146,6 +146,8 @@ I do this with reluctance, because I can see why you'd want to have a very large
 And ultimately, a factory that can't be operated online and causes bugs when it's operated in single-player just isn't fun.
 
 So rather than spending more time trying to track down the cause of the bug, I propose to try to do some testing to try to find out if drastically shrinking the number of commuters required to operate the factory at full capacity stops the bug(s) occurring, with a view to making a Pull Request. The Extended .dat reference would also needs updating to warn against excessively high Factory commuters.
+
+§ I scanned the four largest and four most densely populated cities at the end of B-B5, and found exactly one Level 24 residential building, and no Level 36s.
 
 ### Appendix: reproducible case
 
