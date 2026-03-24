@@ -52,7 +52,7 @@ I have tried to find the root cause of each message.
 
 This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/obj/simobj.cc#L93. The ~obj.t() destructor looks up the vehicle's tile and tries to remove it from the tile's objlist through a call chain that ultimately reaches objlist_t::remove(), which we'll explore later. If this fails, the destructor tries to find another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see.
 
-If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it. At a minimum, that must include all 636,000 tiles of public roads, which must be hurting the performance of my savegame (which is running noticeably slower, though perhaps for other reasons). Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
+If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it, which must be hurting performance. Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
 
 The function never reaches a return statement since it can't find the object in an objlist. However, since this is a destructor, the function still returns and AFAIK the object is still deleted.
 
@@ -89,7 +89,7 @@ This error message is at /vehicle/vehicle.cc:L242 https://github.com/jamespetts/
 
 We take this path if the vehicle does NOT have the not_on_map flag AND (it doesn't have a grund OR obj_remove(this) returned false). That last function ultimately reaches objlist_t::remove(), which we mentioned earlier. And although the code is different, the next steps are effectively the same. We look for another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see. If it fails, then we likewise search the objlist of every tile on the entire map for it, and again the absence of a success message in the log proves that the search always fails.
 
-So if we put the two messages I do see in the log together, the game is searching at least 636,000 tiles of public roads four times a minute! Ouch!
+So if we put the two messages I do see in the log together, the game is searching the objlists on all 25 million tiles on my map roughly four times a minute. Ouch!
 
 Watching for this error in the debugger, this is the interesting part of a typical backtrace:
 ```c++
@@ -112,7 +112,7 @@ A quick glance suggests that private_car_t::hop() is called when a private car m
 
 Calling objlist_t::remove() on backtraced objects in the debugger returned FALSE.
 
-Both log messages indicate this function is failing to complete. The definition is at /dataobj/objlist.cc:L509 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/dataobj/objlist.cc#L509 . The function searches the objlist for an object if it's found, moves everything above it in the objlist down one place, effectively deleting it. The fact the function is returning false shows that these private cars are not in the objlist for the tile outside the car factory, even though the game expects them to be there (presumably based on the co-ordinate member variables of the private car objects).
+Both log messages indicate this function is failing to complete. The definition is at /dataobj/objlist.cc:L509 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/dataobj/objlist.cc#L509 . Thankfully someone wrote a quick return path for tiles with empty or minimal objlists, but normally the function searches the objlist for an object and if it's found, moves everything above it in the objlist down one place, effectively deleting it. The fact the function is returning false shows that these private cars are not in the objlist for the tile outside the car factory, even though the game expects them to be there (presumably based on the co-ordinate member variables of the private car objects).
 
 This function makes use of two member variables of the objlist. capacity is an uint8, the "Number of items which can be stored without expanding // zero indicates empty list!" according to the code comments. top is another uint8,which is "0-based index of the next free entry after the last element therefore also the count of number of items which are stored". 
 
