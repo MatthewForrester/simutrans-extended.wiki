@@ -27,7 +27,7 @@ Firstly, I manually built a load of level 36 tower blocks near the Car Factory a
 
 These large buildings never appear automatically in Extended (another bug!), but they mostly house exactly the Low class people that the Car Factory wants, which is very helpful in the 1950s when normal city growth overwhelmingly creates Medium commuters. Note that this option isn't available to Bridgewater-Brunel players, who can't place these buildings and can only create new towns with the wrong class of commuter.
 
-Secondly, the car ownership levels also naturally rise during the 1950s and this might have also played a role as more commuters could drive to the Car Factory. The road next to it constantly congested and I cannot clear the road tile that gives access to it. I used bypasses, dual carriages, roundabouts, traffic lights, one-way systems, and manual deletion to try and handle the private cars and buses going to and from the town with the Car Factory. However, I am not actually sure rising car ownership helped. For unrelated reasons (I was fed up of private car unstable equilibria ruining my bus routes TT), I halved the car ownership levels in privatecar.tab.... and the number of commuters arriving at the Car Factory actually *increased*. So I think private cars might have been hindering more than they were helping, which leads us to the other problem.
+Secondly, the car ownership levels also naturally rise during the 1950s and this might have also played a role as more commuters could drive to the Car Factory. However, there is also contradictory evidence. For unrelated reasons (I was fed up of private car unstable equilibria ruining my bus routes TT), I halved the car ownership levels in privatecar.tab.... and the number of commuters arriving at the Car Factory actually *increased*. So I think private cars might have been hindering more than they were helping, and they were certainly hindering me from having fun. The road next to the Car Factory was insanely congested and I cannot clear the road tile that gives access to it. I used bypasses, dual carriages, roundabouts, traffic lights, one-way systems, and manual deletion to try and handle the private cars and buses going to and from the town with the Car Factory, but they keep coming. And as private cars tend to do, they're polluting their environment, specifically the log file....
 
 ### Symptoms: private cars errors
 
@@ -42,15 +42,17 @@ For help with this error or to file a bug report please see the Simutrans forum:
 https://forum.simutrans.com
 ```
 
-(2106,1967,15) is the access tile for the Car Factory and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these messages were appearing about 4 times per real-life minute. I am not saying my road layout is perfectly optimal, far from it, but it seemed plausible that these messages are a result of excessive traffic from the Car Factory swamping that tile.
+(2106,1967,15) is the access tile for the Car Factory and "typ 65" is "roaduser" vehicles, a.k.a. private cars or citycars. Last week these messages were appearing about 4 times per real-life minute. I am not saying my road layout is perfectly optimal, far from it, but it seems plausible that these messages are a result of excessive traffic from the Car Factory swamping that tile.
 
 Each message occurs for a different vehicle every time, i.e. neither is ever run on the same vehicle more than once (assuming the pointers are stable). Based on a small sample, I think the warning and the error occur for completely different sets of vehicles, again assuming the pointers don't change.
+
+I have tried to find the root cause of each message.
 
 #### "obj_t::~obj_t()
 
 This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/obj/simobj.cc#L93. The ~obj.t() destructor looks up the vehicle's tile and tries to remove it from the tile's objlist through a call chain that ultimately reaches objlist_t::remove(), which we'll explore later. If this fails, the destructor tries to find another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see.
 
-If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it. At a minimum, that must include all 636,000 tiles of public roads, which must be hurting the performance of my savegame (which is running noticeably slower, though there might be other reasons for that). Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
+If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it. At a minimum, that must include all 636,000 tiles of public roads, which must be hurting the performance of my savegame (which is running noticeably slower, though perhaps for other reasons). Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
 
 The function never reaches a return statement since it can't find the object in an objlist. However, since this is a destructor, the function still returns and AFAIK the object is still deleted.
 
@@ -68,7 +70,7 @@ Thread 1 "simutrans-exten" hit Breakpoint 2, obj_t::~obj_t (this=0x7fff340a04a0,
 #5  0x0000555555c5a220 in karte_t::sync_list_t::sync_step (this=0x55557d0332c0, delta_t=100) at simworld.cc:4251
 ```
 
-(BTW the line number for frame #2 seems to be wrong, perhaps due to preprocessor or overloading shenanigans)
+(BTW the line number for frame #2 seems to be wrong, perhaps due to preprocessor or overloading shenanigans.)
 
 Frame #5 has the first real game logic in the call chain; the object is deleted by the third line of this snippet:
 ```c++
@@ -79,13 +81,15 @@ Frame #5 has the first real game logic in the call chain; the object is deleted 
 				/* fall-through */
 ```
 
-I'm completely unfamiliar with the private car state machine, but it seems that its trying to delete the cars and necessarily succeeds despite the unsuccessful seach of objlists. 
+I'm completely unfamiliar with the private car state machine, but it seems that it's trying to delete the cars and necessarily succeeds despite the unsuccessful search of objlists. 
 
 #### vehicle_base_t::leave_tile()
 
 This error message is at /vehicle/vehicle.cc:L242 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/vehicle/vehicle.cc#L242		
 
-We take this path if the vehicle does NOT have the not_on_map flag AND (it doesn't have a grund OR obj_remove(this) returned false). That last function ultimately reaches objlist_t::remove(), which we mentioned earlier. And although the code is different, the next steps are effectively the same. We look for another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see. If it fails, then we likewise search the objlist of every tile on the entire map for it, and again the absence of a success message in the log proves that the search always fails. So if we put the two messages I do see in the log together, the game is searching at least 636,000 tiles of public roads four times a minute! Ouch!
+We take this path if the vehicle does NOT have the not_on_map flag AND (it doesn't have a grund OR obj_remove(this) returned false). That last function ultimately reaches objlist_t::remove(), which we mentioned earlier. And although the code is different, the next steps are effectively the same. We look for another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see. If it fails, then we likewise search the objlist of every tile on the entire map for it, and again the absence of a success message in the log proves that the search always fails.
+
+So if we put the two messages I do see in the log together, the game is searching at least 636,000 tiles of public roads four times a minute! Ouch!
 
 Watching for this error in the debugger, this is the interesting part of a typical backtrace:
 ```c++
@@ -100,13 +104,13 @@ Watching for this error in the debugger, this is the interesting part of a typic
 #8  0x0000555555c752ab in karte_t::interactive (this=0x55557d02dbc0, quit_month=2147483647) at simworld.cc:11232
 ```
 
-Calling objlist_t::remove() on this object in the debugger returned FALSE.
-
 A quick glance suggests that private_car_t::hop() is called when a private car moves to another tile. The function doesn't actually check whether leave_tile() succeeds, so AFAIK this bug isn't actually stopping the cars moving to another tile.
 
 ### Partial diagnosis: private car errors
 
 ### objlist_t::remove()
+
+Calling objlist_t::remove() on backtraced objects in the debugger returned FALSE.
 
 Both log messages indicate this function is failing to complete. The definition is at /dataobj/objlist.cc:L509 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/dataobj/objlist.cc#L509 . The function searches the objlist for an object if it's found, moves everything above it in the objlist down one place, effectively deleting it. The fact the function is returning false shows that these private cars are not in the objlist for the tile outside the car factory, even though the game expects them to be there (presumably based on the co-ordinate member variables of the private car objects).
 
@@ -119,19 +123,19 @@ else if(capacity>=254) {
 		return false;
 	}
 
-The objlist_t is deep in the bowels of Simutrans and I have very little understanding of it. But at first sight it seems that it assumes you'd never have more than 255 objects on a tile. Well, the access tile for the Car Factory has a tram stop (which I think means at least 4 infrastructure objects, plus the occasional tram, plus many pedestrians). And it also has an unknown proportion of 13,000 commuters from the Car Factory generating private cars there too..... I can see how that might exceed the code's assumption that you'd never need more than 255 objects on a tile. And the Car Factory has the potential for 3½ times as many commuters!
+The objlist_t is deep in the bowels of Simutrans and I have very little understanding of it. But at first sight it seems that it assumes you'd never have more than 255 objects on a tile. Well, the access tile for the Car Factory has a tram stop, which I think means at least 4 infrastructure objects, plus the occasional tram, plus many pedestrians. And that tile also has an unknown proportion of 13,000 commuters from the Car Factory generating private cars there too..... I can see how that might exceed the code's assumption that you'd never need more than 255 objects on a tile. And the Car Factory has the potential for 3½ times as many commuters!
 
-But what I haven't been able to work out is why these private cars aren't present in the objlists. I don't think it's when private cars enter the tile, because vehicle_base_t::enter_tile() has an error message https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/vehicle/vehicle.cc#L287 that would be logged. I'd plausibly expect that there's some part of the passenger generation code creating private car objects, but I've tried following a few plausible call chains (from both that end and the objlist_t::add() end) without getting anywhere so far, perhaps because my IDE is nearly as confused as I am by all the overloading and inheritance in the vehicle classes.
+But what I haven't been able to work out is why these private cars aren't present in the objlists. I don't think it's when private cars enter the road tile from another one, because vehicle_base_t::enter_tile() has an error message https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/vehicle/vehicle.cc#L287 that would be logged. I'd plausibly expect that there's some part of the passenger generation code creating private car objects, but I've tried following a few plausible call chains (from both that end and the objlist_t::add() end) without getting anywhere so far, perhaps because my IDE is nearly as confused as I am by all the overloading and inheritance in the vehicle classes.
 
-And TBH I can't really see the point in spending any more time investigating exactly why this bug occurs. We know that it only occurs on this single tile on the map, which is the road tile for this colossal Factory. 
+And TBH I can't really see the point in spending any more time investigating the exact mechanism by which this bug occurs. We know that it only occurs on this single tile on the map, which is the road tile for this colossal Factory. Shrinking the factory seems very likely to fix it.
 
 ### No reproducible case
 
-At the weekend, I spent an hour trying to create a reproducible case on a small and unmodded map, but I failed, because of the same staffing shortage problems that initially prompted this thread. I'll spare you the gory details, but basically it would take several hours to build a save and network big enough to get the Car Factory chain working.
+Nonetheless, at the weekend, I spent an hour trying to create a reproducible case on a small and unmodded map, but I failed, because of the same staffing shortage problems that initially prompted this thread. I'll spare you the gory details unless you ask, but basically it would take several hours to build a save and network big enough to get the Car Factory chain working.
 
 ### Differential diagnosis
 
-That does raise the theoretical possibility that the errors and warnings in the game are due to my modifications to the game and pakset. But I don't see how that's possible. My own code modifications were to the UI and city growth; I haven't touched factories, vehicles or passenger generation. I did use martin509's industry generation branch, but he's confirmed that it doesn't touch passenger generation. My other changes to the pakset were to namelists, regions, and unrelated factories (making sheep farms bigger to feed the Car Factory!), none of which should affect internals like the object destructor. Decreasing private car ownership rates in privatecar.tab is relevant, but should have helped the problem.
+That does raise the theoretical possibility that the errors and warnings in the game are due to my modifications to the game and pakset. But I think that's very unlikely. My own code modifications were to the UI, the timing of autosaves, and city growth; I haven't touched factories, vehicles or passenger generation. I did use martin509's industry generation branch, but he's confirmed that it doesn't touch passenger generation. My other changes to the pakset were to namelists, regions, and unrelated factories (making sheep farms bigger to feed the Car Factory!), none of which should affect internals like the object destructor. Decreasing private car ownership rates in privatecar.tab is relevant, but should have helped the problem.
 
 ### Remedy?
 
