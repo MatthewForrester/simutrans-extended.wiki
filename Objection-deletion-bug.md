@@ -19,7 +19,7 @@ For a decade the Jobs Available total stayed in the 47,975-48,000 range. I event
 
 However, this required an enormous effort. Firstly, I am running trains and buses from all these towns into the station near the Car Factory, with a tramway for the final stretch:
 
-These are very large cities by Simutrans standards (the largest city in B-B5 was about 150,000 in this era), and they are supplemented by commuters by plane from other areas of the map too. I was fortunate that by chance there were 400,000 people living fairly close to the Car Factory. But the problem is that the more places you connect, the more irrelevant traffic you get (induced demand). I cannot be certain exactly what factor finally got the Car Factory started, but I think it was one of two things.
+These are very large cities by Simutrans standards (the largest city in B-B5 was about 150,000 in this era), and they are supplemented by commuters by plane from other areas of the map too. I was fortunate that by chance there were 400,000 people living fairly close to the Car Factory. But inevitably the more places you connect, the more irrelevant traffic you get on the convoys intended for Car Factory commuters. I cannot be certain exactly what factor finally got the Car Factory started, but I think it was one of two things.
 
 Firstly, I manually built a load of level 36 tower blocks near the Car Factory and also built a 'New Town' of level 24/36 tower blocks around a railway station just along the mainline from the Car Factory:
 
