@@ -50,7 +50,7 @@ I have tried to find the root cause of each message.
 
 #### "obj_t::~obj_t()
 
-This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/obj/simobj.cc#L93. The ~obj.t() destructor looks up the vehicle's tile and tries to remove it from the tile's objlist through a call chain that ultimately reaches objlist_t::remove(), which we'll explore later. If this fails, the destructor tries to find another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would give a warning message ("should have been...") that I never see.
+This warning comes from /obj/simobj.cc:93 https://github.com/jamespetts/simutrans-extended/blob/4dab37b168f7d519f988d283b741ad62845aa68b/obj/simobj.cc#L93. The ~obj.t() destructor looks up the vehicle's tile and tries to remove it from the tile's objlist through a call chain that ultimately reaches objlist_t::remove(), which we'll explore later. If this fails, the destructor tries to find another tile (boden) at a different Z-height of the same XY co-ordinates. If that succeeded, then it would log a warning that I never see.
 
 If the destructor hasn't found this object, it then searches the objlist of every tile on the entire map for it, which must be hurting performance. Again, if the vehicle was removed, then it should show a warning message, which I never see. So these vehicles are never getting removed from the objlist by this process.
 
