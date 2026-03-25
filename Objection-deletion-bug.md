@@ -2,6 +2,30 @@
 
 [Existing bug report](https://forum.simutrans.com/index.php/topic,23771.msg212271.html#msg212271)
 
+# Draft reply
+
+Thank for taking the time to respond, Prissi.
+
+> Assuming that the moving logic is still the same as standard, private cars are moved by a list at each sync_step and removed if they return not true for the sync_step(). This was done to avoid exactly what you describe, i.e. the removing from the sync_list and from the tile is synchronised.
+
+TODO: See whether Extended is roughly the same as Standard here.
+
+> The leave_tile() still allows to enter the next tile was to remedy errors with an overfull obj_list. But then the car (if enter fails) should probably set the obj_not on map error. 
+
+TODO: Check in the debugger whether objects that trigger the leave_tile() message subsequently gain the not_on_map flag, if it's possible to check member variable changes in that way.
+
+> . However, since at max 200 pedestrians are allowed on a tile, and less than four cars will fit (as cars must spawn or placed on empty tiles), I fail to see how one can reach this condition. 
+
+You wrote this code, so you would know. But I thought that in Extended it must be possible to have more than four cars on a tile, ebcause many times I have manually deleted dozens of cars from a tile. 
+
+> Are you sure it is a car and not a pedestrian? Those are added last and can pile up on stop tiles near busy stops. Standard discards pedestrians whenever they do not fit, but I would not rule out some errors there as this limit is rarely reached.
+
+It's always possible that I've made a mistake, but that is what the output says. In the case of the obj_t::~obj_t() warning, the backtraces always leads to private_car_t::~private_car_t(), so they must be private car objects. In the case of the vehicle_base_t::leave_tile() error, the error message always reports that the objects are type 65, i.e. private cars.
+
+TODO: Use object->get_typ() on the objects from both logged messages to see what type they are. Pedestrians are ?64 and citycars are 65.
+
+TODOMAYBE: Print the objlist on the critical tile and see what's actually there. Have to iterate through using obj_t* an_object objlist.bei(uint8 index-of-objlist) until it returns NULL.
+
 # Draft post
 
 I have done more investigation into this issue and I have bad news. CarFactory1950 https://github.com/jamespetts/simutrans-pak128.britain/blob/e36ec2321681baa06654be06e4b169965c0beec9/industry/car-factory.dat#L361 is essentially unplayable and it actually causes errors in the Extended program.
