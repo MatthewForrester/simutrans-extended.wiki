@@ -4,7 +4,7 @@
 
 # Draft reply
 
-Thank for taking the time to respond, Prissi.
+Thank you so much for taking the time to respond, Prissi.
 
 > Assuming that the moving logic is still the same as standard, private cars are moved by a list at each sync_step and removed if they return not true for the sync_step(). This was done to avoid exactly what you describe, i.e. the removing from the sync_list and from the tile is synchronised.
 
