@@ -8,7 +8,7 @@ Thank you so much for taking the time to respond, Prissi.
 
 > Assuming that the moving logic is still the same as standard, private cars are moved by a list at each sync_step and removed if they return not true for the sync_step(). This was done to avoid exactly what you describe, i.e. the removing from the sync_list and from the tile is synchronised.
 
-TODO: See whether Extended is roughly the same as Standard here.
+The 'skeleton' of the sync-step code is the same as Standard (karte_t::sync_list_t::sync_step only differs by a single class name), but as you'd expect there are many extra elements. I only noticed one that looks relevant, in private_car_t::sync_step(), where Extended gives private cars 3x longer time_to_life if they are still far away from their destination. So I think private cars that can't move will be deleted more slowly.
 
 > The leave_tile() still allows to enter the next tile was to remedy errors with an overfull obj_list. But then the car (if enter fails) should probably set the obj_not on map error. 
 
