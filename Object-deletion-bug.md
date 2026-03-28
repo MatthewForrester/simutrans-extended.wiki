@@ -14,6 +14,8 @@ The 'skeleton' of the sync-step code is the same as Standard (karte_t::sync_list
 
 TODO: Check in the debugger whether objects that trigger the leave_tile() message subsequently gain the not_on_map flag, if it's possible to check member variable changes in that way.
 
+GDB can't print the values of get_flag(not_on_map) or for that matter get_typ(). I'd need to write a special function that casts them to a C-style string. Poo.
+
 > . However, since at max 200 pedestrians are allowed on a tile, and less than four cars will fit (as cars must spawn or placed on empty tiles), I fail to see how one can reach this condition. 
 
 You wrote this code, so you would know. But I thought that in Extended it must be possible to have more than four cars on a tile, because many times I have manually deleted dozens of cars from a tile. 
