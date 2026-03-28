@@ -16,7 +16,7 @@ TODO: Check in the debugger whether objects that trigger the leave_tile() messag
 
 > . However, since at max 200 pedestrians are allowed on a tile, and less than four cars will fit (as cars must spawn or placed on empty tiles), I fail to see how one can reach this condition. 
 
-You wrote this code, so you would know. But I thought that in Extended it must be possible to have more than four cars on a tile, ebcause many times I have manually deleted dozens of cars from a tile. 
+You wrote this code, so you would know. But I thought that in Extended it must be possible to have more than four cars on a tile, because many times I have manually deleted dozens of cars from a tile. 
 
 > Are you sure it is a car and not a pedestrian? Those are added last and can pile up on stop tiles near busy stops. Standard discards pedestrians whenever they do not fit, but I would not rule out some errors there as this limit is rarely reached.
 
