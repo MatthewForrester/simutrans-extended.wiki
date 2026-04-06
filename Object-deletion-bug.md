@@ -1,6 +1,7 @@
 (Read the main sections from bottom to top and subsections within them from top to bottom)
 
 [Existing bug report](https://forum.simutrans.com/index.php/topic,23771.msg212271.html#msg212271)
+NEW: [Possibly relevant thread about a race condition in obj_t::remove()](https://forum.simutrans.com/index.php/topic,20994.msg196008.html#msg196008)
 
 # Draft reply
 
