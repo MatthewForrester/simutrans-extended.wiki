@@ -30,4 +30,4 @@ I dunno!
 
 ### Write square brackets
 
-Single square brackets create links, so write doubles for singles, `[[like this]]`
+Single square brackets create links, so write a double opening square bracket and a single closing square bracket to display single squar brackets, `[[like this]`. For actual double square brackets, double the closing square bracket too!
