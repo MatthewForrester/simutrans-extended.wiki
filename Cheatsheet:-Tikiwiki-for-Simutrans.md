@@ -27,3 +27,7 @@ I dunno!
 ### Write in colour
 
 `~~red:like this~~`
+
+### Write square brackets
+
+Single square brackets create links, so write doubles for singles, `[[like this]]`
