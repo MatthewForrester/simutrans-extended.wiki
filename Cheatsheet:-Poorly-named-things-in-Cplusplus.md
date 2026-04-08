@@ -15,3 +15,6 @@ Format: `keyword` *(What it doesn't mean)* What is does mean *q.v. another relev
 `vector` *(A co-ordinate in 3-dimension space OR an object that has both direction and magnitude/speed/momentum)* An array of variable size. Should be `dynamic array` (yes, I know that's something else).
 
 `void` *(This is something empty and therefore likely to be totally unimportant)* This indicates functions without a return value, which therefore exist for their side effects, and most of the important things in your programme will happen in them. Should be `function` or `fn`.
+
+Not a keyword, but a concept
+**Synchronous** *(In synchronized swimming, all the swimmers move in parallel at the same time, rather than queuing up to perform. When people say "synchronize watches" in a film, they mean that they all set their watches to the same time in parallel, rather than queuing up to set their watches one after other.)* Actions are carried out serially, and are queued up to be performed one after the other, never in parallel.
