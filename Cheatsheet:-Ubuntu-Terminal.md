@@ -27,6 +27,8 @@ NB: This is single-threaded.
 ```find . -name example.txt```
 
 ```find . -name *.txt```
+that didn't actually work when tested, but this seems to:
+```find . -name "*.txt"```
 
 #### Find smallest files in present working directory
 
